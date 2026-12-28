@@ -156,7 +156,7 @@ MATLAB · QuestaSim / ModelSim · Synopsys Design Compiler G-2012.06 · Formalit
 
 | Name | GitHub |
 |---|---|
-| Hana Walaa Abdelhakim Abdallah | |
+| Hana Walaa Abdelhakim Abdallah | [@hanawalaa](https://github.com/hanawalaa) |
 | Mohamed Abdelnasser Abouelkeir Ali | [@monasser10](https://github.com/monasser10) |
 | Mohamed Eassam Ali Ibrahim | [@mohammedessam784](https://github.com/mohammedessam784) |
 | Ahmed Mohamed Mohamed Abdulwahab | [@ahmed66mhmd](https://github.com/ahmed66mhmd) |
