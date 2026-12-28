@@ -1,0 +1,218 @@
+
+                            PrimeTime (R)
+           Version G-2012.06-SP2 for RHEL64 -- Aug 30, 2012
+                Copyright (c) 1988-2012 Synopsys, Inc.
+                         ALL RIGHTS RESERVED
+
+This program is proprietary and confidential information of Synopsys, Inc.
+and may be used and disclosed only as authorized in a license agreement
+controlling such use and disclosure.
+
+set top_module Transceiver
+Transceiver
+set REPORTS_DIR Reports
+Reports
+file mkdir $REPORTS_DIR
+#------------------------------------------------------------------------------
+# Libraries
+#------------------------------------------------------------------------------
+set search_path "/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM"
+/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM
+set SSLIB_HOT  "NangateOpenCellLibrary_ss0p95v125c.db"
+NangateOpenCellLibrary_ss0p95v125c.db
+set SSLIB_COLD "NangateOpenCellLibrary_ss0p95vn40c.db"
+NangateOpenCellLibrary_ss0p95vn40c.db
+set TTLIB      "NangateOpenCellLibrary_tt1p1v25c.db"
+NangateOpenCellLibrary_tt1p1v25c.db
+set FFLIB_0C   "NangateOpenCellLibrary_ff1p25v0c.db"
+NangateOpenCellLibrary_ff1p25v0c.db
+set FFLIB_COLD "NangateOpenCellLibrary_ff1p25vn40c.db"
+NangateOpenCellLibrary_ff1p25vn40c.db
+read_db $FFLIB_COLD
+Loading db file '/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ff1p25vn40c.db'
+1
+#------------------------------------------------------------------------------
+# Corner 1: SS - 0.95V, 125C (slow)
+#------------------------------------------------------------------------------
+set link_path [list * $SSLIB_HOT]
+* NangateOpenCellLibrary_ss0p95v125c.db
+read_verilog ../SYN/Results/Transceiver_netlist.v
+Loading verilog file '/home/ahesham/ASIC_Project/SYN/Results/Transceiver_netlist.v'
+1
+current_design $top_module
+{"Transceiver"}
+link_design
+Loading db file '/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95v125c.db'
+Linking design Transceiver...
+Information: 114 (85.07%) library cells are unused in library NangateOpenCellLibrary_ss0p95v125c.....
+Information: total 114 library cells are unused.
+Design 'Transceiver' was successfully linked.
+1
+read_sdc ../SYN/Results/Transceiver_netlist.sdc
+
+Reading SDC version 1.9...
+Information: Loading library data due to accessing lib cells not linked in the current design. (LNK-041)
+1
+set_operating_conditions -analysis_type single -library NangateOpenCellLibrary_ss0p95v125c slow
+1
+set_wire_load_model -name 1K_hvratio_1_1 -library NangateOpenCellLibrary_ss0p95v125c
+1
+set_driving_cell -library NangateOpenCellLibrary_ss0p95v125c -lib_cell BUF_X2 -pin Z [get_ports {Tx_start Tx_data* Rx_link_in*}]
+1
+report_timing -max_paths 100 -delay_type max > $REPORTS_DIR/ss_125c_setup.rpt
+report_timing -max_paths 100 -delay_type min > $REPORTS_DIR/ss_125c_hold.rpt
+report_constraint -all_violators             > $REPORTS_DIR/ss_125c_constraints.rpt
+#------------------------------------------------------------------------------
+# Corner 2: SS - 0.95V, -40C (worst_low)
+#------------------------------------------------------------------------------
+remove_design -all
+Removing design 'Transceiver'...
+1
+set link_path [list * $SSLIB_COLD]
+* NangateOpenCellLibrary_ss0p95vn40c.db
+read_verilog ../SYN/Results/Transceiver_netlist.v
+Loading verilog file '/home/ahesham/ASIC_Project/SYN/Results/Transceiver_netlist.v'
+1
+current_design $top_module
+{"Transceiver"}
+link_design
+Loading db file '/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95vn40c.db'
+Linking design Transceiver...
+Information: 114 (85.07%) library cells are unused in library NangateOpenCellLibrary_ss0p95vn40c.....
+Information: total 114 library cells are unused.
+Design 'Transceiver' was successfully linked.
+1
+read_sdc ../SYN/Results/Transceiver_netlist.sdc
+
+Reading SDC version 1.9...
+Information: Loading library data due to accessing lib cells not linked in the current design. (LNK-041)
+1
+set_operating_conditions -analysis_type single -library NangateOpenCellLibrary_ss0p95vn40c worst_low
+1
+set_wire_load_model -name 1K_hvratio_1_1 -library NangateOpenCellLibrary_ss0p95vn40c
+1
+set_driving_cell -library NangateOpenCellLibrary_ss0p95vn40c -lib_cell BUF_X2 -pin Z [get_ports {Tx_start Tx_data* Rx_link_in*}]
+Information: Loading library data due to accessing lib cells not linked in the current design. (LNK-041)
+1
+report_timing -max_paths 100 -delay_type max > $REPORTS_DIR/ss_n40c_setup.rpt
+report_timing -max_paths 100 -delay_type min > $REPORTS_DIR/ss_n40c_hold.rpt
+report_constraint -all_violators             > $REPORTS_DIR/ss_n40c_constraints.rpt
+#------------------------------------------------------------------------------
+# Corner 3: TT - 1.1V, 25C (typical)
+#------------------------------------------------------------------------------
+remove_design -all
+Removing design 'Transceiver'...
+1
+set link_path [list * $TTLIB]
+* NangateOpenCellLibrary_tt1p1v25c.db
+read_verilog ../SYN/Results/Transceiver_netlist.v
+Loading verilog file '/home/ahesham/ASIC_Project/SYN/Results/Transceiver_netlist.v'
+1
+current_design $top_module
+{"Transceiver"}
+link_design
+Loading db file '/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_tt1p1v25c.db'
+Linking design Transceiver...
+Information: 114 (85.07%) library cells are unused in library NangateOpenCellLibrary_tt1p1v25c.....
+Information: total 114 library cells are unused.
+Design 'Transceiver' was successfully linked.
+1
+read_sdc ../SYN/Results/Transceiver_netlist.sdc
+
+Reading SDC version 1.9...
+1
+set_operating_conditions -analysis_type single -library NangateOpenCellLibrary_tt1p1v25c typical
+1
+set_wire_load_model -name 1K_hvratio_1_1 -library NangateOpenCellLibrary_tt1p1v25c
+1
+set_driving_cell -library NangateOpenCellLibrary_tt1p1v25c -lib_cell BUF_X2 -pin Z [get_ports {Tx_start Tx_data* Rx_link_in*}]
+Information: Loading library data due to accessing lib cells not linked in the current design. (LNK-041)
+1
+report_timing -max_paths 100 -delay_type max > $REPORTS_DIR/tt_25c_setup.rpt
+report_timing -max_paths 100 -delay_type min > $REPORTS_DIR/tt_25c_hold.rpt
+report_constraint -all_violators             > $REPORTS_DIR/tt_25c_constraints.rpt
+#------------------------------------------------------------------------------
+# Corner 4: FF - 1.25V, 0C (fast)
+#------------------------------------------------------------------------------
+remove_design -all
+Removing design 'Transceiver'...
+1
+set link_path [list * $FFLIB_0C]
+* NangateOpenCellLibrary_ff1p25v0c.db
+read_verilog ../SYN/Results/Transceiver_netlist.v
+Loading verilog file '/home/ahesham/ASIC_Project/SYN/Results/Transceiver_netlist.v'
+1
+current_design $top_module
+{"Transceiver"}
+link_design
+Loading db file '/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ff1p25v0c.db'
+Linking design Transceiver...
+Information: 114 (85.07%) library cells are unused in library NangateOpenCellLibrary_ff1p25v0c.....
+Information: total 114 library cells are unused.
+Design 'Transceiver' was successfully linked.
+1
+read_sdc ../SYN/Results/Transceiver_netlist.sdc
+
+Reading SDC version 1.9...
+1
+set_operating_conditions -analysis_type single -library NangateOpenCellLibrary_ff1p25v0c fast
+1
+set_wire_load_model -name 1K_hvratio_1_1 -library NangateOpenCellLibrary_ff1p25v0c
+1
+set_driving_cell -library NangateOpenCellLibrary_ff1p25v0c -lib_cell BUF_X2 -pin Z [get_ports {Tx_start Tx_data* Rx_link_in*}]
+Information: Loading library data due to accessing lib cells not linked in the current design. (LNK-041)
+1
+report_timing -max_paths 100 -delay_type max > $REPORTS_DIR/ff_0c_setup.rpt
+report_timing -max_paths 100 -delay_type min > $REPORTS_DIR/ff_0c_hold.rpt
+report_constraint -all_violators             > $REPORTS_DIR/ff_0c_constraints.rpt
+#------------------------------------------------------------------------------
+# Corner 5: FF - 1.25V, -40C (low_temp)
+#------------------------------------------------------------------------------
+remove_design -all
+Removing design 'Transceiver'...
+1
+set link_path [list * $FFLIB_COLD]
+* NangateOpenCellLibrary_ff1p25vn40c.db
+read_verilog ../SYN/Results/Transceiver_netlist.v
+Loading verilog file '/home/ahesham/ASIC_Project/SYN/Results/Transceiver_netlist.v'
+1
+current_design $top_module
+{"Transceiver"}
+link_design
+Linking design Transceiver...
+Information: 114 (85.07%) library cells are unused in library NangateOpenCellLibrary_ff1p25vn40c.....
+Information: total 114 library cells are unused.
+Design 'Transceiver' was successfully linked.
+1
+read_sdc ../SYN/Results/Transceiver_netlist.sdc
+
+Reading SDC version 1.9...
+1
+set_operating_conditions -analysis_type single -library NangateOpenCellLibrary_ff1p25vn40c low_temp
+1
+set_wire_load_model -name 1K_hvratio_1_1 -library NangateOpenCellLibrary_ff1p25vn40c
+1
+set_driving_cell -library NangateOpenCellLibrary_ff1p25vn40c -lib_cell BUF_X2 -pin Z [get_ports {Tx_start Tx_data* Rx_link_in*}]
+Information: Loading library data due to accessing lib cells not linked in the current design. (LNK-041)
+1
+report_timing -max_paths 100 -delay_type max > $REPORTS_DIR/ff_n40c_setup.rpt
+report_timing -max_paths 100 -delay_type min > $REPORTS_DIR/ff_n40c_hold.rpt
+report_constraint -all_violators             > $REPORTS_DIR/ff_n40c_constraints.rpt
+#start_gui
+exit
+Information: Defining new variable 'FFLIB_0C'. (CMD-041)
+Information: Defining new variable 'REPORTS_DIR'. (CMD-041)
+Information: Defining new variable 'SSLIB_COLD'. (CMD-041)
+Information: Defining new variable 'top_module'. (CMD-041)
+Information: Defining new variable 'FFLIB_COLD'. (CMD-041)
+Information: Defining new variable 'TTLIB'. (CMD-041)
+Information: Defining new variable 'SSLIB_HOT'. (CMD-041)
+
+Timing updates: 5 (5 implicit, 0 explicit) (0 incremental, 5 full)
+Noise updates: 0 (0 implicit, 0 explicit) (0 incremental, 0 full)
+Maximum memory usage for this session: 212.44 MB
+CPU usage for this session: 3 seconds 
+Elapsed time for this session: 7 seconds
+Diagnostics summary: 5 warnings, 13 informationals
+
+Thank you for using pt_shell!

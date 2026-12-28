@@ -1,0 +1,54 @@
+Information: Deserialized np data
+INFO: timer data loaded from /tmp/Transceiver_routing_81783_209303552.timdat
+Information: The RC mode used is DR for design 'Transceiver'. (NEX-022)
+Extracting design(INC): Transceiver_routing 
+Information: coupling capacitance is created explicitly. (NEX-029)
+****************************************
+Report : timing
+        -path_type full
+        -delay_type max
+        -max_paths 1
+        -report_by design
+Design : Transceiver
+Version: O-2018.06-SP1
+Date   : Fri Dec 25 00:48:04 2026
+****************************************
+Information: Timer using 'SI, Timing Window Analysis, CRPR'. (TIM-050)
+
+  Startpoint: TX0/tx_data_reg_reg[7] (rising edge-triggered flip-flop clocked by MASTER_CLK)
+  Endpoint: Tx_link_out[0] (output port clocked by MASTER_CLK)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: MASTER_CLK
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock MASTER_CLK (rise edge)                     0.00      0.00
+  clock network delay (propagated)                 0.23      0.23
+
+  TX0/tx_data_reg_reg[7]/CK (DFFR_X1)              0.00      0.23 r
+  TX0/tx_data_reg_reg[7]/Q (DFFR_X1)               0.37      0.60 r
+  U136/ZN (XNOR2_X2)                               0.14      0.74 r
+  U183/Z (XOR2_X2)                                 0.19      0.93 r
+  U185/ZN (XNOR2_X2)                               0.14      1.07 r
+  U186/ZN (NOR2_X1)                                0.04      1.11 f
+  U187/ZN (AOI211_X1)                              0.22      1.33 r
+  Tx_link_out[0] (out)                             0.06      1.39 r
+  data arrival time                                          1.39
+
+  clock MASTER_CLK (rise edge)                     1.76      1.76
+  clock network delay (ideal)                      0.00      1.76
+  clock reconvergence pessimism                    0.00      1.76
+  clock uncertainty                               -0.05      1.71
+  output external delay                           -0.35      1.36
+  data required time                                         1.36
+  ------------------------------------------------------------------------
+  data required time                                         1.36
+  data arrival time                                         -1.39
+  ------------------------------------------------------------------------
+  slack (VIOLATED)                                          -0.03
+
+
+1

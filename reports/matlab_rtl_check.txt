@@ -1,0 +1,50 @@
+==================================================================================================
+           MATLAB Golden (.hex) vs. RTL Automated Verification Report
+==================================================================================================
+Generated : 2026-12-24 14:49:29
+Golden    : C:\Users\user\Desktop\ahmed\collage\projects\ASIC\tb\vectors\tx_golden.hex, C:\Users\user\Desktop\ahmed\collage\projects\ASIC\tb\vectors\top_scenarios.hex
+RTL dump  : C:\Users\user\Desktop\ahmed\collage\projects\ASIC\sim\rtl_top_dump.hex
+Sim log   : C:\Users\user\Desktop\ahmed\collage\projects\ASIC\sim\sim.log
+
+1. SCENARIO-BY-SCENARIO COMPARISON (MATLAB vs. RTL)
+------------------------------------------------------------------------------------------------------------
+Row Res  Case                    PLD HDR Mask (Bits)          PLD Mask (Bits)           TX0/TX1   W0  W1  RXD
+------------------------------------------------------------------------------------------------------------
+01  PASS Clean packet            5A3 0000 (none)              0000 (none)               7EBE/5A35 1/0 1/0 5A3
+02  PASS Clean (all-zero)        000 0000 (none)              0000 (none)               7EBE/0000 1/0 1/0 000
+03  PASS Clean (all-ones)        7FF 0000 (none)              0000 (none)               7EBE/7FFF 1/0 1/0 7FF
+04  PASS 1-bit HDR err           5A3 0002:1b[P1(b1)]          0000 (none)               7EBE/5A35 0/1 0/0 000
+05  PASS 1-bit HDR err           5A3 0100:1b[D4(b8)]          0000 (none)               7EBE/5A35 0/1 0/0 000
+06  PASS 1-bit PLD err           5A3 0000 (none)              0200:1b[D5(b9)]           7EBE/5A35 1/0 0/1 000
+07  PASS 1-bit PLD err           5A3 0000 (none)              0001:1b[P0(b0)]           7EBE/5A35 1/0 0/1 000
+08  PASS 2-bit HDR err           5A3 0003:2b[P0(b0),P1(b1)]   0000 (none)               7EBE/5A35 0/1 0/0 000
+09  PASS 2-bit PLD err           5A3 0000 (none)              4100:2b[D4(b8),D10(b14)]  7EBE/5A35 1/0 0/1 000
+10  PASS Payload==Header (7EB)   7EB 0000 (none)              0000 (none)               7EBE/7EBE 1/0 1/0 7EB
+11  PASS Clean packet            31C 0000 (none)              0000 (none)               7EBE/31C3 1/0 1/0 31C
+12  PASS 1-bit HDR err (pld=7EB) 7EB 0002:1b[P1(b1)]          0000 (none)               7EBE/7EBE 0/1 0/0 000
+13  PASS Clean packet            2B5 0000 (none)              0000 (none)               7EBE/2B56 1/0 1/0 2B5
+
+2. COVERAGE BY REQUIRED SCENARIO CATEGORY
+--------------------------------------------------------------------------------------------------
+  Normal clean packet       :  5 / 5  matched
+  1-bit error in header     :  3 / 3  matched
+  1-bit error in payload    :  2 / 2  matched
+  2-bit error in header     :  1 / 1  matched
+  2-bit error in payload    :  1 / 1  matched
+  Payload == Header (7EB)   :  1 / 1  matched
+
+3. QUESTASIM LOG & SVA CHECKS
+--------------------------------------------------------------------------------------------------
+  Phase TX_TEST  :  21 / 21  passed (failed=0)
+  Phase RX_TEST  : 108 / 108 passed (failed=0)
+  Phase TOP_TEST : 220 / 220 passed (failed=0)
+  Total checks   : 349 / 349 passed (failed=0)
+  SVA errors     : 0
+  Overall banner : PASS
+  Tool messages  : 0 Error/Fatal, 0 Warning
+
+==================================================================================================
+  MATLAB <-> RTL Scenarios : 13 / 13 matched (0 mismatches)
+  Simulation Log Checks    : PASS
+  OVERALL STATUS           : PASS
+==================================================================================================

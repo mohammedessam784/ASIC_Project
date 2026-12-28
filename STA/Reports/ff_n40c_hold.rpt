@@ -1,0 +1,133 @@
+****************************************
+Report : timing
+	-path_type full
+	-delay_type min
+	-slack_lesser_than 0.00
+	-max_paths 100
+Design : Transceiver
+Version: G-2012.06-SP2
+Date   : Fri Dec 28 08:45:11 2018
+****************************************
+
+
+  Startpoint: RX0/current_state_reg[0]
+               (rising edge-triggered flip-flop clocked by MASTER_CLK)
+  Endpoint: RX0/current_state_reg[1]
+               (rising edge-triggered flip-flop clocked by MASTER_CLK)
+  Path Group: MASTER_CLK
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock MASTER_CLK (rise edge)                            0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  RX0/current_state_reg[0]/CK (DFFS_X1)                   0.00       0.00 r
+  RX0/current_state_reg[0]/QN (DFFS_X1)                   0.04       0.04 f
+  RX0/current_state_reg[1]/SI (SDFFS_X1)                  0.01       0.04 f
+  data arrival time                                                  0.04
+
+  clock MASTER_CLK (rise edge)                            0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.10       0.10
+  RX0/current_state_reg[1]/CK (SDFFS_X1)                             0.10 r
+  library hold time                                      -0.00       0.10
+  data required time                                                 0.10
+  ------------------------------------------------------------------------------
+  data required time                                                 0.10
+  data arrival time                                                 -0.04
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.06
+
+
+  Startpoint: TX0/current_state_reg[0]
+               (rising edge-triggered flip-flop clocked by MASTER_CLK)
+  Endpoint: TX0/current_state_reg[0]
+               (rising edge-triggered flip-flop clocked by MASTER_CLK)
+  Path Group: MASTER_CLK
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock MASTER_CLK (rise edge)                            0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  TX0/current_state_reg[0]/CK (DFFR_X1)                   0.00       0.00 r
+  TX0/current_state_reg[0]/QN (DFFR_X1)                   0.04       0.04 f
+  U180/ZN (AND2_X1)                                       0.02       0.06 f
+  TX0/current_state_reg[0]/D (DFFR_X1)                    0.01       0.07 f
+  data arrival time                                                  0.07
+
+  clock MASTER_CLK (rise edge)                            0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.10       0.10
+  TX0/current_state_reg[0]/CK (DFFR_X1)                              0.10 r
+  library hold time                                       0.01       0.11
+  data required time                                                 0.11
+  ------------------------------------------------------------------------------
+  data required time                                                 0.11
+  data arrival time                                                 -0.07
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.04
+
+
+  Startpoint: TX0/current_state_reg[0]
+               (rising edge-triggered flip-flop clocked by MASTER_CLK)
+  Endpoint: TX0/clk_gate_tx_data_reg_reg/latch
+               (rising clock gating-check end-point clocked by MASTER_CLK)
+  Path Group: **clock_gating_default**
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock MASTER_CLK (rise edge)                            0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  TX0/current_state_reg[0]/CK (DFFR_X1)                   0.00       0.00 r
+  TX0/current_state_reg[0]/QN (DFFR_X1)                   0.05       0.05 r
+  U180/ZN (AND2_X1)                                       0.02       0.07 r
+  TX0/clk_gate_tx_data_reg_reg/latch/E (CLKGATETST_X1)
+                                                          0.01       0.08 r
+  data arrival time                                                  0.08
+
+  clock MASTER_CLK (rise edge)                            0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.10       0.10
+  TX0/clk_gate_tx_data_reg_reg/latch/CK (CLKGATETST_X1)              0.10 r
+  clock gating hold time                                 -0.00       0.10
+  data required time                                                 0.10
+  ------------------------------------------------------------------------------
+  data required time                                                 0.10
+  data arrival time                                                 -0.08
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.02
+
+
+  Startpoint: RX0/current_state_reg[1]
+               (rising edge-triggered flip-flop clocked by MASTER_CLK)
+  Endpoint: RX0/current_state_reg[1]
+               (rising edge-triggered flip-flop clocked by MASTER_CLK)
+  Path Group: MASTER_CLK
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock MASTER_CLK (rise edge)                            0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  RX0/current_state_reg[1]/CK (SDFFS_X1)                  0.00       0.00 r
+  RX0/current_state_reg[1]/QN (SDFFS_X1)                  0.06       0.06 f
+  U135/ZN (NOR2_X1)                                       0.02       0.08 r
+  RX0/current_state_reg[1]/SE (SDFFS_X1)                  0.01       0.09 r
+  data arrival time                                                  0.09
+
+  clock MASTER_CLK (rise edge)                            0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.10       0.10
+  RX0/current_state_reg[1]/CK (SDFFS_X1)                             0.10 r
+  library hold time                                      -0.00       0.10
+  data required time                                                 0.10
+  ------------------------------------------------------------------------------
+  data required time                                                 0.10
+  data arrival time                                                 -0.09
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.01
+
+
+1

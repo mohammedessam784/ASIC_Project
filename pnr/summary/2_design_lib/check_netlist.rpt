@@ -1,0 +1,12 @@
+****************************************
+Report : check_netlist
+        -cells
+        -nets
+        -ports
+Design : Transceiver
+Version: O-2018.06-SP1
+Date   : Fri Dec 25 00:46:09 2026
+****************************************
+Warning: In design 'Transceiver', 'hierarchical' net '*Logic0*' has no drivers. (DCHK-010)
+Warning: In design 'Transceiver', 'hierarchical' net '*Logic1*' has no drivers. (DCHK-010)
+1

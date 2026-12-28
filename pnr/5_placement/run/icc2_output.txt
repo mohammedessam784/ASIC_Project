@@ -1,0 +1,50 @@
+
+Loading user preference file /home/ICer/.synopsys_icc2_gui/preferences.tcl
+icc2_shell> source ../../common/pnr_setup.tcl
+icc2_shell> open_lib $dlib
+Information: Loading library file '/mnt/hgfs/ASIC_Shared/project/ASIC_project/pnr/2_design_lib/results/Transceiver.dlib' (FILE-007)
+Information: Loading library file '/mnt/hgfs/ASIC_Shared/project/ASIC_project/pnr/1_ndm/ndm/nangate45_physical_only.ndm' (FILE-007)
+Information: Loading library file '/mnt/hgfs/ASIC_Shared/project/ASIC_project/pnr/1_ndm/ndm/NangateOpenCellLibrary_c.ndm' (FILE-007)
+{Transceiver.dlib}
+icc2_shell> open_block Transceiver_placement
+Information: User units loaded from library 'NangateOpenCellLibrary_c' (LNK-040)
+Opening block 'Transceiver.dlib:Transceiver_placement.design' in edit mode
+Information: loading PG routing via master rules, patterns, strategies and strategy via rules.
+{Transceiver.dlib:Transceiver_placement.design}
+icc2_shell> start_gui
+Begin building search trees for block Transceiver.dlib:Transceiver_placement.design
+Done building search trees for block Transceiver.dlib:Transceiver_placement.design (time 0s)
+icc2_shell> link_block
+Using libraries: Transceiver.dlib nangate45_physical_only NangateOpenCellLibrary_c
+Warning: In library Transceiver.dlib, no block views exist for block Transceiver. (LNK-064)
+Visiting block Transceiver.dlib:Transceiver_placement.design
+Design 'Transceiver' was successfully linked.
+1
+icc2_shell> change_selection [get_cells -filter {ref_name==TAP}]
+icc2_shell> gui_set_layout_layer_visibility -toggle [get_layers -filter {mask_name == metal10} -quiet]
+1
+icc2_shell> gui_set_layout_layer_visibility -toggle [get_layers -filter {mask_name == metal9} -quiet]
+1
+icc2_shell> gui_set_layout_layer_visibility -toggle [get_layers -filter {mask_name == metal8} -quiet]
+1
+icc2_shell> gui_set_layout_layer_visibility -toggle [get_layers -filter {mask_name == metal7} -quiet]
+1
+icc2_shell> gui_set_layout_layer_visibility -toggle [get_layers -filter {mask_name == metal6} -quiet]
+1
+icc2_shell> sh grep -A12 "Legality Rules" ../results/reports/legality.rpt
+Legality Rules                 Moveable AppFixed UserFixed   Total 
+-------------------------------------------------------------------
+overlap                               0        0        0        0
+spacing_rule                          0        0        0        0
+cell_on_site                          0        0        0        0
+legal_orient                          0        0        0        0
+pg_drc                                0        0        0        0
+-------------------------------------------------------------------
+Total Violations                      0        0        0        0
+===================================================================
+NPLDRC Place Cache: unique cache elements 73
+NPLDRC Place Cache: hit rate  16.1%  (73 / 87)
+NPLDRC Access Cache: unique cache elements 73
+icc2_shell> change_selection [get_cells PLACE_HFSBUF*]
+icc2_shell> exit
+icc2_shell> 

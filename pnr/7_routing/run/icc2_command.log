@@ -1,0 +1,146 @@
+#@ # 
+#@ # Running icc2_shell Version O-2018.06-SP1 for linux64 -- Jul 17, 2018
+#@ # Date:   Fri Dec 25 09:40:51 2026
+#@ # Run by: ICer@IC_EDA
+#@ 
+
+source ../../common/pnr_setup.tcl
+open_lib $dlib
+open_block Transceiver_routing
+start_gui
+gui_set_pref_value -category {SelectByNamePalette} -key {ObjectType} -value {Logical Cells}
+link_block
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {16.8820 13.3455}
+win_set_filter -visible -class cell -filter {hard_macro_margin hard_margin route_blockage_margin soft_margin}
+win_set_filter -visible -class placement_blockage -filter {wiring} -layer {0-34}
+win_set_filter -expand_cell_types {soft_macro  }
+win_set_select_class -visible {cell port bound routing_blockage shaping_blockage pg_region pin_blockage block_shielding topology_node topology_edge core_area die_area edit_group shape via terminal fill_cell placement_blockage }
+win_set_filter -class cell -filter {cell_array hard_macro_margin hard_margin route_blockage_margin soft_margin}
+win_set_filter -class placement_blockage -filter {wiring} -layer {0-34}
+win_set_select_class {cell port bound routing_blockage shaping_blockage pg_region pin_blockage topology_node topology_edge edit_group shape via placement_blockage }
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {22.1445 16.0190}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {22.1195 16.0315}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {28.0540 20.2590}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {27.5500 20.0850}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {7.6865 13.2400}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {10.3940 13.7620}
+gui_zoom -window [gui_get_current_window -view] -full
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_via7 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_metal8 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_via8 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_metal9 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_via9 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_metal10 -value false
+win_set_filter -visible -class routing_blockage -layer {13-18}
+win_set_filter -visible -class shape -filter {} -layer {13-18}
+win_set_filter -visible -class via -filter {} -layer {13-18}
+win_set_filter -visible -class terminal -filter {}  -layer {13-18}
+win_set_filter -class routing_blockage -layer {13-18}
+win_set_filter -class shape -filter {} -layer {13-18}
+win_set_filter -class via -filter {} -layer {13-18}
+change_selection [get_cells -filter {ref_name=~FILLCELL*}]
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_metal1 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_via1 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_metal2 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_via2 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_metal3 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_via3 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_metal4 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_via4 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_metal5 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_via5 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_metal6 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_via6 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_metal7 -value false
+win_set_filter -visible -class routing_blockage -layer {0-18}
+win_set_filter -visible -class shape -filter {} -layer {0-18}
+win_set_filter -visible -class via -filter {} -layer {0-18}
+win_set_filter -visible -class terminal -filter {}  -layer {0-18}
+win_set_filter -class routing_blockage -layer {0-18}
+win_set_filter -class shape -filter {} -layer {0-18}
+win_set_filter -class via -filter {} -layer {0-18}
+sh  grep "TOTAL VIOL" ../results/reports/drc.rpt
+sh grep -E "short|open nets" ../results/reports/lvs.rpt
+gui_show_map -window [gui_get_current_window -types Layout -mru] -map {cellDensityMap} -show {true}
+gui_set_map_option -map {cellDensityMap} -option {area_type} -value {Reset}
+gui_set_map_option -map {cellDensityMap} -option {area_type} -value {WholeDesign}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {24.1750 19.1430}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {22.2900 17.6945}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {22.1920 17.7775}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {27.9085 14.8080}
+gui_set_map_option -map {cellDensityMap} -option {grid_dimension} -value {2}
+gui_set_map_option -map {cellDensityMap} -option {solid_filled_grids} -value {false}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {15.3180 11.8090}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {21.0290 17.0830}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {19.9190 14.8125}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {16.9300 16.8155}
+gui_set_map_option -map {cellDensityMap} -option {area_type} -value {Reset}
+gui_set_map_option -map {cellDensityMap} -option {area_type} -value {WholeDesign}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {20.6690 3.8550}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {20.6640 3.8625}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {20.7305 3.9780}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {20.7260 3.9850}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {20.7210 3.9925}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {20.6980 4.0180}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {16.9415 4.6895}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {16.9225 4.7145}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {19.9475 3.8800}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {21.5525 5.2830}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {21.5555 5.2800}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {21.5575 5.2785}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {21.5690 5.2670}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {25.2120 1.8015}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {24.2945 15.8445}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {24.2845 15.8570}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {24.2480 15.8335}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {24.1585 15.6335}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {20.7500 4.3860}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {20.8145 4.1110}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {21.7540 5.0640}
+gui_show_map -window [gui_get_current_window -types Layout -mru] -map {cellDensityMap} -show {false}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {21.1200 5.1855}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {21.1145 5.1920}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {22.2525 4.1250}
+change_selection 
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {23.2475 8.6525}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {23.2560 8.6555}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {23.2565 8.6580}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {23.2740 8.7135}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {23.2735 8.7170}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {23.2740 8.7195}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {24.0685 12.6525}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {24.0765 12.6335}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {31.7870 21.2235}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {29.5230 21.2995}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {28.4115 21.3055}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {25.7745 18.9320}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {25.8150 18.2990}
+gui_show_map -window [gui_get_current_window -types Layout -mru] -map {pinDensityMap} -show {true}
+gui_show_map -window [gui_get_current_window -types Layout -mru] -map {cellDensityMap} -show {true}
+gui_set_map_option -map {cellDensityMap} -option {area_type} -value {Reset}
+gui_set_map_option -map {cellDensityMap} -option {area_type} -value {WholeDesign}
+gui_set_map_option -map {cellDensityMap} -option {hierarchical} -value {false}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {23.7755 15.7095}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {23.7830 15.7220}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {22.5285 16.4780}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {22.5210 16.4720}
+gui_set_map_option -map {cellDensityMap} -option {solid_filled_grids} -value {true}
+gui_set_map_option -map {cellDensityMap} -option {num_bins} -value {5}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {17.4580 13.0680}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {17.5075 13.0145}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {17.5220 13.0645}
+gui_set_map_option -map {cellDensityMap} -option {num_bins} -value {2}
+gui_set_map_option -map {cellDensityMap} -option {num_bins} -value {10}
+gui_set_map_option -map {cellDensityMap} -option {max_threshold} -value {1}
+gui_set_map_option -map {cellDensityMap} -option {max_threshold} -value {0.5}
+gui_set_map_option -map {cellDensityMap} -option {max_threshold} -value {0.3}
+gui_set_map_option -map {cellDensityMap} -option {text} -value {false}
+gui_set_map_option -map {cellDensityMap} -option {text} -value {true}
+gui_set_map_option -map {cellDensityMap} -option {hierarchical} -value {true}
+gui_show_map -window [gui_get_current_window -types Layout -mru] -map {rail_power} -show {true}
+gui_set_map_option -map {rail_power} -option {granularity} -value {Density}
+gui_set_map_option -map {rail_power} -option {histogram} -value {true}
+gui_show_map -window [gui_get_current_window -types Layout -mru] -map {rail_power} -show {false}
+gui_show_map -window [gui_get_current_window -types Layout -mru] -map {rail_power} -show {false}
+exit
+exit

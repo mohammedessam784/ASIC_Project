@@ -1,0 +1,398 @@
+
+                      IC Compiler II Library Manager (TM)
+
+             Version O-2018.06-SP1 for linux64 - Jul 17, 2018 -SLE
+
+                    Copyright (c) 1988 - 2018 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+            or distribution of this software is strictly prohibited.
+
+#############################################################
+# ndm_run.tcl - Entry point (1_ndm)
+#############################################################
+# Normally started by the Makefile:   cd pnr && make ndm
+# Manual run from inside pnr/1_ndm/run/:
+#   icc2_lm_shell -f ndm_run.tcl | tee ndm.log
+#############################################################
+source -echo -verbose ../../common/pnr_setup.tcl
+#############################################################
+# pnr_setup.tcl - Shared settings for ALL P&R stages
+#############################################################
+# Every stage sources this file from <stage>/run/
+# -> edit paths / names HERE only, not in each stage.
+#############################################################
+# -----------------------------------------------------------
+# Design
+# -----------------------------------------------------------
+set design     "Transceiver"
+Transceiver
+set clk_name   "MASTER_CLK"   ;# clock name in the SYN team SDC (create_clock -name MASTER_CLK)
+MASTER_CLK
+set rst_name   "rst_n"
+rst_n
+# -----------------------------------------------------------
+# Nangate 45nm / FreePDK45 kit
+# -----------------------------------------------------------
+set sc_dir    "/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12"
+/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12
+set lib_dir   "$sc_dir/lib/Front_End/Liberty/NLDM"
+/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM
+# The kit's FreePDK45_10m.tf has a syntax error in the via5 section
+# (metal6 gets swallowed) -> use the fixed copy kept in pnr/common/
+set tech_file "../../common/FreePDK45_10m_fixed.tf"
+../../common/FreePDK45_10m_fixed.tf
+# Corners used in the project
+set db_ss     "$lib_dir/NangateOpenCellLibrary_ss0p95v125c.db"   ;# setup (slow, hot)
+/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95v125c.db
+set db_ff     "$lib_dir/NangateOpenCellLibrary_ff1p25vn40c.db"   ;# hold  (fast, cold)
+/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ff1p25vn40c.db
+set db_tt     "$lib_dir/NangateOpenCellLibrary_tt1p1v25c.db"     ;# typical / power (PrimeTime only)
+/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_tt1p1v25c.db
+# TODO: verify the exact LEF name on the VM:
+#   find $sc_dir/lib/Back_End -name "*.lef"
+set lef_file  "$sc_dir/lib/Back_End/lef/NangateOpenCellLibrary.macro.lef"
+/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Back_End/lef/NangateOpenCellLibrary.macro.lef
+set tlup_max  "$sc_dir/tech/rcxt/FreePDK45_10m_Cmax.tlup"
+/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/tech/rcxt/FreePDK45_10m_Cmax.tlup
+set tlup_min  "$sc_dir/tech/rcxt/FreePDK45_10m_Cmin.tlup"
+/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/tech/rcxt/FreePDK45_10m_Cmin.tlup
+set tlup_map  "$sc_dir/tech/rcxt/FreePDK45_10m.map"
+/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/tech/rcxt/FreePDK45_10m.map
+# -----------------------------------------------------------
+# Hand-off from synthesis (ASIC_project/SYN/Results/)
+# -----------------------------------------------------------
+set syn_netlist "../../../SYN/Results/${design}_netlist.v"
+../../../SYN/Results/Transceiver_netlist.v
+set syn_sdc     "../../../SYN/Results/${design}_netlist.sdc"
+../../../SYN/Results/Transceiver_netlist.sdc
+# -----------------------------------------------------------
+# Libraries produced by 1_ndm and 2_design_lib
+# -----------------------------------------------------------
+set ndm_name  "nangate45"
+nangate45
+set ndm_dir   "../../1_ndm/ndm"
+../../1_ndm/ndm
+set dlib      "../../2_design_lib/results/${design}.dlib"
+../../2_design_lib/results/Transceiver.dlib
+# -----------------------------------------------------------
+# Metal stack (FreePDK45: metal1 .. metal10)
+# -----------------------------------------------------------
+set h_layers {metal1 metal3 metal5 metal7 metal9}
+metal1 metal3 metal5 metal7 metal9
+set v_layers {metal2 metal4 metal6 metal8 metal10}
+metal2 metal4 metal6 metal8 metal10
+# -----------------------------------------------------------
+# Helpers used by stages 3..7
+# -----------------------------------------------------------
+# Open previous stage checkpoint and work on a fresh copy.
+# -force: re-running a stage OVERWRITES its old block
+# (no need to delete anything by hand).
+proc open_stage {prev current} {
+    global design dlib
+    open_lib $dlib
+    open_block ${design}_${prev}
+    copy_block -force -from_block ${design}_${prev} -to_block ${design}_${current}.design
+    current_block ${design}_${current}.design
+}
+# Save the checkpoint that the next stage opens (overwrites old one)
+proc save_stage {current} {
+    global design
+    save_block -force -as ${design}_${current} ${design}.dlib:${design}_${current}.design
+}
+# Re-connect PG pins of every (new) cell
+proc connect_pg {} {
+    connect_pg_net -net VDD [get_pins -hierarchical */VDD]
+    connect_pg_net -net VSS [get_pins -hierarchical */VSS]
+}
+# -----------------------------------------------------------
+# GUI on/off (used by the Makefile)
+# -----------------------------------------------------------
+# make <stage>        -> batch: no GUI, the tool exits by itself
+# make <stage> GUI=1  -> opens the GUI and stays open (type exit to continue)
+proc gui_enabled {} {
+    return [expr {[info exists ::env(GUI)] && $::env(GUI) eq "1"}]
+}
+proc gui_if_enabled {} {
+    if {[gui_enabled]} { start_gui }
+}
+# If the stage script stops on an error -> exit with code 1,
+# so "make" stops here and does not run the next stages.
+if {[catch {source -echo -verbose ../script/ndm.tcl} err]} {
+    puts "PNR_FLOW_ERROR: ndm.tcl stopped: $err"
+    if {![gui_enabled]} { exit 1 }
+}
+#############################################################
+# ndm.tcl - NDM reference library from Nangate 45nm
+#############################################################
+# Inputs (from pnr_setup.tcl): tech_file, db_ss, lef_file
+# Output: ../ndm/${ndm_name}_1.ndm (+ physical_only)
+#############################################################
+create_workspace -flow exploration -technology $tech_file $ndm_name
+Warning: FreePDK45_10m_fixed.tf line 1096, ContactCode 'VIA45' has undefined or zero-enclosures. (TECH-250)
+Warning: FreePDK45_10m_fixed.tf line 1113, ContactCode 'VIA56' has undefined or zero-enclosures. (TECH-250)
+Warning: FreePDK45_10m_fixed.tf line 1147, ContactCode 'VIA78' has undefined or zero-enclosures. (TECH-250)
+Warning: FreePDK45_10m_fixed.tf line 1164, ContactCode 'VIA89' has undefined or zero-enclosures. (TECH-250)
+Warning: FreePDK45_10m_fixed.tf line 1181, ContactCode 'VIA910' has undefined or zero-enclosures. (TECH-250)
+Information: Loading technology file '/mnt/hgfs/ASIC_Shared/project/ASIC_project/pnr/common/FreePDK45_10m_fixed.tf' (FILE-007)
+... created workspace nangate45 in exploration flow
+set_app_options -list {lib.workspace.save_design_views {true}}
+lib.workspace.save_design_views true
+set_app_options -list {lib.workspace.keep_all_physical_cells {true}}
+lib.workspace.keep_all_physical_cells true
+set_app_options -list {lib.workspace.save_layout_views {true}}
+lib.workspace.save_layout_views true
+# Logical/timing view (same .db used in synthesis)
+read_db [list $db_ss $db_tt $db_ff ]
+Information: Loading db file '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95v125c.db' (FILE-007)
+Information: Loading db file '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_tt1p1v25c.db' (FILE-007)
+Information: Loading db file '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ff1p25vn40c.db' (FILE-007)
+{NangateOpenCellLibrary_ss0p95v125c NangateOpenCellLibrary_tt1p1v25c NangateOpenCellLibrary_ff1p25vn40c}
+# Physical view (cell sizes, pins, blockages)
+read_lef -merge_action Add $lef_file
+Information: The default value of lib.workspace.library_developer_mode will be 'true' in future release. (LMUI-054)
+Warning: '-merge_action' will be ignored when read LEF into a new library. (LEFR-029)
+Information: Loading LEF file '/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Back_End/lef/NangateOpenCellLibrary.macro.lef' (FILE-007)
+Information: Read LEF into a new library 'NangateOpenCellLibrary.macro'. (LEFR-022)
+Information: Changed the site definition for the AND2_X1 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the AND2_X2 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the AND2_X4 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the AND3_X1 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the AND3_X2 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the AND3_X4 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the AND4_X1 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the AND4_X2 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the AND4_X4 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the ANTENNA_X1 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the AOI211_X1 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the AOI211_X2 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the AOI211_X4 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the AOI21_X1 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the AOI21_X2 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the AOI21_X4 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the AOI221_X1 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the AOI221_X2 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the AOI221_X4 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the AOI222_X1 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the AOI222_X2 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the AOI222_X4 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the AOI22_X1 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the AOI22_X2 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the AOI22_X4 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the BUF_X1 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the BUF_X16 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the BUF_X2 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the BUF_X32 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the BUF_X4 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the BUF_X8 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the CLKBUF_X1 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the CLKBUF_X2 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the CLKBUF_X3 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the CLKGATETST_X1 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the CLKGATETST_X2 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the CLKGATETST_X4 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the CLKGATETST_X8 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the CLKGATE_X1 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the CLKGATE_X2 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the CLKGATE_X4 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the CLKGATE_X8 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the DFFRS_X1 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the DFFRS_X2 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the DFFR_X1 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the DFFR_X2 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the DFFS_X1 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the DFFS_X2 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the DFF_X1 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the DFF_X2 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the DLH_X1 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the DLH_X2 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the DLL_X1 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the DLL_X2 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the FA_X1 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the FILLCELL_X1 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the FILLCELL_X16 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the FILLCELL_X2 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the FILLCELL_X32 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the FILLCELL_X4 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the FILLCELL_X8 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the HA_X1 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the INV_X1 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the INV_X16 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the INV_X2 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the INV_X32 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the INV_X4 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the INV_X8 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the LOGIC0_X1 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the LOGIC1_X1 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the MUX2_X1 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the MUX2_X2 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the NAND2_X1 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the NAND2_X2 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the NAND2_X4 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the NAND3_X1 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the NAND3_X2 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the NAND3_X4 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the NAND4_X1 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the NAND4_X2 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the NAND4_X4 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the NOR2_X1 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the NOR2_X2 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the NOR2_X4 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the NOR3_X1 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the NOR3_X2 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the NOR3_X4 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the NOR4_X1 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the NOR4_X2 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the NOR4_X4 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the OAI211_X1 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the OAI211_X2 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the OAI211_X4 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the OAI21_X1 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the OAI21_X2 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the OAI21_X4 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the OAI221_X1 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the OAI221_X2 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the OAI221_X4 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the OAI222_X1 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the OAI222_X2 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the OAI222_X4 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the OAI22_X1 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the OAI22_X2 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the OAI22_X4 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the OAI33_X1 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the OR2_X1 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the OR2_X2 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the OR2_X4 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the OR3_X1 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the OR3_X2 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the OR3_X4 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the OR4_X1 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the OR4_X2 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the OR4_X4 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the SDFFRS_X1 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the SDFFRS_X2 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the SDFFR_X1 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the SDFFR_X2 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the SDFFS_X1 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the SDFFS_X2 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the SDFF_X1 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the SDFF_X2 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the TBUF_X1 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the TBUF_X16 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the TBUF_X2 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the TBUF_X4 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the TBUF_X8 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the TINV_X1 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the TLAT_X1 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the XNOR2_X1 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the XNOR2_X2 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the XOR2_X1 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the XOR2_X2 library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+Information: Changed the site definition for the TAP library cell to unit from FreePDK45_38x28_10R_NP_162NW_34O. (LEFR-064)
+{NangateOpenCellLibrary.macro}
+# Nangate LEF marks FILLCELL as "CLASS CORE" (not CORE SPACER), so
+# create_stdcell_fillers warned CHF-011 "not marked filler type"
+# and left 1-site gaps. Mark them as fillers here (only settable
+# in icc2_lm_shell, not in icc2_shell -> ATTR-25).
+set_attribute [get_lib_cells */FILLCELL_X*] design_type filler
+{NangateOpenCellLibrary_ss0p95v125c/FILLCELL_X1 NangateOpenCellLibrary_ss0p95v125c/FILLCELL_X2 NangateOpenCellLibrary_ss0p95v125c/FILLCELL_X4 NangateOpenCellLibrary_ss0p95v125c/FILLCELL_X8 NangateOpenCellLibrary_ss0p95v125c/FILLCELL_X16 NangateOpenCellLibrary_ss0p95v125c/FILLCELL_X32 NangateOpenCellLibrary_tt1p1v25c/FILLCELL_X1 NangateOpenCellLibrary_tt1p1v25c/FILLCELL_X2 NangateOpenCellLibrary_tt1p1v25c/FILLCELL_X4 NangateOpenCellLibrary_tt1p1v25c/FILLCELL_X8 NangateOpenCellLibrary_tt1p1v25c/FILLCELL_X16 NangateOpenCellLibrary_tt1p1v25c/FILLCELL_X32 NangateOpenCellLibrary_ff1p25vn40c/FILLCELL_X1 NangateOpenCellLibrary_ff1p25vn40c/FILLCELL_X2 NangateOpenCellLibrary_ff1p25vn40c/FILLCELL_X4 NangateOpenCellLibrary_ff1p25vn40c/FILLCELL_X8 NangateOpenCellLibrary_ff1p25vn40c/FILLCELL_X16 NangateOpenCellLibrary_ff1p25vn40c/FILLCELL_X32 NangateOpenCellLibrary.macro/FILLCELL_X1/design NangateOpenCellLibrary.macro/FILLCELL_X16/design NangateOpenCellLibrary.macro/FILLCELL_X2/design NangateOpenCellLibrary.macro/FILLCELL_X32/design NangateOpenCellLibrary.macro/FILLCELL_X4/design NangateOpenCellLibrary.macro/FILLCELL_X8/design}
+# Same problem with the tap cell: LEF says "CLASS core" -> mark it
+# as a well tap so create_tap_cells / legalizer treat it correctly.
+set_attribute [get_lib_cells */TAP] design_type well_tap
+{NangateOpenCellLibrary.macro/TAP/design}
+group_libs
+...Created 2 lib groups
+...Created sub-workspace NangateOpenCellLibrary_c with type normal: 3 logical libs, 1 physical lib, 0 scaling groups.
+...Created sub-workspace nangate45_physical_only with type physical_only.
+...Created 2 sub-workspaces
+sh rm -rf $ndm_dir
+process_workspaces -force -directory $ndm_dir
+
+Checking workspace NangateOpenCellLibrary_c ...
+Checking libraries...
+Using NangateOpenCellLibrary_ss0p95v125c as the base library.
+Warning: Application option 'lib.workspace.keep_all_physical_cells' will be ignored in the exploration flow. (LMUI-061)
+Information: Combined 134 physical designs:134 with a design view (44 had ports reordered); (LM-034)
+Information: Skipped 1 physical design (LM-052)
+... creating frames for NangateOpenCellLibrary_c
+Warning: Block AND2_X1.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block AND2_X2.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block AND3_X1.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block AND3_X2.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block AND3_X4.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block AND4_X1.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block AND4_X2.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block AND4_X4.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block AOI222_X4.frame has a very large regular routing blockage RB_3 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block BUF_X1.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block BUF_X16.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block BUF_X32.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block CLKBUF_X1.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block CLKGATE_X2.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block CLKGATE_X4.frame has a very large regular routing blockage RB_1 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block DFFS_X1.frame has a very large regular routing blockage RB_3 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block DFFS_X2.frame has a very large regular routing blockage RB_4 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block DFF_X1.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block FA_X1.frame has a very large regular routing blockage RB_3 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: There is no via region created in block 'FILLCELL_X1.frame'. Please check your design and settings. (FRAM-069)
+Warning: There is no via region created in block 'FILLCELL_X2.frame'. Please check your design and settings. (FRAM-069)
+Warning: There is no via region created in block 'FILLCELL_X4.frame'. Please check your design and settings. (FRAM-069)
+Warning: There is no via region created in block 'FILLCELL_X8.frame'. Please check your design and settings. (FRAM-069)
+Warning: There is no via region created in block 'FILLCELL_X16.frame'. Please check your design and settings. (FRAM-069)
+Warning: There is no via region created in block 'FILLCELL_X32.frame'. Please check your design and settings. (FRAM-069)
+Warning: Block MUX2_X1.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block MUX2_X2.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block MUX2_X2.frame has a very large regular routing blockage RB_2 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block OAI221_X4.frame has a very large regular routing blockage RB_1 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block OAI222_X4.frame has a very large regular routing blockage RB_1 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block OR2_X1.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block OR2_X2.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block OR3_X1.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block OR3_X2.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block OR3_X4.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block OR4_X1.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block OR4_X2.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block OR4_X4.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block SDFFS_X2.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block TBUF_X1.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block TBUF_X1.frame has a very large regular routing blockage RB_2 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block TBUF_X4.frame has a very large regular routing blockage RB_1 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block TBUF_X8.frame has a very large regular routing blockage RB_2 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block TBUF_X16.frame has a very large regular routing blockage RB_1 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block TBUF_X16.frame has a very large regular routing blockage RB_2 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+Warning: Block TINV_X1.frame has a very large regular routing blockage RB_0 on the metal1 metal layer; this might prevent the router from connecting to nearby terminals. (FRAM-066)
+... created 134 frames
+
+Workspace check succeeded!
+... wrote ../../1_ndm/ndm/NangateOpenCellLibrary_c.ndm
+... removing library 'NangateOpenCellLibrary_ss0p95v125c'
+... removing library 'NangateOpenCellLibrary_tt1p1v25c'
+... removing library 'NangateOpenCellLibrary_ff1p25vn40c'
+... removing library 'NangateOpenCellLibrary.macro'
+... lib workspace removed!
+
+Checking workspace nangate45_physical_only ...
+Checking libraries...
+Building a physical-only workspace...
+Using NangateOpenCellLibrary_ss0p95v125c as the base library.
+... looking for physical-only designs ...
+Information: Copied 1 physical design (LM-050)
+Information: Skipped 134 physical designs (LM-052)
+... creating frames for nangate45_physical_only
+Warning: There is no via region created in block 'TAP.frame'. Please check your design and settings. (FRAM-069)
+... created 1 frames
+
+Workspace check succeeded!
+... wrote ../../1_ndm/ndm/nangate45_physical_only.ndm
+... removing library 'NangateOpenCellLibrary_ss0p95v125c'
+... removing library 'NangateOpenCellLibrary.macro'
+... lib workspace removed!
+Information: 2/2 workspaces processed successfully (LMUI-044)
+gui_if_enabled   ;# opens the GUI only with: make <stage> GUI=1
+# Batch mode -> close the tool so the next stage can start.
+if {![gui_enabled]} { exit 0 }
+Maximum memory usage for this session: 167.93 MB
+CPU usage for this session:      4 seconds (  0.00 hours)
+Elapsed time for this session:      6 seconds (  0.00 hours)
+Thank you for using IC Compiler II Library Manager.

@@ -1,0 +1,492 @@
+﻿==========================================================
+ AUTOMATED VERIFICATION TRANSCRIPT
+ Timestamp    : 2026-12-24 14:47:58
+ RunMatlab    : True (Script: ref_using_encode.m)
+ SkipSim      : False
+ WithCoverage : False
+==========================================================
+
+==========================================================
+[1/3] Running MATLAB golden model: ref_using_encode.m
+==========================================================
+Case                      | TX CW  | Mask   | RX CW  | S[3:0] | Err
+--------------------------|--------|--------|--------|--------|----
+Clean Header (0x7EB)      | 0x7EBE | 0x0000 | 0x7EBE |  0000  |  0
+Clean Payload (0x5A3)     | 0x5A35 | 0x0000 | 0x5A35 |  0000  |  0
+Clean Zero (0x000)        | 0x0000 | 0x0000 | 0x0000 |  0000  |  0
+Clean Max (0x7FF)         | 0x7FFF | 0x0000 | 0x7FFF |  0000  |  0
+1-bit HDR Parity (P1)     | 0x7EBE | 0x0002 | 0x7EBC |  0010  |  1
+1-bit HDR Data (D4)       | 0x7EBE | 0x0100 | 0x7FBE |  1110  |  1
+1-bit PLD Data (D5)       | 0x5A35 | 0x0200 | 0x5835 |  0101  |  1
+1-bit PLD Parity (P0)     | 0x5A35 | 0x0001 | 0x5A34 |  0001  |  1
+2-bit HDR (P1,P0)         | 0x7EBE | 0x0003 | 0x7EBD |  0011  |  1
+2-bit PLD (D10,D4)        | 0x5A35 | 0x4100 | 0x1B35 |  0010  |  1
+3-bit Alias (0x1003)*     | 0x7EBE | 0x1003 | 0x6EBD |  0000  |  0
+*Expected distance-3 limit: Hamming(15,11) only guarantees 1- & 2-bit detection.
+
+Sweep summary: 2048/2048 clean PASS | 15/15 1-bit detected | 105/105 2-bit detected
+Exported tx_golden.hex, err_masks_1b_2b.hex, top_scenarios.hex -> C:\Users\user\Desktop\ahmed\collage\projects\ASIC\matlab\..\tb\vectors
+
+==========================================================
+[2/3] Running QuestaSim (run.do)
+==========================================================
+Reading pref.tcl
+
+# 2021.1
+
+# do run.do
+# ../rtl
+# ../tb/TB.sv
+# TB
+# QuestaSim-64 vmap 2021.1 Lib Mapping Utility 2021.01 Jan 19 2021
+# vmap work work 
+# Modifying modelsim.ini
+# QuestaSim-64 vlog 2021.1 Compiler 2021.01 Jan 19 2021
+# Start time: 14:49:11 on Dec 24,2026
+# vlog -sv "+acc" ../rtl/TX.sv ../rtl/RX.sv ../rtl/Transceiver.sv ../tb/TB.sv 
+# -- Compiling module TX
+# -- Compiling module RX
+# -- Compiling module Transceiver
+# -- Compiling module TB
+# 
+# Top level modules:
+# 	TB
+# End time: 14:49:12 on Dec 24,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# vsim -voptargs="+acc" -assertdebug -l sim.log work.TB 
+# Start time: 14:49:12 on Dec 24,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# ** Note: (vopt-143) Recognized 1 FSM in module "RX(fast)".
+# ** Note: (vopt-143) Recognized 1 FSM in module "TX(fast)".
+# //  Questa Sim-64
+# //  Version 2021.1 win64 Jan 19 2021
+# //
+# //  Copyright 1991-2021 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  QuestaSim and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading sv_std.std
+# Loading work.TB(fast)
+# Loading work.Transceiver(fast)
+# Loading work.TX(fast)
+# Loading work.RX(fast)
+# [0] Vectors loaded & verified from ../tb/vectors (2048 TX, 120 err masks).
+# 
+# ==================================================================
+# [44000] [TX_TEST] STARTING PHASE 1 (VERBOSE CASE LOG)
+# ==================================================================
+# [44000] [TX_TEST] -- Case: NORMAL CLEAN PACKET TRANSMISSION (TX side, payload=5a3) --
+# [44000] [TX_TEST]   Expected HDR=7ebe (11'h7eb), Expected PLD=5a35 (11'h5a3)
+# [54000] [TX_TEST]   [TRIG] Tx_start=1 Tx_data=5a3 -> Tx_busy=0 (exp 0) Tx_link_out=0000 (exp 0000) [PASS]
+# [64000] [TX_TEST]   [HDR ] Tx_start=0 Tx_data=000 -> Tx_busy=1 (exp 1) Tx_link_out=7ebe (exp 7ebe) [PASS]
+# [74000] [TX_TEST]   [PLD ] Tx_start=0 Tx_data=000 -> Tx_busy=1 (exp 1) Tx_link_out=5a35 (exp 5a35) [PASS]
+# [84000] [TX_TEST]   [IDLE] Tx_start=0 Tx_data=000 -> Tx_busy=0 (exp 0) Tx_link_out=0000 (exp 0000) [PASS]
+# ------------------------------------------------------------------
+# [224000] [TX_TEST] PHASE SUMMARY: tests=21, passed=21, failed=0 (cum. proto_errors=0)
+# ------------------------------------------------------------------
+# 
+# ==================================================================
+# [224000] [RX_TEST] STARTING PHASE 2: RX ISOLATION
+# ==================================================================
+# [224000] [RX_TEST] -- Item 1: Reset & idle behavior --
+# [254000] [RX_TEST]   rst_n=0, in=0000 -> valid=0 err=0 data=000
+# [304000] [RX_TEST]   Clean reset released; 3 idle cycles checked.
+# [304000] [RX_TEST] -- Item 2: Silent-ignore non-header in RX_WAIT_HDR --
+# [314000] [RX_TEST]   cyc=0 in=5a35 (valid non-hdr) -> valid=0 err=0 data=000
+# [324000] [RX_TEST]   cyc=1 in=5a35 (valid non-hdr) -> valid=0 err=0 data=000
+# [344000] [RX_TEST]   Recovery packet after ignore -> valid=1 err=0 data=5a3
+# [354000] [RX_TEST] -- Item 3: Case: NORMAL CLEAN PACKET TRANSMISSION (5A3 & 000) --
+# [354000] [RX_TEST]   Subtest: Clean packet, payload=5a3 (encoded=5a35), err=none
+# [364000] [RX_TEST]     [HDR ] in=7ebe (clean hdr) -> valid=1 (exp 1) err=0 (exp 0) data=000 (exp 000) [PASS]
+# [374000] [RX_TEST]     [PLD ] in=5a35 (clean pld) -> valid=1 (exp 1) err=0 (exp 0) data=5a3 (exp 5a3) [PASS]
+# [384000] [RX_TEST]     [IDLE] in=0000 (cleared)   -> valid=0 (exp 0) err=0 (exp 0) data=000 (exp 000) [PASS]
+# [384000] [RX_TEST]   Subtest: Clean packet, all-zero payload=000 (encoded=0000), err=none
+# [394000] [RX_TEST]     [HDR ] in=7ebe (clean hdr) -> valid=1 (exp 1) err=0 (exp 0) data=000 (exp 000) [PASS]
+# [404000] [RX_TEST]     [PLD ] in=0000 (zero pld)  -> valid=1 (exp 1) err=0 (exp 0) data=000 (exp 000) [PASS]
+# [414000] [RX_TEST]     [IDLE] in=0000 (cleared)   -> valid=0 (exp 0) err=0 (exp 0) data=000 (exp 000) [PASS]
+# [414000] [RX_TEST] -- Item 4: Case: PAYLOAD == HEADER (7EB) WITHOUT FALSE TRIGGERING --
+# [414000] [RX_TEST]   Subtest: Single packet with payload == header (7eb / 7ebe)
+# [424000] [RX_TEST]     [HDR ] in=7ebe (real hdr)   -> valid=1 (exp 1) err=0 (exp 0) data=000 (exp 000) [PASS]
+# [434000] [RX_TEST]     [PLD ] in=7ebe (== header)  -> valid=1 (exp 1) err=0 (exp 0) data=7eb (exp 7eb) [no false hdr] [PASS]
+# [444000] [RX_TEST]     [IDLE] in=0000 (RX_WAIT_HDR)-> valid=0 (exp 0) err=0 (exp 0) data=000 (exp 000) [PASS]
+# [444000] [RX_TEST]   Subtest: Zero-gap back-to-back [pkt1: pld=7eb == hdr] -> [pkt2: pld=31c]
+# [454000] [RX_TEST]     [P1_HDR] in=7ebe (pkt1 hdr)    -> valid=1 (exp 1) err=0 (exp 0) data=000 (exp 000) [PASS]
+# [464000] [RX_TEST]     [P1_PLD] in=7ebe (== hdr 7eb)  -> valid=1 (exp 1) err=0 (exp 0) data=7eb (exp 7eb) [no false hdr] [PASS]
+# [474000] [RX_TEST]     [P2_HDR] in=7ebe (pkt2 hdr)    -> valid=1 (exp 1) err=0 (exp 0) data=000 (exp 000) [framing intact] [PASS]
+# [484000] [RX_TEST]     [P2_PLD] in=31c3 (pkt2 pld 31c)-> valid=1 (exp 1) err=0 (exp 0) data=31c (exp 31c) [PASS]
+# [494000] [RX_TEST]     [IDLE  ] in=0000 (cleared)     -> valid=0 (exp 0) err=0 (exp 0) data=000 (exp 000) [PASS]
+# [494000] [RX_TEST] -- Item 5: Cases: 1-BIT & 2-BIT HEADER ERRORS (6 masks) + Drop Payload --
+# [494000] [RX_TEST]   HDR_ERR[0] 1-BIT ERROR IN HEADER | label=1b_P0 | mask=0001 | flipped=1b [P0(bit0)] | clean=7ebe -> corrupt=7ebf
+# [504000] [RX_TEST]     [HDR ] in=7ebf -> valid=0 (exp 0) err=1 (exp 1) data=000 (exp 000) [error flagged, next=DROP] [PASS]
+# [514000] [RX_TEST]     [DROP] in=5a35 (CLEAN_5A3) -> valid=0 (exp 0) err=0 (exp 0) data=000 (exp 000) [swallowed] [PASS]
+# [514000] [RX_TEST]   HDR_ERR[1] 1-BIT ERROR IN HEADER | label=1b_P1 | mask=0002 | flipped=1b [P1(bit1)] | clean=7ebe -> corrupt=7ebc
+# [524000] [RX_TEST]     [HDR ] in=7ebc -> valid=0 (exp 0) err=1 (exp 1) data=000 (exp 000) [error flagged, next=DROP] [PASS]
+# [534000] [RX_TEST]     [DROP] in=5a34 (CORR_5A3 ) -> valid=0 (exp 0) err=0 (exp 0) data=000 (exp 000) [swallowed] [PASS]
+# [534000] [RX_TEST]   HDR_ERR[2] 1-BIT ERROR IN HEADER | label=1b_D4 | mask=0100 | flipped=1b [D4(bit8)] | clean=7ebe -> corrupt=7fbe
+# [544000] [RX_TEST]     [HDR ] in=7fbe -> valid=0 (exp 0) err=1 (exp 1) data=000 (exp 000) [error flagged, next=DROP] [PASS]
+# [554000] [RX_TEST]     [DROP] in=7ebe (HDR_7EBE ) -> valid=0 (exp 0) err=0 (exp 0) data=000 (exp 000) [swallowed] [PASS]
+# [554000] [RX_TEST]   HDR_ERR[3] 2-BIT ERROR IN HEADER | label=2b_P0_P1 | mask=0003 | flipped=2b [P0(bit0), P1(bit1)] | clean=7ebe -> corrupt=7ebd
+# [564000] [RX_TEST]     [HDR ] in=7ebd -> valid=0 (exp 0) err=1 (exp 1) data=000 (exp 000) [error flagged, next=DROP] [PASS]
+# [574000] [RX_TEST]     [DROP] in=5a35 (CLEAN_5A3) -> valid=0 (exp 0) err=0 (exp 0) data=000 (exp 000) [swallowed] [PASS]
+# [574000] [RX_TEST]   HDR_ERR[4] 2-BIT ERROR IN HEADER | label=2b_P0_D0 | mask=0011 | flipped=2b [P0(bit0), D0(bit4)] | clean=7ebe -> corrupt=7eaf
+# [584000] [RX_TEST]     [HDR ] in=7eaf -> valid=0 (exp 0) err=1 (exp 1) data=000 (exp 000) [error flagged, next=DROP] [PASS]
+# [594000] [RX_TEST]     [DROP] in=5a34 (CORR_5A3 ) -> valid=0 (exp 0) err=0 (exp 0) data=000 (exp 000) [swallowed] [PASS]
+# [594000] [RX_TEST]   HDR_ERR[5] 2-BIT ERROR IN HEADER | label=2b_D4_D10 | mask=4100 | flipped=2b [D4(bit8), D10(bit14)] | clean=7ebe -> corrupt=3fbe
+# [604000] [RX_TEST]     [HDR ] in=3fbe -> valid=0 (exp 0) err=1 (exp 1) data=000 (exp 000) [error flagged, next=DROP] [PASS]
+# [614000] [RX_TEST]     [DROP] in=7ebe (HDR_7EBE ) -> valid=0 (exp 0) err=0 (exp 0) data=000 (exp 000) [swallowed] [PASS]
+# [634000] [RX_TEST]   Recovery [2B5] after header-error drops -> valid=1 (exp 1) err=0 (exp 0) data=2b5 (exp 2b5) [PASS]
+# [644000] [RX_TEST] -- Item 6: Cases: 1-BIT & 2-BIT PAYLOAD ERRORS (6 masks x 2 payloads) --
+# [644000] [RX_TEST]   PLD_ERR 1-BIT ERROR IN PAYLOAD | pld=000 (clean=0000) | label=1b_P0 | mask=0001 | flipped=1b [P0(bit0)] | corrupt=0001
+# [654000] [RX_TEST]     [HDR ] in=7ebe (clean hdr) -> valid=1 (exp 1) err=0 (exp 0) data=000 (exp 000) [PASS]
+# [664000] [RX_TEST]     [PLD ] in=0001 (corrupted) -> valid=0 (exp 0) err=1 (exp 1) data=000 (exp 000) [PASS]
+# [664000] [RX_TEST]   PLD_ERR 1-BIT ERROR IN PAYLOAD | pld=000 (clean=0000) | label=1b_P3 | mask=0008 | flipped=1b [P3(bit3)] | corrupt=0008
+# [674000] [RX_TEST]     [HDR ] in=7ebe (clean hdr) -> valid=1 (exp 1) err=0 (exp 0) data=000 (exp 000) [PASS]
+# [684000] [RX_TEST]     [PLD ] in=0008 (corrupted) -> valid=0 (exp 0) err=1 (exp 1) data=000 (exp 000) [PASS]
+# [684000] [RX_TEST]   PLD_ERR 1-BIT ERROR IN PAYLOAD | pld=000 (clean=0000) | label=1b_D5 | mask=0200 | flipped=1b [D5(bit9)] | corrupt=0200
+# [694000] [RX_TEST]     [HDR ] in=7ebe (clean hdr) -> valid=1 (exp 1) err=0 (exp 0) data=000 (exp 000) [PASS]
+# [704000] [RX_TEST]     [PLD ] in=0200 (corrupted) -> valid=0 (exp 0) err=1 (exp 1) data=000 (exp 000) [PASS]
+# [704000] [RX_TEST]   PLD_ERR 1-BIT ERROR IN PAYLOAD | pld=000 (clean=0000) | label=1b_D10 | mask=4000 | flipped=1b [D10(bit14)] | corrupt=4000
+# [714000] [RX_TEST]     [HDR ] in=7ebe (clean hdr) -> valid=1 (exp 1) err=0 (exp 0) data=000 (exp 000) [PASS]
+# [724000] [RX_TEST]     [PLD ] in=4000 (corrupted) -> valid=0 (exp 0) err=1 (exp 1) data=000 (exp 000) [PASS]
+# [724000] [RX_TEST]   PLD_ERR 2-BIT ERROR IN PAYLOAD | pld=000 (clean=0000) | label=2b_P0_P1 | mask=0003 | flipped=2b [P0(bit0), P1(bit1)] | corrupt=0003
+# [734000] [RX_TEST]     [HDR ] in=7ebe (clean hdr) -> valid=1 (exp 1) err=0 (exp 0) data=000 (exp 000) [PASS]
+# [744000] [RX_TEST]     [PLD ] in=0003 (corrupted) -> valid=0 (exp 0) err=1 (exp 1) data=000 (exp 000) [PASS]
+# [744000] [RX_TEST]   PLD_ERR 2-BIT ERROR IN PAYLOAD | pld=000 (clean=0000) | label=2b_D9_D10 | mask=6000 | flipped=2b [D9(bit13), D10(bit14)] | corrupt=6000
+# [754000] [RX_TEST]     [HDR ] in=7ebe (clean hdr) -> valid=1 (exp 1) err=0 (exp 0) data=000 (exp 000) [PASS]
+# [764000] [RX_TEST]     [PLD ] in=6000 (corrupted) -> valid=0 (exp 0) err=1 (exp 1) data=000 (exp 000) [PASS]
+# [764000] [RX_TEST]   PLD_ERR 1-BIT ERROR IN PAYLOAD | pld=7eb (clean=7ebe) | label=1b_P0 | mask=0001 | flipped=1b [P0(bit0)] | corrupt=7ebf
+# [774000] [RX_TEST]     [HDR ] in=7ebe (clean hdr) -> valid=1 (exp 1) err=0 (exp 0) data=000 (exp 000) [PASS]
+# [784000] [RX_TEST]     [PLD ] in=7ebf (corrupted) -> valid=0 (exp 0) err=1 (exp 1) data=000 (exp 000) [PASS]
+# [784000] [RX_TEST]   PLD_ERR 1-BIT ERROR IN PAYLOAD | pld=7eb (clean=7ebe) | label=1b_P3 | mask=0008 | flipped=1b [P3(bit3)] | corrupt=7eb6
+# [794000] [RX_TEST]     [HDR ] in=7ebe (clean hdr) -> valid=1 (exp 1) err=0 (exp 0) data=000 (exp 000) [PASS]
+# [804000] [RX_TEST]     [PLD ] in=7eb6 (corrupted) -> valid=0 (exp 0) err=1 (exp 1) data=000 (exp 000) [PASS]
+# [804000] [RX_TEST]   PLD_ERR 1-BIT ERROR IN PAYLOAD | pld=7eb (clean=7ebe) | label=1b_D5 | mask=0200 | flipped=1b [D5(bit9)] | corrupt=7cbe
+# [814000] [RX_TEST]     [HDR ] in=7ebe (clean hdr) -> valid=1 (exp 1) err=0 (exp 0) data=000 (exp 000) [PASS]
+# [824000] [RX_TEST]     [PLD ] in=7cbe (corrupted) -> valid=0 (exp 0) err=1 (exp 1) data=000 (exp 000) [PASS]
+# [824000] [RX_TEST]   PLD_ERR 1-BIT ERROR IN PAYLOAD | pld=7eb (clean=7ebe) | label=1b_D10 | mask=4000 | flipped=1b [D10(bit14)] | corrupt=3ebe
+# [834000] [RX_TEST]     [HDR ] in=7ebe (clean hdr) -> valid=1 (exp 1) err=0 (exp 0) data=000 (exp 000) [PASS]
+# [844000] [RX_TEST]     [PLD ] in=3ebe (corrupted) -> valid=0 (exp 0) err=1 (exp 1) data=000 (exp 000) [PASS]
+# [844000] [RX_TEST]   PLD_ERR 2-BIT ERROR IN PAYLOAD | pld=7eb (clean=7ebe) | label=2b_P0_P1 | mask=0003 | flipped=2b [P0(bit0), P1(bit1)] | corrupt=7ebd
+# [854000] [RX_TEST]     [HDR ] in=7ebe (clean hdr) -> valid=1 (exp 1) err=0 (exp 0) data=000 (exp 000) [PASS]
+# [864000] [RX_TEST]     [PLD ] in=7ebd (corrupted) -> valid=0 (exp 0) err=1 (exp 1) data=000 (exp 000) [PASS]
+# [864000] [RX_TEST]   PLD_ERR 2-BIT ERROR IN PAYLOAD | pld=7eb (clean=7ebe) | label=2b_D9_D10 | mask=6000 | flipped=2b [D9(bit13), D10(bit14)] | corrupt=1ebe
+# [874000] [RX_TEST]     [HDR ] in=7ebe (clean hdr) -> valid=1 (exp 1) err=0 (exp 0) data=000 (exp 000) [PASS]
+# [884000] [RX_TEST]     [PLD ] in=1ebe (corrupted) -> valid=0 (exp 0) err=1 (exp 1) data=000 (exp 000) [PASS]
+# [894000] [RX_TEST] -- Item 7: Randomized RX Sequence (15 packets) --
+# [914000] [RX_TEST]   RAND[ 0] CLEAN    pld=7e7 h_mask=0000 p_mask=0000 gap=0 -> w1(v=1 e=0 d=7e7)
+# [934000] [RX_TEST]   RAND[ 1] CLEAN    pld=21c h_mask=0000 p_mask=0000 gap=1 -> w1(v=1 e=0 d=21c)
+# [964000] [RX_TEST]   RAND[ 2] CLEAN    pld=1c4 h_mask=0000 p_mask=0000 gap=0 -> w1(v=1 e=0 d=1c4)
+# [984000] [RX_TEST]   RAND[ 3] BOTH_ERR pld=5f8 h_mask=1001 p_mask=0110 gap=2 -> w1(v=0 e=0 d=000)
+# [1024000] [RX_TEST]   RAND[ 4] BOTH_ERR pld=490 h_mask=0014 p_mask=1008 gap=2 -> w1(v=0 e=0 d=000)
+# [1064000] [RX_TEST]   RAND[ 5] PLD_ERR  pld=04f h_mask=0000 p_mask=0080 gap=1 -> w1(v=0 e=1 d=000)
+# [1094000] [RX_TEST]   RAND[ 6] CLEAN    pld=3ac h_mask=0000 p_mask=0000 gap=2 -> w1(v=1 e=0 d=3ac)
+# [1134000] [RX_TEST]   RAND[ 7] PLD_ERR  pld=69b h_mask=0000 p_mask=2080 gap=0 -> w1(v=0 e=1 d=000)
+# [1154000] [RX_TEST]   RAND[ 8] HDR_ERR  pld=118 h_mask=1001 p_mask=0000 gap=1 -> w1(v=0 e=0 d=000)
+# [1184000] [RX_TEST]   RAND[ 9] CLEAN    pld=6e1 h_mask=0000 p_mask=0000 gap=0 -> w1(v=1 e=0 d=6e1)
+# [1204000] [RX_TEST]   RAND[10] CLEAN    pld=335 h_mask=0000 p_mask=0000 gap=1 -> w1(v=1 e=0 d=335)
+# [1234000] [RX_TEST]   RAND[11] BOTH_ERR pld=548 h_mask=4400 p_mask=0808 gap=0 -> w1(v=0 e=0 d=000)
+# [1254000] [RX_TEST]   RAND[12] PLD_ERR  pld=298 h_mask=0000 p_mask=0600 gap=2 -> w1(v=0 e=1 d=000)
+# [1294000] [RX_TEST]   RAND[13] HDR_ERR  pld=08f h_mask=0204 p_mask=0000 gap=1 -> w1(v=0 e=0 d=000)
+# [1324000] [RX_TEST]   RAND[14] CLEAN    pld=17a h_mask=0000 p_mask=0000 gap=2 -> w1(v=1 e=0 d=17a)
+# ------------------------------------------------------------------
+# [1354000] [RX_TEST] PHASE SUMMARY: tests=108, passed=108, failed=0 (cum. proto_errors=0)
+# ------------------------------------------------------------------
+# 
+# ==================================================================
+# [1354000] [TOP_TEST] STARTING PHASE 3: TOP-LEVEL LOOPBACK
+# ==================================================================
+# [1354000] [TOP_TEST] Loaded 13 directed scenarios from ../tb/vectors/top_scenarios.hex.
+# [1354000] [TOP_TEST] -- Item 1: Synchronized loopback reset & idle --
+# [1394000] [TOP_TEST] -- Item 2: Pass 1 (13 scenarios, idle gap between packets) --
+#   ----------------------------------------------------------------
+# [1394000] [TOP_TEST] P1[ 0] CASE: NORMAL CLEAN PACKET TRANSMISSION
+# [1394000] [TOP_TEST]   tx_payload=5a3 (encoded=5a35) | hdr_encoded=7ebe
+# [1394000] [TOP_TEST]   hdr_err_mask=0000 (none (0 bits flipped)) | pld_err_mask=0000 (none (0 bits flipped))
+# [1404000] [TOP_TEST]     [TRIG] Tx_start=1 Tx_data=5a3 | Tx_busy=0 Tx_link=0000 | Rx_in=0000 -> v=0 e=0 d=000
+# [1414000] [TOP_TEST]     [W0:HDR] Tx_busy=1 Tx_link=7ebe (exp 7ebe) | Rx_in=7ebe (inj=0 mask=0000) -> v=1(exp 1) e=0(exp 0) d=000(exp 000) [PASS]
+# [1424000] [TOP_TEST]     [W1:PLD] Tx_busy=1 Tx_link=5a35 (exp 5a35) | Rx_in=5a35 (inj=0 mask=0000) -> v=1(exp 1) e=0(exp 0) d=5a3(exp 5a3) [PASS]
+# [1434000] [TOP_TEST]     [IDLE  ] Tx_busy=0 Tx_link=0000 | Rx_in=0000 -> v=0 e=0 d=000 [PASS]
+# [1434000] [TOP_TEST]   P1[ 0] CLEAN_OK     pld=5a3 h_err=0000 p_err=0000 -> w0(v=1 e=0) w1(v=1 e=0 d=5a3) [PASS]
+#   ----------------------------------------------------------------
+# [1434000] [TOP_TEST] P1[ 1] CASE: NORMAL CLEAN PACKET TRANSMISSION (all-zero payload)
+# [1434000] [TOP_TEST]   tx_payload=000 (encoded=0000) | hdr_encoded=7ebe
+# [1434000] [TOP_TEST]   hdr_err_mask=0000 (none (0 bits flipped)) | pld_err_mask=0000 (none (0 bits flipped))
+# [1444000] [TOP_TEST]     [TRIG] Tx_start=1 Tx_data=000 | Tx_busy=0 Tx_link=0000 | Rx_in=0000 -> v=0 e=0 d=000
+# [1454000] [TOP_TEST]     [W0:HDR] Tx_busy=1 Tx_link=7ebe (exp 7ebe) | Rx_in=7ebe (inj=0 mask=0000) -> v=1(exp 1) e=0(exp 0) d=000(exp 000) [PASS]
+# [1464000] [TOP_TEST]     [W1:PLD] Tx_busy=1 Tx_link=0000 (exp 0000) | Rx_in=0000 (inj=0 mask=0000) -> v=1(exp 1) e=0(exp 0) d=000(exp 000) [PASS]
+# [1474000] [TOP_TEST]     [IDLE  ] Tx_busy=0 Tx_link=0000 | Rx_in=0000 -> v=0 e=0 d=000 [PASS]
+# [1474000] [TOP_TEST]   P1[ 1] CLEAN_OK     pld=000 h_err=0000 p_err=0000 -> w0(v=1 e=0) w1(v=1 e=0 d=000) [PASS]
+#   ----------------------------------------------------------------
+# [1474000] [TOP_TEST] P1[ 2] CASE: NORMAL CLEAN PACKET TRANSMISSION (all-ones payload)
+# [1474000] [TOP_TEST]   tx_payload=7ff (encoded=7fff) | hdr_encoded=7ebe
+# [1474000] [TOP_TEST]   hdr_err_mask=0000 (none (0 bits flipped)) | pld_err_mask=0000 (none (0 bits flipped))
+# [1484000] [TOP_TEST]     [TRIG] Tx_start=1 Tx_data=7ff | Tx_busy=0 Tx_link=0000 | Rx_in=0000 -> v=0 e=0 d=000
+# [1494000] [TOP_TEST]     [W0:HDR] Tx_busy=1 Tx_link=7ebe (exp 7ebe) | Rx_in=7ebe (inj=0 mask=0000) -> v=1(exp 1) e=0(exp 0) d=000(exp 000) [PASS]
+# [1504000] [TOP_TEST]     [W1:PLD] Tx_busy=1 Tx_link=7fff (exp 7fff) | Rx_in=7fff (inj=0 mask=0000) -> v=1(exp 1) e=0(exp 0) d=7ff(exp 7ff) [PASS]
+# [1514000] [TOP_TEST]     [IDLE  ] Tx_busy=0 Tx_link=0000 | Rx_in=0000 -> v=0 e=0 d=000 [PASS]
+# [1514000] [TOP_TEST]   P1[ 2] CLEAN_OK     pld=7ff h_err=0000 p_err=0000 -> w0(v=1 e=0) w1(v=1 e=0 d=7ff) [PASS]
+#   ----------------------------------------------------------------
+# [1514000] [TOP_TEST] P1[ 3] CASE: 1-BIT ERROR IN HEADER
+# [1514000] [TOP_TEST]   tx_payload=5a3 (encoded=5a35) | hdr_encoded=7ebe
+# [1514000] [TOP_TEST]   hdr_err_mask=0002 (1b [P1(bit1)]) | pld_err_mask=0000 (none (0 bits flipped))
+# [1524000] [TOP_TEST]     [TRIG] Tx_start=1 Tx_data=5a3 | Tx_busy=0 Tx_link=0000 | Rx_in=0000 -> v=0 e=0 d=000
+# [1534000] [TOP_TEST]     [W0:HDR] Tx_busy=1 Tx_link=7ebe (exp 7ebe) | Rx_in=7ebc (inj=1 mask=0002) -> v=0(exp 0) e=1(exp 1) d=000(exp 000) [PASS]
+# [1544000] [TOP_TEST]     [W1:PLD] Tx_busy=1 Tx_link=5a35 (exp 5a35) | Rx_in=5a35 (inj=0 mask=0000) -> v=0(exp 0) e=0(exp 0) d=000(exp 000) [PASS] [swallowed after bad hdr]
+# [1554000] [TOP_TEST]     [IDLE  ] Tx_busy=0 Tx_link=0000 | Rx_in=0000 -> v=0 e=0 d=000 [PASS]
+# [1554000] [TOP_TEST]   P1[ 3] HDR_ERR_DROP pld=5a3 h_err=0002 p_err=0000 -> w0(v=0 e=1) w1(v=0 e=0 d=000) [PASS]
+#   ----------------------------------------------------------------
+# [1554000] [TOP_TEST] P1[ 4] CASE: 1-BIT ERROR IN HEADER
+# [1554000] [TOP_TEST]   tx_payload=5a3 (encoded=5a35) | hdr_encoded=7ebe
+# [1554000] [TOP_TEST]   hdr_err_mask=0100 (1b [D4(bit8)]) | pld_err_mask=0000 (none (0 bits flipped))
+# [1564000] [TOP_TEST]     [TRIG] Tx_start=1 Tx_data=5a3 | Tx_busy=0 Tx_link=0000 | Rx_in=0000 -> v=0 e=0 d=000
+# [1574000] [TOP_TEST]     [W0:HDR] Tx_busy=1 Tx_link=7ebe (exp 7ebe) | Rx_in=7fbe (inj=1 mask=0100) -> v=0(exp 0) e=1(exp 1) d=000(exp 000) [PASS]
+# [1584000] [TOP_TEST]     [W1:PLD] Tx_busy=1 Tx_link=5a35 (exp 5a35) | Rx_in=5a35 (inj=0 mask=0000) -> v=0(exp 0) e=0(exp 0) d=000(exp 000) [PASS] [swallowed after bad hdr]
+# [1594000] [TOP_TEST]     [IDLE  ] Tx_busy=0 Tx_link=0000 | Rx_in=0000 -> v=0 e=0 d=000 [PASS]
+# [1594000] [TOP_TEST]   P1[ 4] HDR_ERR_DROP pld=5a3 h_err=0100 p_err=0000 -> w0(v=0 e=1) w1(v=0 e=0 d=000) [PASS]
+#   ----------------------------------------------------------------
+# [1594000] [TOP_TEST] P1[ 5] CASE: 1-BIT ERROR IN PAYLOAD
+# [1594000] [TOP_TEST]   tx_payload=5a3 (encoded=5a35) | hdr_encoded=7ebe
+# [1594000] [TOP_TEST]   hdr_err_mask=0000 (none (0 bits flipped)) | pld_err_mask=0200 (1b [D5(bit9)])
+# [1604000] [TOP_TEST]     [TRIG] Tx_start=1 Tx_data=5a3 | Tx_busy=0 Tx_link=0000 | Rx_in=0000 -> v=0 e=0 d=000
+# [1614000] [TOP_TEST]     [W0:HDR] Tx_busy=1 Tx_link=7ebe (exp 7ebe) | Rx_in=7ebe (inj=0 mask=0000) -> v=1(exp 1) e=0(exp 0) d=000(exp 000) [PASS]
+# [1624000] [TOP_TEST]     [W1:PLD] Tx_busy=1 Tx_link=5a35 (exp 5a35) | Rx_in=5835 (inj=1 mask=0200) -> v=0(exp 0) e=1(exp 1) d=000(exp 000) [PASS]
+# [1634000] [TOP_TEST]     [IDLE  ] Tx_busy=0 Tx_link=0000 | Rx_in=0000 -> v=0 e=0 d=000 [PASS]
+# [1634000] [TOP_TEST]   P1[ 5] PLD_ERR      pld=5a3 h_err=0000 p_err=0200 -> w0(v=1 e=0) w1(v=0 e=1 d=000) [PASS]
+#   ----------------------------------------------------------------
+# [1634000] [TOP_TEST] P1[ 6] CASE: 1-BIT ERROR IN PAYLOAD
+# [1634000] [TOP_TEST]   tx_payload=5a3 (encoded=5a35) | hdr_encoded=7ebe
+# [1634000] [TOP_TEST]   hdr_err_mask=0000 (none (0 bits flipped)) | pld_err_mask=0001 (1b [P0(bit0)])
+# [1644000] [TOP_TEST]     [TRIG] Tx_start=1 Tx_data=5a3 | Tx_busy=0 Tx_link=0000 | Rx_in=0000 -> v=0 e=0 d=000
+# [1654000] [TOP_TEST]     [W0:HDR] Tx_busy=1 Tx_link=7ebe (exp 7ebe) | Rx_in=7ebe (inj=0 mask=0000) -> v=1(exp 1) e=0(exp 0) d=000(exp 000) [PASS]
+# [1664000] [TOP_TEST]     [W1:PLD] Tx_busy=1 Tx_link=5a35 (exp 5a35) | Rx_in=5a34 (inj=1 mask=0001) -> v=0(exp 0) e=1(exp 1) d=000(exp 000) [PASS]
+# [1674000] [TOP_TEST]     [IDLE  ] Tx_busy=0 Tx_link=0000 | Rx_in=0000 -> v=0 e=0 d=000 [PASS]
+# [1674000] [TOP_TEST]   P1[ 6] PLD_ERR      pld=5a3 h_err=0000 p_err=0001 -> w0(v=1 e=0) w1(v=0 e=1 d=000) [PASS]
+#   ----------------------------------------------------------------
+# [1674000] [TOP_TEST] P1[ 7] CASE: 2-BIT ERRORS IN HEADER
+# [1674000] [TOP_TEST]   tx_payload=5a3 (encoded=5a35) | hdr_encoded=7ebe
+# [1674000] [TOP_TEST]   hdr_err_mask=0003 (2b [P0(bit0), P1(bit1)]) | pld_err_mask=0000 (none (0 bits flipped))
+# [1684000] [TOP_TEST]     [TRIG] Tx_start=1 Tx_data=5a3 | Tx_busy=0 Tx_link=0000 | Rx_in=0000 -> v=0 e=0 d=000
+# [1694000] [TOP_TEST]     [W0:HDR] Tx_busy=1 Tx_link=7ebe (exp 7ebe) | Rx_in=7ebd (inj=1 mask=0003) -> v=0(exp 0) e=1(exp 1) d=000(exp 000) [PASS]
+# [1704000] [TOP_TEST]     [W1:PLD] Tx_busy=1 Tx_link=5a35 (exp 5a35) | Rx_in=5a35 (inj=0 mask=0000) -> v=0(exp 0) e=0(exp 0) d=000(exp 000) [PASS] [swallowed after bad hdr]
+# [1714000] [TOP_TEST]     [IDLE  ] Tx_busy=0 Tx_link=0000 | Rx_in=0000 -> v=0 e=0 d=000 [PASS]
+# [1714000] [TOP_TEST]   P1[ 7] HDR_ERR_DROP pld=5a3 h_err=0003 p_err=0000 -> w0(v=0 e=1) w1(v=0 e=0 d=000) [PASS]
+#   ----------------------------------------------------------------
+# [1714000] [TOP_TEST] P1[ 8] CASE: 2-BIT ERRORS IN PAYLOAD
+# [1714000] [TOP_TEST]   tx_payload=5a3 (encoded=5a35) | hdr_encoded=7ebe
+# [1714000] [TOP_TEST]   hdr_err_mask=0000 (none (0 bits flipped)) | pld_err_mask=4100 (2b [D4(bit8), D10(bit14)])
+# [1724000] [TOP_TEST]     [TRIG] Tx_start=1 Tx_data=5a3 | Tx_busy=0 Tx_link=0000 | Rx_in=0000 -> v=0 e=0 d=000
+# [1734000] [TOP_TEST]     [W0:HDR] Tx_busy=1 Tx_link=7ebe (exp 7ebe) | Rx_in=7ebe (inj=0 mask=0000) -> v=1(exp 1) e=0(exp 0) d=000(exp 000) [PASS]
+# [1744000] [TOP_TEST]     [W1:PLD] Tx_busy=1 Tx_link=5a35 (exp 5a35) | Rx_in=1b35 (inj=1 mask=4100) -> v=0(exp 0) e=1(exp 1) d=000(exp 000) [PASS]
+# [1754000] [TOP_TEST]     [IDLE  ] Tx_busy=0 Tx_link=0000 | Rx_in=0000 -> v=0 e=0 d=000 [PASS]
+# [1754000] [TOP_TEST]   P1[ 8] PLD_ERR      pld=5a3 h_err=0000 p_err=4100 -> w0(v=1 e=0) w1(v=0 e=1 d=000) [PASS]
+#   ----------------------------------------------------------------
+# [1754000] [TOP_TEST] P1[ 9] CASE: PAYLOAD == HEADER (7EB) WITHOUT FALSE TRIGGERING
+# [1754000] [TOP_TEST]   tx_payload=7eb (encoded=7ebe) | hdr_encoded=7ebe
+# [1754000] [TOP_TEST]   hdr_err_mask=0000 (none (0 bits flipped)) | pld_err_mask=0000 (none (0 bits flipped))
+# [1764000] [TOP_TEST]     [TRIG] Tx_start=1 Tx_data=7eb | Tx_busy=0 Tx_link=0000 | Rx_in=0000 -> v=0 e=0 d=000
+# [1774000] [TOP_TEST]     [W0:HDR] Tx_busy=1 Tx_link=7ebe (exp 7ebe) | Rx_in=7ebe (inj=0 mask=0000) -> v=1(exp 1) e=0(exp 0) d=000(exp 000) [PASS]
+# [1784000] [TOP_TEST]     [W1:PLD] Tx_busy=1 Tx_link=7ebe (exp 7ebe) | Rx_in=7ebe (inj=0 mask=0000) -> v=1(exp 1) e=0(exp 0) d=7eb(exp 7eb) [PASS] [payload==hdr, no false hdr]
+# [1794000] [TOP_TEST]     [IDLE  ] Tx_busy=0 Tx_link=0000 | Rx_in=0000 -> v=0 e=0 d=000 [PASS]
+# [1794000] [TOP_TEST]   P1[ 9] CLEAN_OK     pld=7eb h_err=0000 p_err=0000 -> w0(v=1 e=0) w1(v=1 e=0 d=7eb) [PASS]
+#   ----------------------------------------------------------------
+# [1794000] [TOP_TEST] P1[10] CASE: NORMAL CLEAN PACKET TRANSMISSION
+# [1794000] [TOP_TEST]   tx_payload=31c (encoded=31c3) | hdr_encoded=7ebe
+# [1794000] [TOP_TEST]   hdr_err_mask=0000 (none (0 bits flipped)) | pld_err_mask=0000 (none (0 bits flipped))
+# [1804000] [TOP_TEST]     [TRIG] Tx_start=1 Tx_data=31c | Tx_busy=0 Tx_link=0000 | Rx_in=0000 -> v=0 e=0 d=000
+# [1814000] [TOP_TEST]     [W0:HDR] Tx_busy=1 Tx_link=7ebe (exp 7ebe) | Rx_in=7ebe (inj=0 mask=0000) -> v=1(exp 1) e=0(exp 0) d=000(exp 000) [PASS]
+# [1824000] [TOP_TEST]     [W1:PLD] Tx_busy=1 Tx_link=31c3 (exp 31c3) | Rx_in=31c3 (inj=0 mask=0000) -> v=1(exp 1) e=0(exp 0) d=31c(exp 31c) [PASS]
+# [1834000] [TOP_TEST]     [IDLE  ] Tx_busy=0 Tx_link=0000 | Rx_in=0000 -> v=0 e=0 d=000 [PASS]
+# [1834000] [TOP_TEST]   P1[10] CLEAN_OK     pld=31c h_err=0000 p_err=0000 -> w0(v=1 e=0) w1(v=1 e=0 d=31c) [PASS]
+#   ----------------------------------------------------------------
+# [1834000] [TOP_TEST] P1[11] CASE: 1-BIT ERROR IN HEADER (with payload == header 7EB)
+# [1834000] [TOP_TEST]   tx_payload=7eb (encoded=7ebe) | hdr_encoded=7ebe
+# [1834000] [TOP_TEST]   hdr_err_mask=0002 (1b [P1(bit1)]) | pld_err_mask=0000 (none (0 bits flipped))
+# [1844000] [TOP_TEST]     [TRIG] Tx_start=1 Tx_data=7eb | Tx_busy=0 Tx_link=0000 | Rx_in=0000 -> v=0 e=0 d=000
+# [1854000] [TOP_TEST]     [W0:HDR] Tx_busy=1 Tx_link=7ebe (exp 7ebe) | Rx_in=7ebc (inj=1 mask=0002) -> v=0(exp 0) e=1(exp 1) d=000(exp 000) [PASS]
+# [1864000] [TOP_TEST]     [W1:PLD] Tx_busy=1 Tx_link=7ebe (exp 7ebe) | Rx_in=7ebe (inj=0 mask=0000) -> v=0(exp 0) e=0(exp 0) d=000(exp 000) [PASS] [swallowed after bad hdr]
+# [1874000] [TOP_TEST]     [IDLE  ] Tx_busy=0 Tx_link=0000 | Rx_in=0000 -> v=0 e=0 d=000 [PASS]
+# [1874000] [TOP_TEST]   P1[11] HDR_ERR_DROP pld=7eb h_err=0002 p_err=0000 -> w0(v=0 e=1) w1(v=0 e=0 d=000) [PASS]
+#   ----------------------------------------------------------------
+# [1874000] [TOP_TEST] P1[12] CASE: NORMAL CLEAN PACKET TRANSMISSION
+# [1874000] [TOP_TEST]   tx_payload=2b5 (encoded=2b56) | hdr_encoded=7ebe
+# [1874000] [TOP_TEST]   hdr_err_mask=0000 (none (0 bits flipped)) | pld_err_mask=0000 (none (0 bits flipped))
+# [1884000] [TOP_TEST]     [TRIG] Tx_start=1 Tx_data=2b5 | Tx_busy=0 Tx_link=0000 | Rx_in=0000 -> v=0 e=0 d=000
+# [1894000] [TOP_TEST]     [W0:HDR] Tx_busy=1 Tx_link=7ebe (exp 7ebe) | Rx_in=7ebe (inj=0 mask=0000) -> v=1(exp 1) e=0(exp 0) d=000(exp 000) [PASS]
+# [1904000] [TOP_TEST]     [W1:PLD] Tx_busy=1 Tx_link=2b56 (exp 2b56) | Rx_in=2b56 (inj=0 mask=0000) -> v=1(exp 1) e=0(exp 0) d=2b5(exp 2b5) [PASS]
+# [1914000] [TOP_TEST]     [IDLE  ] Tx_busy=0 Tx_link=0000 | Rx_in=0000 -> v=0 e=0 d=000 [PASS]
+# [1914000] [TOP_TEST]   P1[12] CLEAN_OK     pld=2b5 h_err=0000 p_err=0000 -> w0(v=1 e=0) w1(v=1 e=0 d=2b5) [PASS]
+# [1914000] [TOP_TEST] -- Item 3: Pass 2 (13 scenarios, zero-gap back-to-back) --
+#   ----------------------------------------------------------------
+# [1924000] [TOP_TEST] P2[ 0] (ZERO-GAP B2B) CASE: NORMAL CLEAN PACKET TRANSMISSION
+# [1924000] [TOP_TEST]   tx_payload=5a3 (encoded=5a35) | h_mask=0000 (none (0 bits flipped)) | p_mask=0000 (none (0 bits flipped))
+# [1934000] [TOP_TEST]     [W0:HDR] Tx_busy=1 Tx_link=7ebe (exp 7ebe) | Rx_in=7ebe (inj=0 mask=0000) -> v=1(exp 1) e=0(exp 0) d=000(exp 000) [PASS]
+# [1944000] [TOP_TEST]     [W1:PLD] Tx_busy=1 Tx_link=5a35 (exp 5a35) | Rx_in=5a35 (inj=0 mask=0000) -> v=1(exp 1) e=0(exp 0) d=5a3(exp 5a3) [PASS]
+# [1944000] [TOP_TEST]   P2[ 0] CLEAN_OK     pld=5a3 h_err=0000 p_err=0000 -> w0(v=1 e=0) w1(v=1 e=0 d=5a3) [PASS]
+#   ----------------------------------------------------------------
+# [1944000] [TOP_TEST] P2[ 1] (ZERO-GAP B2B) CASE: NORMAL CLEAN PACKET TRANSMISSION (all-zero payload)
+# [1944000] [TOP_TEST]   tx_payload=000 (encoded=0000) | h_mask=0000 (none (0 bits flipped)) | p_mask=0000 (none (0 bits flipped))
+# [1954000] [TOP_TEST]     [W0:HDR] Tx_busy=1 Tx_link=7ebe (exp 7ebe) | Rx_in=7ebe (inj=0 mask=0000) -> v=1(exp 1) e=0(exp 0) d=000(exp 000) [PASS]
+# [1964000] [TOP_TEST]     [W1:PLD] Tx_busy=1 Tx_link=0000 (exp 0000) | Rx_in=0000 (inj=0 mask=0000) -> v=1(exp 1) e=0(exp 0) d=000(exp 000) [PASS]
+# [1964000] [TOP_TEST]   P2[ 1] CLEAN_OK     pld=000 h_err=0000 p_err=0000 -> w0(v=1 e=0) w1(v=1 e=0 d=000) [PASS]
+#   ----------------------------------------------------------------
+# [1964000] [TOP_TEST] P2[ 2] (ZERO-GAP B2B) CASE: NORMAL CLEAN PACKET TRANSMISSION (all-ones payload)
+# [1964000] [TOP_TEST]   tx_payload=7ff (encoded=7fff) | h_mask=0000 (none (0 bits flipped)) | p_mask=0000 (none (0 bits flipped))
+# [1974000] [TOP_TEST]     [W0:HDR] Tx_busy=1 Tx_link=7ebe (exp 7ebe) | Rx_in=7ebe (inj=0 mask=0000) -> v=1(exp 1) e=0(exp 0) d=000(exp 000) [PASS]
+# [1984000] [TOP_TEST]     [W1:PLD] Tx_busy=1 Tx_link=7fff (exp 7fff) | Rx_in=7fff (inj=0 mask=0000) -> v=1(exp 1) e=0(exp 0) d=7ff(exp 7ff) [PASS]
+# [1984000] [TOP_TEST]   P2[ 2] CLEAN_OK     pld=7ff h_err=0000 p_err=0000 -> w0(v=1 e=0) w1(v=1 e=0 d=7ff) [PASS]
+#   ----------------------------------------------------------------
+# [1984000] [TOP_TEST] P2[ 3] (ZERO-GAP B2B) CASE: 1-BIT ERROR IN HEADER
+# [1984000] [TOP_TEST]   tx_payload=5a3 (encoded=5a35) | h_mask=0002 (1b [P1(bit1)]) | p_mask=0000 (none (0 bits flipped))
+# [1994000] [TOP_TEST]     [W0:HDR] Tx_busy=1 Tx_link=7ebe (exp 7ebe) | Rx_in=7ebc (inj=1 mask=0002) -> v=0(exp 0) e=1(exp 1) d=000(exp 000) [PASS]
+# [2004000] [TOP_TEST]     [W1:PLD] Tx_busy=1 Tx_link=5a35 (exp 5a35) | Rx_in=5a35 (inj=0 mask=0000) -> v=0(exp 0) e=0(exp 0) d=000(exp 000) [PASS] [swallowed after bad hdr]
+# [2004000] [TOP_TEST]   P2[ 3] HDR_ERR_DROP pld=5a3 h_err=0002 p_err=0000 -> w0(v=0 e=1) w1(v=0 e=0 d=000) [PASS]
+#   ----------------------------------------------------------------
+# [2004000] [TOP_TEST] P2[ 4] (ZERO-GAP B2B) CASE: 1-BIT ERROR IN HEADER
+# [2004000] [TOP_TEST]   tx_payload=5a3 (encoded=5a35) | h_mask=0100 (1b [D4(bit8)]) | p_mask=0000 (none (0 bits flipped))
+# [2014000] [TOP_TEST]     [W0:HDR] Tx_busy=1 Tx_link=7ebe (exp 7ebe) | Rx_in=7fbe (inj=1 mask=0100) -> v=0(exp 0) e=1(exp 1) d=000(exp 000) [PASS]
+# [2024000] [TOP_TEST]     [W1:PLD] Tx_busy=1 Tx_link=5a35 (exp 5a35) | Rx_in=5a35 (inj=0 mask=0000) -> v=0(exp 0) e=0(exp 0) d=000(exp 000) [PASS] [swallowed after bad hdr]
+# [2024000] [TOP_TEST]   P2[ 4] HDR_ERR_DROP pld=5a3 h_err=0100 p_err=0000 -> w0(v=0 e=1) w1(v=0 e=0 d=000) [PASS]
+#   ----------------------------------------------------------------
+# [2024000] [TOP_TEST] P2[ 5] (ZERO-GAP B2B) CASE: 1-BIT ERROR IN PAYLOAD
+# [2024000] [TOP_TEST]   tx_payload=5a3 (encoded=5a35) | h_mask=0000 (none (0 bits flipped)) | p_mask=0200 (1b [D5(bit9)])
+# [2034000] [TOP_TEST]     [W0:HDR] Tx_busy=1 Tx_link=7ebe (exp 7ebe) | Rx_in=7ebe (inj=0 mask=0000) -> v=1(exp 1) e=0(exp 0) d=000(exp 000) [PASS]
+# [2044000] [TOP_TEST]     [W1:PLD] Tx_busy=1 Tx_link=5a35 (exp 5a35) | Rx_in=5835 (inj=1 mask=0200) -> v=0(exp 0) e=1(exp 1) d=000(exp 000) [PASS]
+# [2044000] [TOP_TEST]   P2[ 5] PLD_ERR      pld=5a3 h_err=0000 p_err=0200 -> w0(v=1 e=0) w1(v=0 e=1 d=000) [PASS]
+#   ----------------------------------------------------------------
+# [2044000] [TOP_TEST] P2[ 6] (ZERO-GAP B2B) CASE: 1-BIT ERROR IN PAYLOAD
+# [2044000] [TOP_TEST]   tx_payload=5a3 (encoded=5a35) | h_mask=0000 (none (0 bits flipped)) | p_mask=0001 (1b [P0(bit0)])
+# [2054000] [TOP_TEST]     [W0:HDR] Tx_busy=1 Tx_link=7ebe (exp 7ebe) | Rx_in=7ebe (inj=0 mask=0000) -> v=1(exp 1) e=0(exp 0) d=000(exp 000) [PASS]
+# [2064000] [TOP_TEST]     [W1:PLD] Tx_busy=1 Tx_link=5a35 (exp 5a35) | Rx_in=5a34 (inj=1 mask=0001) -> v=0(exp 0) e=1(exp 1) d=000(exp 000) [PASS]
+# [2064000] [TOP_TEST]   P2[ 6] PLD_ERR      pld=5a3 h_err=0000 p_err=0001 -> w0(v=1 e=0) w1(v=0 e=1 d=000) [PASS]
+#   ----------------------------------------------------------------
+# [2064000] [TOP_TEST] P2[ 7] (ZERO-GAP B2B) CASE: 2-BIT ERRORS IN HEADER
+# [2064000] [TOP_TEST]   tx_payload=5a3 (encoded=5a35) | h_mask=0003 (2b [P0(bit0), P1(bit1)]) | p_mask=0000 (none (0 bits flipped))
+# [2074000] [TOP_TEST]     [W0:HDR] Tx_busy=1 Tx_link=7ebe (exp 7ebe) | Rx_in=7ebd (inj=1 mask=0003) -> v=0(exp 0) e=1(exp 1) d=000(exp 000) [PASS]
+# [2084000] [TOP_TEST]     [W1:PLD] Tx_busy=1 Tx_link=5a35 (exp 5a35) | Rx_in=5a35 (inj=0 mask=0000) -> v=0(exp 0) e=0(exp 0) d=000(exp 000) [PASS] [swallowed after bad hdr]
+# [2084000] [TOP_TEST]   P2[ 7] HDR_ERR_DROP pld=5a3 h_err=0003 p_err=0000 -> w0(v=0 e=1) w1(v=0 e=0 d=000) [PASS]
+#   ----------------------------------------------------------------
+# [2084000] [TOP_TEST] P2[ 8] (ZERO-GAP B2B) CASE: 2-BIT ERRORS IN PAYLOAD
+# [2084000] [TOP_TEST]   tx_payload=5a3 (encoded=5a35) | h_mask=0000 (none (0 bits flipped)) | p_mask=4100 (2b [D4(bit8), D10(bit14)])
+# [2094000] [TOP_TEST]     [W0:HDR] Tx_busy=1 Tx_link=7ebe (exp 7ebe) | Rx_in=7ebe (inj=0 mask=0000) -> v=1(exp 1) e=0(exp 0) d=000(exp 000) [PASS]
+# [2104000] [TOP_TEST]     [W1:PLD] Tx_busy=1 Tx_link=5a35 (exp 5a35) | Rx_in=1b35 (inj=1 mask=4100) -> v=0(exp 0) e=1(exp 1) d=000(exp 000) [PASS]
+# [2104000] [TOP_TEST]   P2[ 8] PLD_ERR      pld=5a3 h_err=0000 p_err=4100 -> w0(v=1 e=0) w1(v=0 e=1 d=000) [PASS]
+#   ----------------------------------------------------------------
+# [2104000] [TOP_TEST] P2[ 9] (ZERO-GAP B2B) CASE: PAYLOAD == HEADER (7EB) WITHOUT FALSE TRIGGERING
+# [2104000] [TOP_TEST]   tx_payload=7eb (encoded=7ebe) | h_mask=0000 (none (0 bits flipped)) | p_mask=0000 (none (0 bits flipped))
+# [2114000] [TOP_TEST]     [W0:HDR] Tx_busy=1 Tx_link=7ebe (exp 7ebe) | Rx_in=7ebe (inj=0 mask=0000) -> v=1(exp 1) e=0(exp 0) d=000(exp 000) [PASS]
+# [2124000] [TOP_TEST]     [W1:PLD] Tx_busy=1 Tx_link=7ebe (exp 7ebe) | Rx_in=7ebe (inj=0 mask=0000) -> v=1(exp 1) e=0(exp 0) d=7eb(exp 7eb) [PASS] [payload==hdr, no false hdr]
+# [2124000] [TOP_TEST]   P2[ 9] CLEAN_OK     pld=7eb h_err=0000 p_err=0000 -> w0(v=1 e=0) w1(v=1 e=0 d=7eb) [PASS]
+#   ----------------------------------------------------------------
+# [2124000] [TOP_TEST] P2[10] (ZERO-GAP B2B) CASE: NORMAL CLEAN PACKET TRANSMISSION
+# [2124000] [TOP_TEST]   tx_payload=31c (encoded=31c3) | h_mask=0000 (none (0 bits flipped)) | p_mask=0000 (none (0 bits flipped))
+# [2134000] [TOP_TEST]     [W0:HDR] Tx_busy=1 Tx_link=7ebe (exp 7ebe) | Rx_in=7ebe (inj=0 mask=0000) -> v=1(exp 1) e=0(exp 0) d=000(exp 000) [PASS]
+# [2144000] [TOP_TEST]     [W1:PLD] Tx_busy=1 Tx_link=31c3 (exp 31c3) | Rx_in=31c3 (inj=0 mask=0000) -> v=1(exp 1) e=0(exp 0) d=31c(exp 31c) [PASS]
+# [2144000] [TOP_TEST]   P2[10] CLEAN_OK     pld=31c h_err=0000 p_err=0000 -> w0(v=1 e=0) w1(v=1 e=0 d=31c) [PASS]
+#   ----------------------------------------------------------------
+# [2144000] [TOP_TEST] P2[11] (ZERO-GAP B2B) CASE: 1-BIT ERROR IN HEADER (with payload == header 7EB)
+# [2144000] [TOP_TEST]   tx_payload=7eb (encoded=7ebe) | h_mask=0002 (1b [P1(bit1)]) | p_mask=0000 (none (0 bits flipped))
+# [2154000] [TOP_TEST]     [W0:HDR] Tx_busy=1 Tx_link=7ebe (exp 7ebe) | Rx_in=7ebc (inj=1 mask=0002) -> v=0(exp 0) e=1(exp 1) d=000(exp 000) [PASS]
+# [2164000] [TOP_TEST]     [W1:PLD] Tx_busy=1 Tx_link=7ebe (exp 7ebe) | Rx_in=7ebe (inj=0 mask=0000) -> v=0(exp 0) e=0(exp 0) d=000(exp 000) [PASS] [swallowed after bad hdr]
+# [2164000] [TOP_TEST]   P2[11] HDR_ERR_DROP pld=7eb h_err=0002 p_err=0000 -> w0(v=0 e=1) w1(v=0 e=0 d=000) [PASS]
+#   ----------------------------------------------------------------
+# [2164000] [TOP_TEST] P2[12] (ZERO-GAP B2B) CASE: NORMAL CLEAN PACKET TRANSMISSION
+# [2164000] [TOP_TEST]   tx_payload=2b5 (encoded=2b56) | h_mask=0000 (none (0 bits flipped)) | p_mask=0000 (none (0 bits flipped))
+# [2174000] [TOP_TEST]     [W0:HDR] Tx_busy=1 Tx_link=7ebe (exp 7ebe) | Rx_in=7ebe (inj=0 mask=0000) -> v=1(exp 1) e=0(exp 0) d=000(exp 000) [PASS]
+# [2184000] [TOP_TEST]     [W1:PLD] Tx_busy=1 Tx_link=2b56 (exp 2b56) | Rx_in=2b56 (inj=0 mask=0000) -> v=1(exp 1) e=0(exp 0) d=2b5(exp 2b5) [PASS]
+# [2184000] [TOP_TEST]   P2[12] CLEAN_OK     pld=2b5 h_err=0000 p_err=0000 -> w0(v=1 e=0) w1(v=1 e=0 d=2b5) [PASS]
+# [2194000] [TOP_TEST] -- Item 4: Both-words corrupted + zero-gap recovery (3C5) --
+# [2224000] [TOP_TEST]   BOTH_ERR w1 (p_mask=0200) dropped -> v=0 e=0 d=000
+# [2244000] [TOP_TEST]   Recovery [3C5] -> v=1 e=0 d=3c5
+# [2254000] [TOP_TEST] -- Item 5: Mid-packet async reset recovery --
+# [2304000] [TOP_TEST]   5a) Reset during TX_HDR recovered cleanly.
+# [2364000] [TOP_TEST]   5b) Reset during TX_PAYLOAD/RX_PAYLOAD recovered cleanly.
+# [2454000] [TOP_TEST]   5c) Reset during TX_PAYLOAD/RX_DROP_PAYLOAD + [3C5] -> v=1 e=0 d=3c5
+# [2464000] [TOP_TEST] -- Item 6: Full-duplex independence (TX0 != RX0) --
+# [2494000] [TOP_TEST]   FD clean: TX0=5a35 (5A3) | RX0=2b5 (2B5)
+# [2524000] [TOP_TEST]   FD staggered: TX0=7fff (7FF) | RX0 v=0 e=0 d=000 (ignored)
+# ------------------------------------------------------------------
+# [2534000] [TOP_TEST] PHASE SUMMARY: tests=220, passed=220, failed=0 (cum. proto_errors=0)
+# ------------------------------------------------------------------
+# 
+# ==================================================================
+#                     FINAL SIMULATION SUMMARY
+# ==================================================================
+#   Total checks executed : 349
+#   Total checks passed   : 349
+#   Total checks failed   : 0
+#   Protocol SVA errors   : 0
+# ------------------------------------------------------------------
+#   OVERALL STATUS: PASS
+# ==================================================================
+# ** Note: $finish    : ../tb/TB.sv(1246)
+#    Time: 2534 ns  Iteration: 0  Instance: /TB
+# End time: 14:49:26 on Dec 24,2026, Elapsed time: 0:00:14
+# Errors: 0, Warnings: 0
+
+==========================================================
+[3/3] Verifying RTL outputs against MATLAB golden vectors
+==========================================================
+==================================================================================================
+           MATLAB Golden (.hex) vs. RTL Automated Verification Report
+==================================================================================================
+Generated : 2026-12-24 14:49:29
+Golden    : C:\Users\user\Desktop\ahmed\collage\projects\ASIC\tb\vectors\tx_golden.hex, C:\Users\user\Desktop\ahmed\collage\projects\ASIC\tb\vectors\top_scenarios.hex
+RTL dump  : C:\Users\user\Desktop\ahmed\collage\projects\ASIC\sim\rtl_top_dump.hex
+Sim log   : C:\Users\user\Desktop\ahmed\collage\projects\ASIC\sim\sim.log
+
+1. SCENARIO-BY-SCENARIO COMPARISON (MATLAB vs. RTL)
+------------------------------------------------------------------------------------------------------------
+Row Res  Case                    PLD HDR Mask (Bits)          PLD Mask (Bits)           TX0/TX1   W0  W1  RXD
+------------------------------------------------------------------------------------------------------------
+01  PASS Clean packet            5A3 0000 (none)              0000 (none)               7EBE/5A35 1/0 1/0 5A3
+02  PASS Clean (all-zero)        000 0000 (none)              0000 (none)               7EBE/0000 1/0 1/0 000
+03  PASS Clean (all-ones)        7FF 0000 (none)              0000 (none)               7EBE/7FFF 1/0 1/0 7FF
+04  PASS 1-bit HDR err           5A3 0002:1b[P1(b1)]          0000 (none)               7EBE/5A35 0/1 0/0 000
+05  PASS 1-bit HDR err           5A3 0100:1b[D4(b8)]          0000 (none)               7EBE/5A35 0/1 0/0 000
+06  PASS 1-bit PLD err           5A3 0000 (none)              0200:1b[D5(b9)]           7EBE/5A35 1/0 0/1 000
+07  PASS 1-bit PLD err           5A3 0000 (none)              0001:1b[P0(b0)]           7EBE/5A35 1/0 0/1 000
+08  PASS 2-bit HDR err           5A3 0003:2b[P0(b0),P1(b1)]   0000 (none)               7EBE/5A35 0/1 0/0 000
+09  PASS 2-bit PLD err           5A3 0000 (none)              4100:2b[D4(b8),D10(b14)]  7EBE/5A35 1/0 0/1 000
+10  PASS Payload==Header (7EB)   7EB 0000 (none)              0000 (none)               7EBE/7EBE 1/0 1/0 7EB
+11  PASS Clean packet            31C 0000 (none)              0000 (none)               7EBE/31C3 1/0 1/0 31C
+12  PASS 1-bit HDR err (pld=7EB) 7EB 0002:1b[P1(b1)]          0000 (none)               7EBE/7EBE 0/1 0/0 000
+13  PASS Clean packet            2B5 0000 (none)              0000 (none)               7EBE/2B56 1/0 1/0 2B5
+
+2. COVERAGE BY REQUIRED SCENARIO CATEGORY
+--------------------------------------------------------------------------------------------------
+  Normal clean packet       :  5 / 5  matched
+  1-bit error in header     :  3 / 3  matched
+  1-bit error in payload    :  2 / 2  matched
+  2-bit error in header     :  1 / 1  matched
+  2-bit error in payload    :  1 / 1  matched
+  Payload == Header (7EB)   :  1 / 1  matched
+
+3. QUESTASIM LOG & SVA CHECKS
+--------------------------------------------------------------------------------------------------
+  Phase TX_TEST  :  21 / 21  passed (failed=0)
+  Phase RX_TEST  : 108 / 108 passed (failed=0)
+  Phase TOP_TEST : 220 / 220 passed (failed=0)
+  Total checks   : 349 / 349 passed (failed=0)
+  SVA errors     : 0
+  Overall banner : PASS
+  Tool messages  : 0 Error/Fatal, 0 Warning
+
+==================================================================================================
+  MATLAB <-> RTL Scenarios : 13 / 13 matched (0 mismatches)
+  Simulation Log Checks    : PASS
+  OVERALL STATUS           : PASS
+==================================================================================================
+Report saved to: C:\Users\user\Desktop\ahmed\collage\projects\ASIC\reports\matlab_rtl_check.txt
+
+==========================================================
+ AUTOMATED MATLAB <-> RTL VERIFY: PASSED
+ Report     : C:\Users\user\Desktop\ahmed\collage\projects\ASIC\reports\matlab_rtl_check.txt
+ Transcript : C:\Users\user\Desktop\ahmed\collage\projects\ASIC\reports\verify_transcript.log
+==========================================================

@@ -1,0 +1,61 @@
+#@ # 
+#@ # Running icc2_shell Version O-2018.06-SP1 for linux64 -- Jul 17, 2018
+#@ # Date:   Fri Dec 25 09:23:37 2026
+#@ # Run by: ICer@IC_EDA
+#@ 
+
+source ../../common/pnr_setup.tcl
+open_lib $dlib
+open_block Transceiver_cts
+start_gui
+gui_set_pref_value -category {SelectByNamePalette} -key {ObjectType} -value {Logical Cells}
+link_block
+gui_set_pref_value -category {showRelativeLocationConstraints} -key {macroOffsetX} -value {0.0005}
+gui_set_pref_value -category {showRelativeLocationConstraints} -key {macroOffsetY} -value {0.0005}
+win_set_filter -visible -class cell -filter {hard_macro_margin hard_margin route_blockage_margin soft_margin}
+win_set_filter -visible -class placement_blockage -filter {wiring} -layer {0-34}
+win_set_filter -expand_cell_types {soft_macro  }
+win_set_select_class -visible {cell port bound routing_blockage shaping_blockage pg_region pin_blockage block_shielding topology_node topology_edge core_area die_area edit_group shape via terminal fill_cell placement_blockage }
+win_set_filter -class cell -filter {cell_array hard_macro_margin hard_margin route_blockage_margin soft_margin}
+win_set_filter -class placement_blockage -filter {wiring} -layer {0-34}
+win_set_select_class {cell port bound routing_blockage shaping_blockage pg_region pin_blockage topology_node topology_edge edit_group shape via placement_blockage }
+gui_show_map -window [gui_get_current_window -types Layout -mru] -map {Clock Tree} -show {true}
+gui_set_map_option -map {Clock Tree} -option {clock} -value {default:MASTER_CLK}
+gui_set_map_option -map {Clock Tree} -option {to_level} -value {4}
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_via7 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_metal8 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_via8 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_metal9 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_via9 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_metal10 -value false
+win_set_filter -visible -class routing_blockage -layer {13-18}
+win_set_filter -visible -class shape -filter {} -layer {13-18}
+win_set_filter -visible -class via -filter {} -layer {13-18}
+win_set_filter -visible -class terminal -filter {}  -layer {13-18}
+win_set_filter -class routing_blockage -layer {13-18}
+win_set_filter -class shape -filter {} -layer {13-18}
+win_set_filter -class via -filter {} -layer {13-18}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {22.9715 12.3970}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {23.0445 12.5795}
+gui_set_map_option -map {Clock Tree} -option {to_level} -value {3}
+gui_set_map_option -map {Clock Tree} -option {to_level} -value {4}
+change_selection [get_cells CTS_*]
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {14.2205 13.5640}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {14.4960 13.5610}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {14.4885 13.1845}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {14.4815 13.1910}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {14.4105 18.3060}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {14.5935 16.2490}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {15.7180 15.4645}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {14.4700 12.0405}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {14.4540 12.0570}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {14.8345 12.2180}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {14.8360 12.2165}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {14.8380 12.2145}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {14.8100 12.2935}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {14.8095 12.2915}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {14.8055 12.2905}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {14.8075 12.2970}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {14.7905 12.2960}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {15.1675 17.2130}
+exit

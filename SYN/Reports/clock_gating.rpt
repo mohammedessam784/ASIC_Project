@@ -1,0 +1,62 @@
+ 
+****************************************
+Report : clock_gating
+        -gated
+        -ungated
+Design : Transceiver
+Version: G-2012.06-SP2
+Date   : Fri Dec 28 08:44:56 2018
+****************************************
+
+
+--------------------------------------------------------------------------------
+                             Gated Register Report
+--------------------------------------------------------------------------------
+            Clock Gating Bank                    |         Gated Register 
+--------------------------------------------------------------------------------
+                                                 |
+ TX0/clk_gate_tx_data_reg_reg/latch              |       TX0/tx_data_reg_reg[10]
+                                                 |       TX0/tx_data_reg_reg[9]
+                                                 |       TX0/tx_data_reg_reg[8]
+                                                 |       TX0/tx_data_reg_reg[6]
+                                                 |       TX0/tx_data_reg_reg[4]
+                                                 |       TX0/tx_data_reg_reg[3]
+                                                 |       TX0/tx_data_reg_reg[0]
+                                                 |       TX0/tx_data_reg_reg[7]
+                                                 |       TX0/tx_data_reg_reg[5]
+                                                 |       TX0/tx_data_reg_reg[2]
+                                                 |       TX0/tx_data_reg_reg[1]
+                                                 |
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+                             Ungated Register Report
+--------------------------------------------------------------------------------
+           Ungated Register     |  Reason                  |  What Next?
+--------------------------------------------------------------------------------
+    TX0/current_state_reg[0]    |  Constant enable condition
+                                                           |  -
+    TX0/current_state_reg[1]    |  Constant enable condition
+                                                           |  -
+    RX0/current_state_reg[0]    |  Constant enable condition
+                                                           |  -
+    RX0/current_state_reg[1]    |  Constant enable condition
+                                                           |  -
+                                |                          |
+--------------------------------------------------------------------------------
+
+
+                             Clock Gating Summary
+          ------------------------------------------------------------
+          |    Number of Clock gating elements    |        1         |
+          |                                       |                  |
+          |    Number of Gated registers          |    11 (73.33%)   |
+          |                                       |                  |
+          |    Number of Ungated registers        |     4 (26.67%)   |
+          |                                       |                  |
+          |    Total number of registers          |       15         |
+          ------------------------------------------------------------
+
+
+
+1

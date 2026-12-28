@@ -1,0 +1,192 @@
+****************************************
+Report : timing
+        -path_type full
+        -delay_type max
+        -max_paths 5
+        -report_by design
+Design : Transceiver
+Version: O-2018.06-SP1
+Date   : Fri Dec 25 00:46:57 2026
+****************************************
+
+  Startpoint: TX0/tx_data_reg_reg[1] (rising edge-triggered flip-flop clocked by MASTER_CLK)
+  Endpoint: Tx_link_out[1] (output port clocked by MASTER_CLK)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: MASTER_CLK
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock MASTER_CLK (rise edge)                     0.00      0.00
+  clock network delay (ideal)                      0.00      0.00
+
+  TX0/tx_data_reg_reg[1]/CK (DFFR_X1)              0.00      0.00 r
+  TX0/tx_data_reg_reg[1]/Q (DFFR_X1)               0.38      0.38 r
+  U182/Z (XOR2_X1)                                 0.26      0.64 r
+  U195/ZN (XNOR2_X1)                               0.20      0.83 r
+  U196/ZN (XNOR2_X1)                               0.16      0.99 r
+  U197/ZN (XNOR2_X1)                               0.14      1.13 r
+  U198/ZN (OAI21_X1)                               0.05      1.18 f
+  Tx_link_out[1] (out)                             0.00      1.18 f
+  data arrival time                                          1.18
+
+  clock MASTER_CLK (rise edge)                     1.76      1.76
+  clock network delay (ideal)                      0.00      1.76
+  clock uncertainty                               -0.20      1.56
+  output external delay                           -0.35      1.21
+  data required time                                         1.21
+  ------------------------------------------------------------------------
+  data required time                                         1.21
+  data arrival time                                         -1.18
+  ------------------------------------------------------------------------
+  slack (MET)                                                0.03
+
+
+
+  Startpoint: Rx_link_in[7] (input port clocked by MASTER_CLK)
+  Endpoint: Rx_data[0] (output port clocked by MASTER_CLK)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: MASTER_CLK
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock MASTER_CLK (rise edge)                     0.00      0.00
+  clock network delay (ideal)                      0.00      0.00
+  input external delay                             0.35      0.35
+
+  Rx_link_in[7] (in)                               0.05      0.40 r
+  U147/ZN (XNOR2_X1)                               0.13      0.53 r
+  U122/ZN (XNOR2_X1)                               0.17      0.71 r
+  U123/ZN (XNOR2_X1)                               0.16      0.87 r
+  U121/ZN (NAND4_X1)                               0.18      1.04 f
+  U174/ZN (NOR2_X1)                                0.12      1.16 r
+  Rx_data[0] (out)                                 0.00      1.16 r
+  data arrival time                                          1.16
+
+  clock MASTER_CLK (rise edge)                     1.76      1.76
+  clock network delay (ideal)                      0.00      1.76
+  clock uncertainty                               -0.20      1.56
+  output external delay                           -0.35      1.21
+  data required time                                         1.21
+  ------------------------------------------------------------------------
+  data required time                                         1.21
+  data arrival time                                         -1.16
+  ------------------------------------------------------------------------
+  slack (MET)                                                0.05
+
+
+
+  Startpoint: Rx_link_in[7] (input port clocked by MASTER_CLK)
+  Endpoint: Rx_data[1] (output port clocked by MASTER_CLK)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: MASTER_CLK
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock MASTER_CLK (rise edge)                     0.00      0.00
+  clock network delay (ideal)                      0.00      0.00
+  input external delay                             0.35      0.35
+
+  Rx_link_in[7] (in)                               0.05      0.40 r
+  U147/ZN (XNOR2_X1)                               0.13      0.53 r
+  U122/ZN (XNOR2_X1)                               0.17      0.71 r
+  U123/ZN (XNOR2_X1)                               0.16      0.87 r
+  U121/ZN (NAND4_X1)                               0.18      1.04 f
+  U173/ZN (NOR2_X1)                                0.12      1.16 r
+  Rx_data[1] (out)                                 0.00      1.16 r
+  data arrival time                                          1.16
+
+  clock MASTER_CLK (rise edge)                     1.76      1.76
+  clock network delay (ideal)                      0.00      1.76
+  clock uncertainty                               -0.20      1.56
+  output external delay                           -0.35      1.21
+  data required time                                         1.21
+  ------------------------------------------------------------------------
+  data required time                                         1.21
+  data arrival time                                         -1.16
+  ------------------------------------------------------------------------
+  slack (MET)                                                0.05
+
+
+
+  Startpoint: Rx_link_in[7] (input port clocked by MASTER_CLK)
+  Endpoint: Rx_data[2] (output port clocked by MASTER_CLK)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: MASTER_CLK
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock MASTER_CLK (rise edge)                     0.00      0.00
+  clock network delay (ideal)                      0.00      0.00
+  input external delay                             0.35      0.35
+
+  Rx_link_in[7] (in)                               0.05      0.40 r
+  U147/ZN (XNOR2_X1)                               0.13      0.53 r
+  U122/ZN (XNOR2_X1)                               0.17      0.71 r
+  U123/ZN (XNOR2_X1)                               0.16      0.87 r
+  U121/ZN (NAND4_X1)                               0.18      1.04 f
+  U172/ZN (NOR2_X1)                                0.11      1.15 r
+  Rx_data[2] (out)                                 0.00      1.15 r
+  data arrival time                                          1.15
+
+  clock MASTER_CLK (rise edge)                     1.76      1.76
+  clock network delay (ideal)                      0.00      1.76
+  clock uncertainty                               -0.20      1.56
+  output external delay                           -0.35      1.21
+  data required time                                         1.21
+  ------------------------------------------------------------------------
+  data required time                                         1.21
+  data arrival time                                         -1.15
+  ------------------------------------------------------------------------
+  slack (MET)                                                0.05
+
+
+
+  Startpoint: Rx_link_in[7] (input port clocked by MASTER_CLK)
+  Endpoint: Rx_data[8] (output port clocked by MASTER_CLK)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: MASTER_CLK
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock MASTER_CLK (rise edge)                     0.00      0.00
+  clock network delay (ideal)                      0.00      0.00
+  input external delay                             0.35      0.35
+
+  Rx_link_in[7] (in)                               0.05      0.40 r
+  U147/ZN (XNOR2_X1)                               0.13      0.53 r
+  U122/ZN (XNOR2_X1)                               0.17      0.71 r
+  U96/ZN (XNOR2_X1)                                0.17      0.88 r
+  U125/ZN (AND4_X2)                                0.18      1.05 r
+  U116/ZN (INV_X1)                                 0.04      1.09 f
+  U167/ZN (NOR2_X1)                                0.06      1.15 r
+  Rx_data[8] (out)                                 0.00      1.15 r
+  data arrival time                                          1.15
+
+  clock MASTER_CLK (rise edge)                     1.76      1.76
+  clock network delay (ideal)                      0.00      1.76
+  clock uncertainty                               -0.20      1.56
+  output external delay                           -0.35      1.21
+  data required time                                         1.21
+  ------------------------------------------------------------------------
+  data required time                                         1.21
+  data arrival time                                         -1.15
+  ------------------------------------------------------------------------
+  slack (MET)                                                0.06
+
+
+1

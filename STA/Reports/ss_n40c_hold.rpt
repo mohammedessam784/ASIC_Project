@@ -1,0 +1,42 @@
+****************************************
+Report : timing
+	-path_type full
+	-delay_type min
+	-slack_lesser_than 0.00
+	-max_paths 100
+Design : Transceiver
+Version: G-2012.06-SP2
+Date   : Fri Dec 28 08:45:10 2018
+****************************************
+
+
+  Startpoint: RX0/current_state_reg[0]
+               (rising edge-triggered flip-flop clocked by MASTER_CLK)
+  Endpoint: RX0/current_state_reg[1]
+               (rising edge-triggered flip-flop clocked by MASTER_CLK)
+  Path Group: MASTER_CLK
+  Path Type: min
+
+  Point                                                   Incr       Path
+  ------------------------------------------------------------------------------
+  clock MASTER_CLK (rise edge)                            0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  RX0/current_state_reg[0]/CK (DFFS_X1)                   0.00       0.00 r
+  RX0/current_state_reg[0]/QN (DFFS_X1)                   0.08       0.08 f
+  RX0/current_state_reg[1]/SI (SDFFS_X1)                  0.01       0.09 f
+  data arrival time                                                  0.09
+
+  clock MASTER_CLK (rise edge)                            0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  clock uncertainty                                       0.10       0.10
+  RX0/current_state_reg[1]/CK (SDFFS_X1)                             0.10 r
+  library hold time                                       0.01       0.11
+  data required time                                                 0.11
+  ------------------------------------------------------------------------------
+  data required time                                                 0.11
+  data arrival time                                                 -0.09
+  ------------------------------------------------------------------------------
+  slack (VIOLATED)                                                  -0.02
+
+
+1

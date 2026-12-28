@@ -1,0 +1,238 @@
+
+Loading user preference file /home/ICer/.synopsys_icc2_gui/preferences.tcl
+#############################################################
+# design_lib_run.tcl - Entry point (2_design_lib)
+#############################################################
+# Normally started by the Makefile:   cd pnr && make design_lib
+# Manual run from inside pnr/2_design_lib/run/:
+#   icc2_shell -f design_lib_run.tcl | tee design_lib.log
+#############################################################
+source -echo -verbose ../../common/pnr_setup.tcl
+#############################################################
+# pnr_setup.tcl - Shared settings for ALL P&R stages
+#############################################################
+# Every stage sources this file from <stage>/run/
+# -> edit paths / names HERE only, not in each stage.
+#############################################################
+# -----------------------------------------------------------
+# Design
+# -----------------------------------------------------------
+set design     "Transceiver"
+Transceiver
+set clk_name   "MASTER_CLK"   ;# clock name in the SYN team SDC (create_clock -name MASTER_CLK)
+MASTER_CLK
+set rst_name   "rst_n"
+rst_n
+# -----------------------------------------------------------
+# Nangate 45nm / FreePDK45 kit
+# -----------------------------------------------------------
+set sc_dir    "/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12"
+/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12
+set lib_dir   "$sc_dir/lib/Front_End/Liberty/NLDM"
+/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM
+# The kit's FreePDK45_10m.tf has a syntax error in the via5 section
+# (metal6 gets swallowed) -> use the fixed copy kept in pnr/common/
+set tech_file "../../common/FreePDK45_10m_fixed.tf"
+../../common/FreePDK45_10m_fixed.tf
+# Corners used in the project
+set db_ss     "$lib_dir/NangateOpenCellLibrary_ss0p95v125c.db"   ;# setup (slow, hot)
+/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95v125c.db
+set db_ff     "$lib_dir/NangateOpenCellLibrary_ff1p25vn40c.db"   ;# hold  (fast, cold)
+/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ff1p25vn40c.db
+set db_tt     "$lib_dir/NangateOpenCellLibrary_tt1p1v25c.db"     ;# typical / power (PrimeTime only)
+/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_tt1p1v25c.db
+# TODO: verify the exact LEF name on the VM:
+#   find $sc_dir/lib/Back_End -name "*.lef"
+set lef_file  "$sc_dir/lib/Back_End/lef/NangateOpenCellLibrary.macro.lef"
+/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Back_End/lef/NangateOpenCellLibrary.macro.lef
+set tlup_max  "$sc_dir/tech/rcxt/FreePDK45_10m_Cmax.tlup"
+/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/tech/rcxt/FreePDK45_10m_Cmax.tlup
+set tlup_min  "$sc_dir/tech/rcxt/FreePDK45_10m_Cmin.tlup"
+/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/tech/rcxt/FreePDK45_10m_Cmin.tlup
+set tlup_map  "$sc_dir/tech/rcxt/FreePDK45_10m.map"
+/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/tech/rcxt/FreePDK45_10m.map
+# -----------------------------------------------------------
+# Hand-off from synthesis (ASIC_project/SYN/Results/)
+# -----------------------------------------------------------
+set syn_netlist "../../../SYN/Results/${design}_netlist.v"
+../../../SYN/Results/Transceiver_netlist.v
+set syn_sdc     "../../../SYN/Results/${design}_netlist.sdc"
+../../../SYN/Results/Transceiver_netlist.sdc
+# -----------------------------------------------------------
+# Libraries produced by 1_ndm and 2_design_lib
+# -----------------------------------------------------------
+set ndm_name  "nangate45"
+nangate45
+set ndm_dir   "../../1_ndm/ndm"
+../../1_ndm/ndm
+set dlib      "../../2_design_lib/results/${design}.dlib"
+../../2_design_lib/results/Transceiver.dlib
+# -----------------------------------------------------------
+# Metal stack (FreePDK45: metal1 .. metal10)
+# -----------------------------------------------------------
+set h_layers {metal1 metal3 metal5 metal7 metal9}
+metal1 metal3 metal5 metal7 metal9
+set v_layers {metal2 metal4 metal6 metal8 metal10}
+metal2 metal4 metal6 metal8 metal10
+# -----------------------------------------------------------
+# Helpers used by stages 3..7
+# -----------------------------------------------------------
+# Open previous stage checkpoint and work on a fresh copy.
+# -force: re-running a stage OVERWRITES its old block
+# (no need to delete anything by hand).
+proc open_stage {prev current} {
+    global design dlib
+    open_lib $dlib
+    open_block ${design}_${prev}
+    copy_block -force -from_block ${design}_${prev} -to_block ${design}_${current}.design
+    current_block ${design}_${current}.design
+}
+# Save the checkpoint that the next stage opens (overwrites old one)
+proc save_stage {current} {
+    global design
+    save_block -force -as ${design}_${current} ${design}.dlib:${design}_${current}.design
+}
+# Re-connect PG pins of every (new) cell
+proc connect_pg {} {
+    connect_pg_net -net VDD [get_pins -hierarchical */VDD]
+    connect_pg_net -net VSS [get_pins -hierarchical */VSS]
+}
+# -----------------------------------------------------------
+# GUI on/off (used by the Makefile)
+# -----------------------------------------------------------
+# make <stage>        -> batch: no GUI, the tool exits by itself
+# make <stage> GUI=1  -> opens the GUI and stays open (type exit to continue)
+proc gui_enabled {} {
+    return [expr {[info exists ::env(GUI)] && $::env(GUI) eq "1"}]
+}
+proc gui_if_enabled {} {
+    if {[gui_enabled]} { start_gui }
+}
+# If the stage script stops on an error -> exit with code 1,
+# so "make" stops here and does not run the next stages.
+if {[catch {source -echo -verbose ../script/design_lib.tcl} err]} {
+    puts "PNR_FLOW_ERROR: design_lib.tcl stopped: $err"
+    if {![gui_enabled]} { exit 1 }
+}
+#############################################################
+# design_lib.tcl - ICC2 design library + netlist + SDC + TLU+
+#############################################################
+sh rm -rf ../results
+sh mkdir -p ../results
+# -----------------------------------------------------------
+# 1. Reference NDMs from 1_ndm
+#    NangateOpenCellLibrary_c.ndm  -> cells with timing (SS/TT/FF) + layout
+#    nangate45_physical_only.ndm   -> LEF-only cells (no .db)
+#    Both are linked so no physical-only cell (filler/tap) is missing.
+# -----------------------------------------------------------
+set ref_ndm [glob ${ndm_dir}/*.ndm]
+../../1_ndm/ndm/nangate45_physical_only.ndm ../../1_ndm/ndm/NangateOpenCellLibrary_c.ndm
+puts "Reference NDMs: $ref_ndm"
+Reference NDMs: ../../1_ndm/ndm/nangate45_physical_only.ndm ../../1_ndm/ndm/NangateOpenCellLibrary_c.ndm
+# -----------------------------------------------------------
+# 2. Create design library
+# -----------------------------------------------------------
+create_lib -technology $tech_file -ref_libs $ref_ndm ../results/${design}.dlib
+Warning: FreePDK45_10m_fixed.tf line 1096, ContactCode 'VIA45' has undefined or zero-enclosures. (TECH-250)
+Warning: FreePDK45_10m_fixed.tf line 1113, ContactCode 'VIA56' has undefined or zero-enclosures. (TECH-250)
+Warning: FreePDK45_10m_fixed.tf line 1147, ContactCode 'VIA78' has undefined or zero-enclosures. (TECH-250)
+Warning: FreePDK45_10m_fixed.tf line 1164, ContactCode 'VIA89' has undefined or zero-enclosures. (TECH-250)
+Warning: FreePDK45_10m_fixed.tf line 1181, ContactCode 'VIA910' has undefined or zero-enclosures. (TECH-250)
+Information: Loading technology file '/mnt/hgfs/ASIC_Shared/project/ASIC_project/pnr/common/FreePDK45_10m_fixed.tf' (FILE-007)
+{Transceiver.dlib}
+# -----------------------------------------------------------
+# 3. Netlist + constraints from synthesis
+# -----------------------------------------------------------
+read_verilog -top $design $syn_netlist
+Information: Reading Verilog into new design 'Transceiver' in library 'Transceiver.dlib'. (VR-012)
+Loading verilog file '/mnt/hgfs/ASIC_Shared/project/ASIC_project/SYN/Results/Transceiver_netlist.v'
+Number of modules read: 1
+Top level ports: 58
+Total ports in all modules: 58
+Total nets in all modules: 170
+Total instances in all modules: 134
+Elapsed = 00:00:00.01, CPU = 00:00:00.00
+1
+read_sdc $syn_sdc
+Using libraries: Transceiver.dlib nangate45_physical_only NangateOpenCellLibrary_c
+Linking block Transceiver.dlib:Transceiver.design
+Information: User units loaded from library 'NangateOpenCellLibrary_c' (LNK-040)
+Design 'Transceiver' was successfully linked.
+Information: Loading SDC version 2.1 file '/mnt/hgfs/ASIC_Shared/project/ASIC_project/SYN/Results/Transceiver_netlist.sdc' (FILE-007)
+Warning: SDC version in file (1.9) does not match the version you requested
+        from read_sdc (2.1).  Some constraints and options may not function. (SDC-2)
+Warning: Constraint 'set_wire_load_model' is not supported by icc2. (SDC-3)
+Warning: The -library option of set_driving_cell is not supported. (CSTR-022)
+Warning: The -library option of set_driving_cell is not supported. (CSTR-022)
+Warning: The -library option of set_driving_cell is not supported. (CSTR-022)
+Warning: The -library option of set_driving_cell is not supported. (CSTR-022)
+Warning: The -library option of set_driving_cell is not supported. (CSTR-022)
+Warning: The -library option of set_driving_cell is not supported. (CSTR-022)
+Warning: The -library option of set_driving_cell is not supported. (CSTR-022)
+Warning: The -library option of set_driving_cell is not supported. (CSTR-022)
+Warning: The -library option of set_driving_cell is not supported. (CSTR-022)
+Warning: The -library option of set_driving_cell is not supported. (CSTR-022)
+Warning: The -library option of set_driving_cell is not supported. (CSTR-022)
+Warning: The -library option of set_driving_cell is not supported. (CSTR-022)
+Warning: The -library option of set_driving_cell is not supported. (CSTR-022)
+Warning: The -library option of set_driving_cell is not supported. (CSTR-022)
+Warning: The -library option of set_driving_cell is not supported. (CSTR-022)
+Warning: The -library option of set_driving_cell is not supported. (CSTR-022)
+Warning: The -library option of set_driving_cell is not supported. (CSTR-022)
+Warning: The -library option of set_driving_cell is not supported. (CSTR-022)
+Warning: The -library option of set_driving_cell is not supported. (CSTR-022)
+Warning: The -library option of set_driving_cell is not supported. (CSTR-022)
+Warning: The -library option of set_driving_cell is not supported. (CSTR-022)
+Warning: The -library option of set_driving_cell is not supported. (CSTR-022)
+Warning: The -library option of set_driving_cell is not supported. (CSTR-022)
+Warning: The -library option of set_driving_cell is not supported. (CSTR-022)
+Warning: The -library option of set_driving_cell is not supported. (CSTR-022)
+Warning: The -library option of set_driving_cell is not supported. (CSTR-022)
+Warning: The -library option of set_driving_cell is not supported. (CSTR-022)
+Begin building search trees for block Transceiver.dlib:Transceiver.design
+Done building search trees for block Transceiver.dlib:Transceiver.design (time 0s)
+************************************************************
+Timer Settings:
+Delay Calculation Style:                   auto
+Signal Integrity Analysis:                 disabled
+Timing Window Analysis:                    disabled
+Advanced Waveform Propagation:             disabled
+Variation Type:                            fixed_derate
+Clock Reconvergence Pessimism Removal:     disabled
+Advanced Receiver Model:                   disabled
+************************************************************
+
+
+Summary of unsupported constraints:
+Information: Ignored 1 unsupported 'set_wire_load_model' constraint. (SDC-4)
+1
+# NOTE: the DC SDC contains set_operating_conditions with the
+# Nangate .db library names - errors on that line are harmless.
+# -----------------------------------------------------------
+# 4. Parasitic technology (TLU+)
+# -----------------------------------------------------------
+read_parasitic_tech -layermap $tlup_map -tlup $tlup_max -name maxTLU
+1
+read_parasitic_tech -layermap $tlup_map -tlup $tlup_min -name minTLU
+1
+set_parasitic_parameters -late_spec maxTLU -early_spec minTLU
+1
+# -----------------------------------------------------------
+# 5. Checks + save
+# -----------------------------------------------------------
+sh mkdir -p ../results/reports
+check_netlist                > ../results/reports/check_netlist.rpt
+report_pvt                   > ../results/reports/pvt.rpt     ;# which PVT for late/early
+report_timing -delay max     > ../results/reports/timing_setup.rpt
+report_timing -delay min     > ../results/reports/timing_hold.rpt
+save_block -as ${design}_dlib ../results/${design}.dlib:${design}.design
+Information: Saving 'Transceiver.dlib:Transceiver.design' to 'Transceiver.dlib:Transceiver_dlib.design'. (DES-028)
+1
+gui_if_enabled   ;# opens the GUI only with: make <stage> GUI=1
+# Batch mode -> close the tool so the next stage can start.
+if {![gui_enabled]} { exit 0 }
+Maximum memory usage for this session: 142.93 MB
+CPU usage for this session:      8 seconds (  0.00 hours)
+Elapsed time for this session:      9 seconds (  0.00 hours)
+Thank you for using IC Compiler II.
+

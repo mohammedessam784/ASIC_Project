@@ -1,0 +1,41 @@
+ Info: Initializing timer in CLOCK_SYN_MODE
+Information: The stitching and editing of coupling caps is turned ON for design 'Transceiver.dlib:Transceiver_cts.design'. (TIM-125)
+Information: The RC mode used is CTO for design 'Transceiver'. (NEX-022)
+Information: Crosstalk analysis has been disabled. (TIM-114)
+Information: Update timing completed net estimation for all the timing graph nets (TIM-111)
+Information: Net estimation statistics: timing graph nets = 179, routed nets = 7, across physical hierarchy nets = 0, parasitics cached nets = 7, delay annotated nets = 0, parasitics annotated nets = 0, multi-voltage nets = 0. (TIM-112)
+Warning: The scenario default has max transition DRC fixing disabled using the set_scenario_status command.  High DRC count may be expected.
+Warning: The scenario default has max capacitance DRC fixing disabled using the set_scenario_status command.  High DRC count may be expected.
+****************************************
+Report : clock qor
+        -type summary
+Design : Transceiver
+Version: O-2018.06-SP1
+Date   : Fri Dec 25 00:47:39 2026
+****************************************
+
+Attributes
+===========
+M Master Clock
+G Generated Clock
+& Internal Generated Clock
+U User Defined Skew Group
+D Default Skew Group
+* Generated Clock Balanced Separately
+
+==============================================
+==== Summary Reporting for Corner default ====
+==============================================
+
+================================================= Summary Table for Corner default =================================================
+Clock /                               Attrs     Sinks Levels    Clock     Clock     Clock       Max    Global  Trans DRC  Cap DRC
+Skew Group                                                   Repeater  Repeater   Stdcell   Latency      Skew     Count     Count
+                                                                Count      Area      Area
+------------------------------------------------------------------------------------------------------------------------------------
+### Mode: default, Scenario: default
+MASTER_CLK                              M,D        15      4        5      7.18     11.17      0.22      0.17         0         0
+------------------------------------------------------------------------------------------------------------------------------------
+All Clocks                                         15      4        5      7.18     11.17      0.22      0.17         0         0
+
+
+1

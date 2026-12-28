@@ -1,0 +1,226 @@
+#@ # 
+#@ # Running icc2_shell Version O-2018.06-SP1 for linux64 -- Jul 17, 2018
+#@ # Date:   Fri Dec 25 01:34:47 2026
+#@ # Run by: ICer@IC_EDA
+#@ 
+
+source ../../common/pnr_setup.tcl
+open_lib $dlib
+open_block Transceiver_placement
+start_gui
+gui_set_pref_value -category {SelectByNamePalette} -key {ObjectType} -value {Logical Cells}
+link_block
+win_set_filter -visible -class cell -filter {hard_macro_margin hard_margin route_blockage_margin soft_margin}
+win_set_filter -visible -class placement_blockage -filter {wiring} -layer {0-34}
+win_set_filter -expand_cell_types {soft_macro  }
+win_set_select_class -visible {cell port bound routing_blockage shaping_blockage pg_region pin_blockage block_shielding topology_node topology_edge core_area die_area edit_group shape via terminal fill_cell placement_blockage }
+win_set_filter -class cell -filter {cell_array hard_macro_margin hard_margin route_blockage_margin soft_margin}
+win_set_filter -class placement_blockage -filter {wiring} -layer {0-34}
+win_set_select_class {cell port bound routing_blockage shaping_blockage pg_region pin_blockage topology_node topology_edge edit_group shape via placement_blockage }
+change_selection [get_cells -filter {ref_name==TAP}]
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {13.8195 11.4135}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {13.8755 11.4140}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {13.8755 11.4140}
+gui_set_layout_layer_visibility -toggle [get_layers -filter {mask_name == metal10} -quiet]
+gui_set_layout_layer_visibility -toggle [get_layers -filter {mask_name == metal9} -quiet]
+gui_set_layout_layer_visibility -toggle [get_layers -filter {mask_name == metal8} -quiet]
+gui_set_layout_layer_visibility -toggle [get_layers -filter {mask_name == metal7} -quiet]
+gui_set_layout_layer_visibility -toggle [get_layers -filter {mask_name == metal6} -quiet]
+win_set_filter -visible -class routing_blockage -layer {10 12 14 16 18}
+win_set_filter -visible -class shape -filter {} -layer {10 12 14 16 18}
+win_set_filter -visible -class via -filter {} -layer {10 12 14 16 18}
+win_set_filter -visible -class terminal -filter {}  -layer {10 12 14 16 18}
+win_set_filter -class routing_blockage -layer {10 12 14 16 18}
+win_set_filter -class shape -filter {} -layer {10 12 14 16 18}
+win_set_filter -class via -filter {} -layer {10 12 14 16 18}
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_metal1 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_via1 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_metal2 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_via2 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_metal3 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_via3 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_metal4 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_via4 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_metal5 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_via5 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_via6 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_via7 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_via8 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_via9 -value false
+win_set_filter -visible -class routing_blockage -layer {0-18}
+win_set_filter -visible -class shape -filter {} -layer {0-18}
+win_set_filter -visible -class via -filter {} -layer {0-18}
+win_set_filter -visible -class terminal -filter {}  -layer {0-18}
+win_set_filter -class routing_blockage -layer {0-18}
+win_set_filter -class shape -filter {} -layer {0-18}
+win_set_filter -class via -filter {} -layer {0-18}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {16.5610 15.2745}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {16.5610 15.2745}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {16.5610 15.2185}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {16.5610 15.2185}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {18.3515 15.2745}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {18.3515 15.2745}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {20.5895 15.6100}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {19.5265 11.7495}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {24.0025 13.5400}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {24.0025 13.5400}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {21.7645 14.5190}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {15.7220 13.7075}
+win_select_objects -slct_targets global -at {20.0580 14.2115} -radius 0.02797
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {20.0580 13.6240}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {20.0575 13.6240}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {20.0580 13.6240}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {20.1035 13.6520}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {20.1295 13.6575}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {20.1295 13.6510}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {20.1160 13.6505}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {20.1160 13.6505}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {21.3190 10.8250}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {21.3885 10.9370}
+gui_show_map -window [gui_get_current_window -types Layout -mru] -map {cellDensityMap} -show {true}
+gui_set_map_option -map {cellDensityMap} -option {grid_dimension} -value {2}
+change_selection 
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {25.2355 14.2940}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {25.1800 14.2100}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {24.9560 13.8185}
+gui_zoom -window [gui_get_current_window -view] -full
+gui_set_map_option -map {cellDensityMap} -option {hierarchical} -value {false}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {35.9760 17.2325}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {44.6485 17.0645}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {61.9930 16.9530}
+gui_show_map -window [gui_get_current_window -types Layout -mru] -map {cellDensityMap} -show {false}
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_metal1 -value true
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_via1 -value true
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_metal2 -value true
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_via2 -value true
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_metal3 -value true
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_via3 -value true
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_metal4 -value true
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_via4 -value true
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_metal5 -value true
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_via5 -value true
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_metal6 -value true
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_via6 -value true
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_metal7 -value true
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_via7 -value true
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_metal8 -value true
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_via8 -value true
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_metal9 -value true
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_via9 -value true
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_metal10 -value true
+win_set_filter -visible -class routing_blockage -layer {}
+win_set_filter -visible -class shape -filter {} -layer {}
+win_set_filter -visible -class via -filter {} -layer {}
+win_set_filter -visible -class terminal -filter {}  -layer {}
+win_set_filter -class routing_blockage -layer {}
+win_set_filter -class shape -filter {} -layer {}
+win_set_filter -class via -filter {} -layer {}
+gui_show_map -window [gui_get_current_window -types Layout -mru] -map {cellDensityMap} -show {true}
+gui_set_map_option -map {cellDensityMap} -option {num_bins} -value {6}
+gui_set_map_option -map {cellDensityMap} -option {area_type} -value {Reset}
+gui_set_map_option -map {cellDensityMap} -option {area_type} -value {WholeDesign}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {17.2885 13.2600}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {18.2200 13.2745}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {13.8455 11.6145}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {13.8310 11.5190}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {14.6515 10.5330}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {20.3675 9.5765}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {20.3455 9.5675}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {30.3190 13.5840}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {28.5665 13.5985}
+gui_zoom -window [gui_get_current_window -view] -full
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {30.7165 13.7075}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {34.0930 13.7215}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {65.4325 -5.5810}
+gui_set_map_option -map {cellDensityMap} -option {area_type} -value {Reset}
+gui_set_map_option -map {cellDensityMap} -option {area_type} -value {WholeDesign}
+gui_set_map_option -map {cellDensityMap} -option {area_type} -value {ClipRegion}
+gui_set_map_option -map {cellDensityMap} -option {area} -value {{0.0000 0.0000} {27.2900 26.8000}}
+gui_zoom -window [gui_get_current_window -view] -full
+sh grep -A12 "Legality Rules" ../results/reports/legality.rpt
+change_selection [get_cells PLACE_HFSBUF*]
+gui_show_map -window [gui_get_current_window -types Layout -mru] -map {cellDensityMap} -show {false}
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_metal1 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_via1 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_metal2 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_via2 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_metal3 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_via3 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_metal4 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_via4 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_metal5 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_via5 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_metal6 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_via6 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_metal7 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_via7 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_metal8 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_via8 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_metal9 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_via9 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_metal10 -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_active -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_m10text -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_m1text -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_m2text -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_m3text -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_m4text -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_m5text -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_m6text -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_m7text -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_m8text -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_m9text -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_nimplant -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_nwell -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_outline -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_pimplant -value false
+gui_set_setting -window [gui_get_current_window -types Layout -mru] -setting showLayer_UNASSIGNED -value false
+win_set_filter -visible -class routing_blockage -layer {0-34}
+win_set_filter -visible -class shape -filter {} -layer {0-34}
+win_set_filter -visible -class via -filter {} -layer {0-34}
+win_set_filter -visible -class terminal -filter {}  -layer {0-34}
+win_set_filter -class routing_blockage -layer {0-34}
+win_set_filter -class shape -filter {} -layer {0-34}
+win_set_filter -class via -filter {} -layer {0-34}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {19.1350 8.3365}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {22.2720 7.9650}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {22.7230 8.0410}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {21.4440 7.2525}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {21.7410 7.4545}
+gui_zoom -window [gui_get_current_window -view] -full
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {20.4775 8.6160}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {20.4835 8.5800}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {20.2940 8.3485}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {20.3000 8.3405}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {20.3065 8.3460}
+gui_scroll -window [gui_get_current_window -view] -vrel .2
+gui_scroll -window [gui_get_current_window -view] -vrel .2
+gui_scroll -window [gui_get_current_window -view] -vrel .2
+gui_scroll -window [gui_get_current_window -view] -vrel -.2
+gui_scroll -window [gui_get_current_window -view] -vrel .2
+gui_scroll -window [gui_get_current_window -view] -vrel .2
+gui_scroll -window [gui_get_current_window -view] -vrel .2
+gui_scroll -window [gui_get_current_window -view] -vrel -.2
+gui_scroll -window [gui_get_current_window -types Layout -view] -hrel 0.25
+gui_scroll -window [gui_get_current_window -types Layout -view] -hrel 0.25
+gui_scroll -window [gui_get_current_window -view] -hrel -.2
+gui_scroll -window [gui_get_current_window -view] -hrel -.2
+gui_scroll -window [gui_get_current_window -view] -hrel -.2
+gui_scroll -window [gui_get_current_window -view] -hrel -.2
+gui_zoom -window [gui_get_current_window -view] -full
+gui_scroll -window [gui_get_current_window -types Layout -view] -hrel -0.25
+gui_scroll -window [gui_get_current_window -types Layout -view] -hrel -0.25
+gui_scroll -window [gui_get_current_window -types Layout -view] -hrel -0.25
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {20.9815 7.0495}
+gui_scroll -window [gui_get_current_window -types Layout -view] -hrel -0.25
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {17.5215 7.3505}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 2 -at_point {17.5165 7.3295}
+gui_zoom -window [gui_get_current_window -types Layout -view] -factor 0.5 -at_point {17.8035 7.1700}
+gui_scroll -window [gui_get_current_window -view] -hrel .2
+gui_scroll -window [gui_get_current_window -view] -hrel .2
+gui_scroll -window [gui_get_current_window -view] -vrel -.2
+gui_scroll -window [gui_get_current_window -view] -vrel -.2
+gui_scroll -window [gui_get_current_window -view] -vrel .2
+gui_scroll -window [gui_get_current_window -view] -vrel .2
+gui_scroll -window [gui_get_current_window -view] -vrel .2
+exit

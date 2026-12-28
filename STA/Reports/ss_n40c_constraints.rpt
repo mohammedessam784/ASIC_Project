@@ -1,0 +1,21 @@
+****************************************
+Report : constraint
+	-all_violators
+	-path slack_only
+Design : Transceiver
+Version: G-2012.06-SP2
+Date   : Fri Dec 28 08:45:10 2018
+****************************************
+
+
+
+   min_delay/hold ('MASTER_CLK' group)
+
+   Endpoint                                                  Slack
+   -----------------------------------------------------------------
+   RX0/current_state_reg[1]/SI                               -0.02  (VIOLATED)
+
+
+
+
+1

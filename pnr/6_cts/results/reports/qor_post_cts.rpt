@@ -1,0 +1,24 @@
+****************************************
+Report : qor
+        -summary
+Design : Transceiver
+Version: O-2018.06-SP1
+Date   : Fri Dec 25 00:47:39 2026
+****************************************
+Information: Timer using 'SI, Timing Window Analysis, CRPR'. (TIM-050)
+
+Timing
+---------------------------------------------------------------------------
+Context                                 WNS            TNS            NVE
+---------------------------------------------------------------------------
+Design             (Setup)             0.01           0.00              0
+
+Design             (Hold)              0.00           0.00              0
+---------------------------------------------------------------------------
+
+Miscellaneous
+---------------------------------------------------------------------------
+Cell Area (netlist):                            245.25
+Cell Area (netlist and physical only):          258.02
+Nets with DRC Violations:        0
+1

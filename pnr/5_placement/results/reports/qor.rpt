@@ -1,0 +1,71 @@
+****************************************
+Report : qor
+Design : Transceiver
+Version: O-2018.06-SP1
+Date   : Fri Dec 25 00:46:57 2026
+****************************************
+Information: The stitching and editing of coupling caps is turned OFF for design 'Transceiver.dlib:Transceiver_placement.design'. (TIM-125)
+Information: Design Average RC for design Transceiver_placement  (NEX-011)
+Information: r = 2.304652 ohm/um, via_r = 3.697160 ohm/cut, c = 0.057863 ff/um, cc = 0.000000 ff/um (X dir) (NEX-017)
+Information: r = 2.176769 ohm/um, via_r = 4.159146 ohm/cut, c = 0.058095 ff/um, cc = 0.000000 ff/um (Y dir) (NEX-017)
+Information: The RC mode used is VR for design 'Transceiver'. (NEX-022)
+Information: Update timing completed net estimation for all the timing graph nets (TIM-111)
+Information: Net estimation statistics: timing graph nets = 168, routed nets = 0, across physical hierarchy nets = 0, parasitics cached nets = 0, delay annotated nets = 0, parasitics annotated nets = 0, multi-voltage nets = 0. (TIM-112)
+
+
+Scenario           'default'
+Timing Path Group  'MASTER_CLK'
+----------------------------------------
+Levels of Logic:                      5
+Critical Path Length:              1.18
+Critical Path Slack:               0.03
+Critical Path Clk Period:          1.76
+Total Negative Slack:              0.00
+No. of Violating Paths:               0
+Worst Hold Violation:             -0.13
+Total Hold Violation:             -0.42
+No. of Hold Violations:               6
+----------------------------------------
+
+
+Cell Count
+----------------------------------------
+Hierarchical Cell Count:              0
+Hierarchical Port Count:              0
+Leaf Cell Count:                    134
+Buf/Inv Cell Count:                  31
+Buf Cell Count:                       4
+Inv Cell Count:                      27
+CT Buf/Inv Cell Count:                0
+Combinational Cell Count:           118
+Sequential Cell Count:               16
+Macro Count:                          0
+----------------------------------------
+
+
+Area
+----------------------------------------
+Combinational Area:              131.14
+Noncombinational Area:            85.12
+Buf/Inv Area:                     17.82
+Total Buffer Area:                 3.46
+Total Inverter Area:              14.36
+Macro/Black Box Area:              0.00
+Net Area:                             0
+Net XLength:                       0.00
+Net YLength:                       0.00
+----------------------------------------
+Cell Area (netlist):                            216.26
+Cell Area (netlist and physical only):          229.03
+Net Length:                        0.00
+
+
+Design Rules
+----------------------------------------
+Total Number of Nets:               172
+Nets with Violations:                 0
+Max Trans Violations:                 0
+Max Cap Violations:                   0
+----------------------------------------
+
+1

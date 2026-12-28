@@ -1,0 +1,36 @@
+<Database>
+Name/mnt/hgfs/ASIC_Shared/project/ASIC_project/pnr/5_placement/run/check_design.ems
+Creation TimeFri Dec 25 00:46:39 2026
+Modified TimeFri Dec 25 00:46:40 2026
+Design NameTransceiver_placement
+Library NameTransceiver.dlib
+</Database>
+<RuleCount>
+DFT-0111
+MV-0272
+TCK-00115
+TCK-0121
+</RuleCount>
+<UserDefinedRules>
+</UserDefinedRules>
+<Messages>
+DFT-011reason10
+MV-027tieNet*Logic0*1[ get_net { *Logic0* } ]8
+MV-027tieNet*Logic1*1[ get_net { *Logic1* } ]8
+TCK-001cornerdefault1[ get_corners { default } ]40endpointTX0/current_state_reg[0]/RN1[ get_pin { TX0/current_state_reg[0]/RN } ]6modedefault1[ get_modes { default } ]39reasonno arrival path10
+TCK-001cornerdefault1[ get_corners { default } ]40endpointTX0/current_state_reg[1]/SN1[ get_pin { TX0/current_state_reg[1]/SN } ]6modedefault1[ get_modes { default } ]39reasonno arrival path10
+TCK-001cornerdefault1[ get_corners { default } ]40endpointTX0/tx_data_reg_reg[0]/RN1[ get_pin { TX0/tx_data_reg_reg[0]/RN } ]6modedefault1[ get_modes { default } ]39reasonno arrival path10
+TCK-001cornerdefault1[ get_corners { default } ]40endpointTX0/tx_data_reg_reg[1]/RN1[ get_pin { TX0/tx_data_reg_reg[1]/RN } ]6modedefault1[ get_modes { default } ]39reasonno arrival path10
+TCK-001cornerdefault1[ get_corners { default } ]40endpointTX0/tx_data_reg_reg[2]/RN1[ get_pin { TX0/tx_data_reg_reg[2]/RN } ]6modedefault1[ get_modes { default } ]39reasonno arrival path10
+TCK-001cornerdefault1[ get_corners { default } ]40endpointTX0/tx_data_reg_reg[3]/RN1[ get_pin { TX0/tx_data_reg_reg[3]/RN } ]6modedefault1[ get_modes { default } ]39reasonno arrival path10
+TCK-001cornerdefault1[ get_corners { default } ]40endpointTX0/tx_data_reg_reg[4]/RN1[ get_pin { TX0/tx_data_reg_reg[4]/RN } ]6modedefault1[ get_modes { default } ]39reasonno arrival path10
+TCK-001cornerdefault1[ get_corners { default } ]40endpointTX0/tx_data_reg_reg[5]/RN1[ get_pin { TX0/tx_data_reg_reg[5]/RN } ]6modedefault1[ get_modes { default } ]39reasonno arrival path10
+TCK-001cornerdefault1[ get_corners { default } ]40endpointTX0/tx_data_reg_reg[6]/RN1[ get_pin { TX0/tx_data_reg_reg[6]/RN } ]6modedefault1[ get_modes { default } ]39reasonno arrival path10
+TCK-001cornerdefault1[ get_corners { default } ]40endpointTX0/tx_data_reg_reg[7]/RN1[ get_pin { TX0/tx_data_reg_reg[7]/RN } ]6modedefault1[ get_modes { default } ]39reasonno arrival path10
+TCK-001cornerdefault1[ get_corners { default } ]40endpointTX0/tx_data_reg_reg[8]/RN1[ get_pin { TX0/tx_data_reg_reg[8]/RN } ]6modedefault1[ get_modes { default } ]39reasonno arrival path10
+TCK-001cornerdefault1[ get_corners { default } ]40endpointTX0/tx_data_reg_reg[9]/RN1[ get_pin { TX0/tx_data_reg_reg[9]/RN } ]6modedefault1[ get_modes { default } ]39reasonno arrival path10
+TCK-001cornerdefault1[ get_corners { default } ]40endpointTX0/tx_data_reg_reg[10]/RN1[ get_pin { TX0/tx_data_reg_reg[10]/RN } ]6modedefault1[ get_modes { default } ]39reasonno arrival path10
+TCK-001cornerdefault1[ get_corners { default } ]40endpointRX0/current_state_reg[0]/SN1[ get_pin { RX0/current_state_reg[0]/SN } ]6modedefault1[ get_modes { default } ]39reasonno arrival path10
+TCK-001cornerdefault1[ get_corners { default } ]40endpointRX0/current_state_reg[1]/SN1[ get_pin { RX0/current_state_reg[1]/SN } ]6modedefault1[ get_modes { default } ]39reasonno arrival path10
+TCK-012cornerdefault1[ get_corners { default } ]40modedefault1[ get_modes { default } ]39portrst_n1[ get_port { rst_n } ]7
+</Messages>

@@ -1,0 +1,420 @@
+
+                      Design Compiler Graphical
+                            DC Ultra (TM)
+                             DFTMAX (TM)
+                         Power Compiler (TM)
+                           DesignWare (R)
+                           DC Expert (TM)
+                         Design Vision (TM)
+                          HDL Compiler (TM)
+                         VHDL Compiler (TM)
+                            DFT Compiler
+                        Library Compiler (TM)
+                         Design Compiler(R)
+
+          Version G-2012.06-SP2 for RHEL64 -- Aug 31, 2012
+               Copyright (c) 1988-2012 Synopsys, Inc.
+
+This software and the associated documentation are confidential and 
+proprietary to Synopsys, Inc. Your use or disclosure of this software 
+is subject to the terms and conditions of a written license agreement 
+between you, or your company, and Synopsys, Inc.
+
+Initializing...
+set top_module Transceiver
+Transceiver
+set RESULTS_DIR Results
+Results
+set REPORTS_DIR Reports
+Reports
+set_svf $RESULTS_DIR/Transceiver.svf
+1
+set_app_var search_path "/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM"
+/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM
+lappend search_path ../rtl
+/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM ../rtl
+set SSLIB "NangateOpenCellLibrary_ss0p95v125c.db"
+NangateOpenCellLibrary_ss0p95v125c.db
+set TTLIB "NangateOpenCellLibrary_tt1p1v25c.db"
+NangateOpenCellLibrary_tt1p1v25c.db
+set FFLIB "NangateOpenCellLibrary_ff1p25vn40c.db"
+NangateOpenCellLibrary_ff1p25vn40c.db
+set target_library [list $SSLIB $TTLIB $FFLIB]
+NangateOpenCellLibrary_ss0p95v125c.db NangateOpenCellLibrary_tt1p1v25c.db NangateOpenCellLibrary_ff1p25vn40c.db
+set link_library [list * $SSLIB $TTLIB $FFLIB]
+* NangateOpenCellLibrary_ss0p95v125c.db NangateOpenCellLibrary_tt1p1v25c.db NangateOpenCellLibrary_ff1p25vn40c.db
+read_file -format sverilog {RX.sv TX.sv Transceiver.sv}
+Loading db file '/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95v125c.db'
+Loading db file '/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_tt1p1v25c.db'
+Loading db file '/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ff1p25vn40c.db'
+Loading db file '/usr/synopsys/Design_Compiler/libraries/syn/gtech.db'
+Loading db file '/usr/synopsys/Design_Compiler/libraries/syn/standard.sldb'
+  Loading link library 'NangateOpenCellLibrary_ss0p95v125c'
+  Loading link library 'NangateOpenCellLibrary_tt1p1v25c'
+  Loading link library 'NangateOpenCellLibrary_ff1p25vn40c'
+  Loading link library 'gtech'
+Loading sverilog files: '/home/ahesham/ASIC_Project/rtl/RX.sv' '/home/ahesham/ASIC_Project/rtl/TX.sv' '/home/ahesham/ASIC_Project/rtl/Transceiver.sv' 
+Detecting input file type automatically (-rtl or -netlist).
+Reading with Presto HDL Compiler (equivalent to -rtl option).
+Running PRESTO HDLC
+Compiling source file /home/ahesham/ASIC_Project/rtl/RX.sv
+Compiling source file /home/ahesham/ASIC_Project/rtl/TX.sv
+Compiling source file /home/ahesham/ASIC_Project/rtl/Transceiver.sv
+
+Statistics for case statements in always block at line 37 in file
+	'/home/ahesham/ASIC_Project/rtl/RX.sv'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            42            |    auto/auto     |
+===============================================
+
+Inferred memory devices in process
+	in routine RX line 29 in file
+		'/home/ahesham/ASIC_Project/rtl/RX.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|  current_state_reg  | Flip-flop |   2   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+
+Statistics for case statements in always block at line 39 in file
+	'/home/ahesham/ASIC_Project/rtl/TX.sv'
+===============================================
+|           Line           |  full/ parallel  |
+===============================================
+|            44            |    auto/auto     |
+===============================================
+
+Inferred memory devices in process
+	in routine TX line 17 in file
+		'/home/ahesham/ASIC_Project/rtl/TX.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|   tx_data_reg_reg   | Flip-flop |  11   |  Y  | N  | Y  | N  | N  | N  | N  |
+|  current_state_reg  | Flip-flop |   2   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully.
+Current design is now '/home/ahesham/ASIC_Project/rtl/RX.db:RX'
+Loaded 3 designs.
+Current design is 'RX'.
+RX TX Transceiver
+link
+
+  Linking design 'RX'
+  Using the following designs and libraries:
+  --------------------------------------------------------------------------
+  * (3 designs)               /home/ahesham/ASIC_Project/rtl/RX.db, etc
+  NangateOpenCellLibrary_ss0p95v125c (library) /home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95v125c.db
+  NangateOpenCellLibrary_tt1p1v25c (library) /home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_tt1p1v25c.db
+  NangateOpenCellLibrary_ff1p25vn40c (library) /home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ff1p25vn40c.db
+
+1
+current_design $top_module
+Current design is 'Transceiver'.
+{Transceiver}
+check_design  > $REPORTS_DIR/check_design.rpt
+source ./cons.tcl
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Warning: Design rule attributes from the driving cell will be
+	set on the port. (UID-401)
+Using operating conditions 'slow' found in library 'NangateOpenCellLibrary_ss0p95v125c'.
+Using operating conditions 'low_temp' found in library 'NangateOpenCellLibrary_ff1p25vn40c'.
+1
+#source -echo -verbose ./cons.tcl
+set_app_var power_cg_flatten true
+true
+compile_ultra -gate_clock 
+Information: Performing leakage power and dynamic power optimization. (PWR-850)
+Alib files are up-to-date.
+Loading db file '/usr/synopsys/Design_Compiler/libraries/syn/dw_foundation.sldb'
+Information: Failed to find dw_foundation.sldb in the user defined search_path, load it from 'Synopsys Root'. (UISN-70)
+Warning: DesignWare synthetic library dw_foundation.sldb is added to the synthetic_library in the current command. (UISN-40)
+Information: Evaluating DesignWare library utilization. (UISN-27)
+
+============================================================================
+| DesignWare Building Block Library  |         Version         | Available |
+============================================================================
+| Basic DW Building Blocks           | G-2012.06-DWBB_201206.2 |     *     |
+| Licensed DW Building Blocks        | G-2012.06-DWBB_201206.2 |     *     |
+============================================================================
+
+Information: Sequential output inversion is enabled.  SVF file must be used for formal verification. (OPT-1208)
+
+  Loading target library 'NangateOpenCellLibrary_tt1p1v25c'
+  Loading target library 'NangateOpenCellLibrary_ff1p25vn40c'
+Loaded alib file './alib-52/NangateOpenCellLibrary_ss0p95v125c.db.alib'
+Loaded alib file './alib-52/NangateOpenCellLibrary_tt1p1v25c.db.alib'
+Loaded alib file './alib-52/NangateOpenCellLibrary_ff1p25vn40c.db.alib'
+Warning: Operating condition slow set on design Transceiver has different process,
+voltage and temperatures parameters than the parameters at which target library 
+NangateOpenCellLibrary_tt1p1v25c is characterized. Delays may be inaccurate as a result. (OPT-998)
+Information: Ungrouping hierarchy TX0 before Pass 1 (OPT-776)
+Information: Ungrouping hierarchy RX0 before Pass 1 (OPT-776)
+Information: Ungrouping 2 of 4 hierarchies before Pass 1 (OPT-775)
+
+  Beginning Pass 1 Mapping
+  ------------------------
+  Processing 'Transceiver'
+  Processing 'SNPS_CLOCK_GATE_HIGH_TX'
+  Mapping integrated clock gating circuitry
+Memory usage for J1 task 174 Mbytes -- main task 174 Mbytes.
+
+  Updating timing information
+Information: Updating design information... (UID-85)
+Information: Performing clock-gating on design Transceiver. (PWR-730)
+
+  Beginning Mapping Optimizations  (Ultra High effort)
+  -------------------------------
+  Mapping Optimization (Phase 1)
+
+   ELAPSED            WORST NEG TOTAL NEG  DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     SLACK   RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:00:05     238.6      0.02       0.2       0.0                           3435.0574
+    0:00:05     238.6      0.02       0.2       0.0                           3435.0574
+    0:00:05     238.6      0.02       0.2       0.0                           3435.0574
+    0:00:05     238.6      0.02       0.2       0.0                           3435.0574
+  Re-synthesis Optimization (Phase 1)
+  Re-synthesis Optimization (Phase 2)
+    0:00:06     238.6      0.02       0.2       0.0                           3435.0574
+  Global Optimization (Phase 1)
+  Global Optimization (Phase 2)
+  Global Optimization (Phase 3)
+  Global Optimization (Phase 4)
+  Global Optimization (Phase 5)
+  Global Optimization (Phase 6)
+  Global Optimization (Phase 7)
+  Global Optimization (Phase 8)
+  Global Optimization (Phase 9)
+  Global Optimization (Phase 10)
+  Global Optimization (Phase 11)
+  Global Optimization (Phase 12)
+  Global Optimization (Phase 13)
+  Global Optimization (Phase 14)
+  Global Optimization (Phase 15)
+  Global Optimization (Phase 16)
+  Global Optimization (Phase 17)
+  Global Optimization (Phase 18)
+  Global Optimization (Phase 19)
+  Global Optimization (Phase 20)
+  Global Optimization (Phase 21)
+  Global Optimization (Phase 22)
+  Global Optimization (Phase 23)
+  Global Optimization (Phase 24)
+  Global Optimization (Phase 25)
+  Global Optimization (Phase 26)
+  Global Optimization (Phase 27)
+  Global Optimization (Phase 28)
+    0:00:06     211.2      0.03       0.3       0.0                           2819.6255
+
+
+
+  Beginning Delay Optimization Phase
+  ----------------------------------
+
+   ELAPSED            WORST NEG TOTAL NEG  DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     SLACK   RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:00:06     211.2      0.03       0.3       0.0                           2819.6255
+    0:00:06     211.2      0.03       0.3       0.0                           2819.6255
+    0:00:06     212.3      0.03       0.3       0.0                           2858.2698
+    0:00:06     212.3      0.03       0.3       0.0                           2858.2698
+    0:00:06     211.2      0.03       0.3       0.0                           2834.7827
+    0:00:06     211.2      0.03       0.3       0.0                           2834.7827
+    0:00:06     211.2      0.03       0.3       0.0                           2834.7827
+    0:00:06     211.2      0.03       0.3       0.0                           2834.7827
+    0:00:07     211.2      0.02       0.3       0.0                           2834.7827
+    0:00:07     211.2      0.02       0.3       0.0                           2834.7827
+    0:00:07     211.2      0.02       0.3       0.0                           2834.7827
+    0:00:07     211.2      0.02       0.3       0.0                           2834.7827
+    0:00:07     211.2      0.02       0.3       0.0                           2834.7827
+
+  Beginning Delay Optimization
+  ----------------------------
+    0:00:07     211.2      0.02       0.3       0.0                           2834.7827
+    0:00:07     211.2      0.02       0.3       0.0                           2834.7827
+    0:00:07     211.2      0.02       0.3       0.0                           2834.7827
+    0:00:07     211.2      0.02       0.3       0.0                           2834.7827
+    0:00:07     211.2      0.02       0.3       0.0                           2834.7827
+    0:00:07     211.2      0.02       0.3       0.0                           2834.7827
+    0:00:07     211.2      0.02       0.3       0.0                           2834.7827
+    0:00:07     211.2      0.02       0.3       0.0                           2834.7827
+    0:00:07     211.2      0.02       0.3       0.0                           2834.7827
+    0:00:07     211.2      0.02       0.3       0.0                           2834.7827
+    0:00:07     211.2      0.02       0.3       0.0                           2834.7827
+    0:00:07     211.2      0.02       0.3       0.0                           2834.7827
+    0:00:07     211.2      0.02       0.3       0.0                           2834.7827
+    0:00:08     206.7      0.03       0.3       0.0                           2745.4194
+    0:00:08     206.7      0.03       0.3       0.0                           2745.4194
+    0:00:08     213.3      0.00       0.0       0.0                           2854.7781
+    0:00:08     214.1      0.00       0.0       0.0                           2888.0266
+
+   ELAPSED            WORST NEG TOTAL NEG  DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     SLACK   RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:00:08     214.1      0.00       0.0       0.0                           2888.0266
+    0:00:08     214.1      0.00       0.0       0.0                           2878.4712
+
+
+  Beginning Power Optimization
+  ----------------------------
+
+   ELAPSED            WORST NEG TOTAL NEG  DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     SLACK   RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:00:08     214.1      0.00       0.0       0.0                           2878.4712
+    0:00:08     214.1      0.00       0.0       0.0                           2878.4712
+  Global Optimization (Phase 29)
+  Global Optimization (Phase 30)
+  Global Optimization (Phase 31)
+  Global Optimization (Phase 32)
+  Global Optimization (Phase 33)
+  Global Optimization (Phase 34)
+  Global Optimization (Phase 35)
+  Global Optimization (Phase 36)
+  Global Optimization (Phase 37)
+  Global Optimization (Phase 38)
+  Global Optimization (Phase 39)
+  Global Optimization (Phase 40)
+    0:00:08     212.5      0.00       0.0       0.0                           2815.5137
+    0:00:08     214.1      0.00       0.0       0.0                           2838.8596
+    0:00:08     214.1      0.00       0.0       0.0                           2838.8596
+    0:00:08     214.1      0.00       0.0       0.0                           2838.8596
+    0:00:08     214.1      0.00       0.0       0.0                           2838.8596
+    0:00:08     214.1      0.00       0.0       0.0                           2838.8596
+    0:00:08     214.1      0.00       0.0       0.0                           2838.8596
+    0:00:08     214.1      0.00       0.0       0.0                           2838.8596
+    0:00:08     214.1      0.00       0.0       0.0                           2838.8596
+    0:00:08     214.1      0.00       0.0       0.0                           2838.8596
+    0:00:08     214.1      0.00       0.0       0.0                           2838.8596
+    0:00:08     214.1      0.00       0.0       0.0                           2838.8596
+    0:00:08     214.1      0.00       0.0       0.0                           2838.8596
+    0:00:08     214.1      0.00       0.0       0.0                           2838.8596
+    0:00:08     214.1      0.00       0.0       0.0                           2838.8596
+    0:00:08     214.1      0.00       0.0       0.0                           2838.8596
+    0:00:08     214.1      0.00       0.0       0.0                           2838.8596
+    0:00:08     214.1      0.00       0.0       0.0                           2838.8596
+    0:00:08     214.1      0.00       0.0       0.0                           2838.8596
+    0:00:08     214.1      0.00       0.0       0.0                           2838.8596
+    0:00:08     214.1      0.00       0.0       0.0                           2838.8596
+
+  Beginning Multi-VT Optimization Phase
+  -------------------------------------
+
+   ELAPSED            WORST NEG TOTAL NEG  DESIGN                              LEAKAGE 
+    TIME      AREA      SLACK     SLACK   RULE COST         ENDPOINT            POWER  
+  --------- --------- --------- --------- --------- ------------------------- ---------
+    0:00:08     214.1      0.00       0.0       0.0                           2838.8596
+    0:00:08     214.1      0.00       0.0       0.0                           2838.8596
+    0:00:08     214.1      0.00       0.0       0.0                           2838.8596
+    0:00:08     214.1      0.00       0.0       0.0                           2838.8596
+    0:00:08     214.1      0.00       0.0       0.0                           2838.8596
+    0:00:08     214.1      0.00       0.0       0.0                           2838.8596
+    0:00:08     214.1      0.00       0.0       0.0                           2838.8596
+    0:00:08     214.1      0.00       0.0       0.0                           2838.8596
+    0:00:08     214.1      0.00       0.0       0.0                           2838.8596
+    0:00:08     214.1      0.00       0.0       0.0                           2838.8596
+    0:00:08     214.1      0.00       0.0       0.0                           2838.8596
+Information: Propagating switching activity (low effort zero delay simulation). (PWR-6)
+Warning: Design has unannotated primary inputs. (PWR-414)
+Warning: Design has unannotated sequential cell outputs. (PWR-415)
+    0:00:08     213.6      0.00       0.0       0.0                           2782.8271
+    0:00:08     213.6      0.00       0.0       0.0                           2782.8271
+    0:00:08     213.6      0.00       0.0       0.0                           2782.8271
+    0:00:08     213.6      0.00       0.0       0.0                           2782.8271
+Loading db file '/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95v125c.db'
+Loading db file '/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_tt1p1v25c.db'
+Loading db file '/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ff1p25vn40c.db'
+  Loading target library 'NangateOpenCellLibrary_tt1p1v25c'
+  Loading target library 'NangateOpenCellLibrary_ff1p25vn40c'
+Loading db file '/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95v125c.db'
+Loading db file '/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_tt1p1v25c.db'
+Loading db file '/home/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ff1p25vn40c.db'
+
+  Optimization Complete
+  ---------------------
+Information: Updating graph... (UID-83)
+1
+write_file -format verilog -hierarchy -output $RESULTS_DIR/Transceiver_netlist.v
+Writing verilog file '/home/ahesham/ASIC_Project/SYN/Results/Transceiver_netlist.v'.
+1
+write_file -format ddc     -hierarchy -output $RESULTS_DIR/Transceiver_netlist.ddc
+Writing ddc file 'Results/Transceiver_netlist.ddc'.
+1
+write_sdc                  -nosplit           $RESULTS_DIR/Transceiver_netlist.sdc
+1
+write_sdf                                     $RESULTS_DIR/Transceiver_netlist.sdf
+Information: Annotated 'cell' delays are assumed to include load delay. (UID-282)
+Information: Writing timing information to file '/home/ahesham/ASIC_Project/SYN/Results/Transceiver_netlist.sdf'. (WT-3)
+Information: Updating design information... (UID-85)
+1
+report_area               -hierarchy                 > $REPORTS_DIR/area.rpt
+report_power              -hierarchy                 > $REPORTS_DIR/power.rpt
+report_reference          -hierarchy                 > $REPORTS_DIR/reference.rpt
+report_clock_gating       -gated -ungated            > $REPORTS_DIR/clock_gating.rpt
+report_timing -max_paths 100 -delay_type min         > $REPORTS_DIR/hold.rpt
+report_timing -max_paths 100 -delay_type max         > $REPORTS_DIR/setup.rpt
+report_clock  -attributes                            > $REPORTS_DIR/clocks.rpt
+report_constraint -all_violators                     > $REPORTS_DIR/constraints.rpt
+set_svf -off
+1
+exit
+
+Memory usage for main task 174 Mbytes.
+Memory usage for this session 174 Mbytes.
+CPU usage for this session 13 seconds ( 0.00 hours ).
+
+Thank you...

@@ -1,0 +1,375 @@
+
+
+
+                              IC Compiler II (TM)
+
+             Version O-2018.06-SP1 for linux64 - Jul 17, 2018 -SLE
+
+                    Copyright (c) 1988 - 2018 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+            or distribution of this software is strictly prohibited.
+
+Loading user preference file /home/ICer/.synopsys_icc2_gui/preferences.tcl
+#############################################################
+# powerplan_run.tcl - Entry point (4_powerplan)
+#############################################################
+# Normally started by the Makefile:   cd pnr && make powerplan
+# Manual run from inside pnr/4_powerplan/run/:
+#   icc2_shell -f powerplan_run.tcl | tee powerplan.log
+#############################################################
+source -echo -verbose ../../common/pnr_setup.tcl
+#############################################################
+# pnr_setup.tcl - Shared settings for ALL P&R stages
+#############################################################
+# Every stage sources this file from <stage>/run/
+# -> edit paths / names HERE only, not in each stage.
+#############################################################
+# -----------------------------------------------------------
+# Design
+# -----------------------------------------------------------
+set design     "Transceiver"
+Transceiver
+set clk_name   "MASTER_CLK"   ;# clock name in the SYN team SDC (create_clock -name MASTER_CLK)
+MASTER_CLK
+set rst_name   "rst_n"
+rst_n
+# -----------------------------------------------------------
+# Nangate 45nm / FreePDK45 kit
+# -----------------------------------------------------------
+set sc_dir    "/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12"
+/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12
+set lib_dir   "$sc_dir/lib/Front_End/Liberty/NLDM"
+/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM
+# The kit's FreePDK45_10m.tf has a syntax error in the via5 section
+# (metal6 gets swallowed) -> use the fixed copy kept in pnr/common/
+set tech_file "../../common/FreePDK45_10m_fixed.tf"
+../../common/FreePDK45_10m_fixed.tf
+# Corners used in the project
+set db_ss     "$lib_dir/NangateOpenCellLibrary_ss0p95v125c.db"   ;# setup (slow, hot)
+/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ss0p95v125c.db
+set db_ff     "$lib_dir/NangateOpenCellLibrary_ff1p25vn40c.db"   ;# hold  (fast, cold)
+/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_ff1p25vn40c.db
+set db_tt     "$lib_dir/NangateOpenCellLibrary_tt1p1v25c.db"     ;# typical / power (PrimeTime only)
+/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Front_End/Liberty/NLDM/NangateOpenCellLibrary_tt1p1v25c.db
+# TODO: verify the exact LEF name on the VM:
+#   find $sc_dir/lib/Back_End -name "*.lef"
+set lef_file  "$sc_dir/lib/Back_End/lef/NangateOpenCellLibrary.macro.lef"
+/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/lib/Back_End/lef/NangateOpenCellLibrary.macro.lef
+set tlup_max  "$sc_dir/tech/rcxt/FreePDK45_10m_Cmax.tlup"
+/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/tech/rcxt/FreePDK45_10m_Cmax.tlup
+set tlup_min  "$sc_dir/tech/rcxt/FreePDK45_10m_Cmin.tlup"
+/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/tech/rcxt/FreePDK45_10m_Cmin.tlup
+set tlup_map  "$sc_dir/tech/rcxt/FreePDK45_10m.map"
+/home/ICer/standard_cell_libraries/NangateOpenCellLibrary_PDKv1_3_v2010_12/tech/rcxt/FreePDK45_10m.map
+# -----------------------------------------------------------
+# Hand-off from synthesis (ASIC_project/SYN/Results/)
+# -----------------------------------------------------------
+set syn_netlist "../../../SYN/Results/${design}_netlist.v"
+../../../SYN/Results/Transceiver_netlist.v
+set syn_sdc     "../../../SYN/Results/${design}_netlist.sdc"
+../../../SYN/Results/Transceiver_netlist.sdc
+# -----------------------------------------------------------
+# Libraries produced by 1_ndm and 2_design_lib
+# -----------------------------------------------------------
+set ndm_name  "nangate45"
+nangate45
+set ndm_dir   "../../1_ndm/ndm"
+../../1_ndm/ndm
+set dlib      "../../2_design_lib/results/${design}.dlib"
+../../2_design_lib/results/Transceiver.dlib
+# -----------------------------------------------------------
+# Metal stack (FreePDK45: metal1 .. metal10)
+# -----------------------------------------------------------
+set h_layers {metal1 metal3 metal5 metal7 metal9}
+metal1 metal3 metal5 metal7 metal9
+set v_layers {metal2 metal4 metal6 metal8 metal10}
+metal2 metal4 metal6 metal8 metal10
+# -----------------------------------------------------------
+# Helpers used by stages 3..7
+# -----------------------------------------------------------
+# Open previous stage checkpoint and work on a fresh copy.
+# -force: re-running a stage OVERWRITES its old block
+# (no need to delete anything by hand).
+proc open_stage {prev current} {
+    global design dlib
+    open_lib $dlib
+    open_block ${design}_${prev}
+    copy_block -force -from_block ${design}_${prev} -to_block ${design}_${current}.design
+    current_block ${design}_${current}.design
+}
+# Save the checkpoint that the next stage opens (overwrites old one)
+proc save_stage {current} {
+    global design
+    save_block -force -as ${design}_${current} ${design}.dlib:${design}_${current}.design
+}
+# Re-connect PG pins of every (new) cell
+proc connect_pg {} {
+    connect_pg_net -net VDD [get_pins -hierarchical */VDD]
+    connect_pg_net -net VSS [get_pins -hierarchical */VSS]
+}
+# -----------------------------------------------------------
+# GUI on/off (used by the Makefile)
+# -----------------------------------------------------------
+# make <stage>        -> batch: no GUI, the tool exits by itself
+# make <stage> GUI=1  -> opens the GUI and stays open (type exit to continue)
+proc gui_enabled {} {
+    return [expr {[info exists ::env(GUI)] && $::env(GUI) eq "1"}]
+}
+proc gui_if_enabled {} {
+    if {[gui_enabled]} { start_gui }
+}
+# If the stage script stops on an error -> exit with code 1,
+# so "make" stops here and does not run the next stages.
+if {[catch {source -echo -verbose ../script/powerplan.tcl} err]} {
+    puts "PNR_FLOW_ERROR: powerplan.tcl stopped: $err"
+    if {![gui_enabled]} { exit 1 }
+}
+#############################################################
+# powerplan.tcl - Rings (metal9/10) + Mesh (metal8 V, metal9 H, metal10 V) + Rails (metal1)
+#############################################################
+open_stage floorplan powerplan
+Information: Loading library file '/mnt/hgfs/ASIC_Shared/project/ASIC_project/pnr/2_design_lib/results/Transceiver.dlib' (FILE-007)
+Information: Loading library file '/mnt/hgfs/ASIC_Shared/project/ASIC_project/pnr/1_ndm/ndm/nangate45_physical_only.ndm' (FILE-007)
+Information: Loading library file '/mnt/hgfs/ASIC_Shared/project/ASIC_project/pnr/1_ndm/ndm/NangateOpenCellLibrary_c.ndm' (FILE-007)
+Information: User units loaded from library 'NangateOpenCellLibrary_c' (LNK-040)
+Opening block 'Transceiver.dlib:Transceiver_floorplan.design' in edit mode
+{Transceiver.dlib:Transceiver_powerplan.design}
+gui_if_enabled   ;# opens the GUI only with: make <stage> GUI=1
+remove_pg_via_master_rules -all
+Using libraries: Transceiver.dlib nangate45_physical_only NangateOpenCellLibrary_c
+Warning: In library Transceiver.dlib, no block views exist for block Transceiver. (LNK-064)
+Visiting block Transceiver.dlib:Transceiver_powerplan.design
+Design 'Transceiver' was successfully linked.
+No via def rule is found.
+remove_pg_patterns -all
+No pattern is found.
+remove_pg_strategies -all
+All strategies have been removed.
+remove_pg_strategy_via_rules -all
+All strategy via rules have been removed.
+remove_pg_regions -all
+No PG region is found.
+create_net -power  VDD
+{VDD}
+create_net -ground VSS
+{VSS}
+connect_pg
+# -----------------------------------------------------------
+# Core ring
+# -----------------------------------------------------------
+set ring_h metal9
+metal9
+set ring_v metal10
+metal10
+# Ring width: current is tiny (~0.2 mA at the FF corner), metal9/10
+# min width 0.8, min spacing 0.8 -> 1 um rings are enough.
+# (was 2 -> needed a bigger core_offset for nothing)
+# If you change these, keep 3_floorplan core_offset >= 2*width+spacing+margin.
+set ring_width   1
+1
+set ring_spacing 1
+1
+create_pg_ring_pattern ring_pattern     -horizontal_layer $ring_h -vertical_layer $ring_v     -horizontal_width $ring_width -vertical_width $ring_width     -horizontal_spacing $ring_spacing -vertical_spacing $ring_spacing
+Successfully create PG ring pattern ring_pattern.
+set_pg_strategy core_ring -core -pattern {{name: ring_pattern} {nets: "VSS VDD"}}
+Successfully set PG strategy core_ring.
+compile_pg -strategies core_ring
+Sanity check for inputs.
+No strategy-level via rule is specified, the default rule will be applied.
+Automatic PG net connection through connect_pg_net is disabled.
+Loading library and design information.
+Begin building search trees for block Transceiver.dlib:Transceiver_powerplan.design
+Done building search trees for block Transceiver.dlib:Transceiver_powerplan.design (time 0s)
+Updating PG strategies.
+Updating strategy core_ring.
+Number of Standard Cells: 0
+Number of Hard Macros: 0
+Number of Pads: 0
+Creating rings.
+Creating via connection between strategies and existing shapes.
+Via DRC checking runtime 0.00 seconds.
+via connection runtime: 0 seconds.
+Removing dangling/floating wire/vias after DRC check.
+Start iteration 1:
+Checking potential dangling/floating power plan wires.
+Checking dangling/floating vias inside strategy core_ring.
+Checking 8 stacked vias:0% 10% 20% 30% 50% 60% 70% 80% 100%
+Finish removing all dangling or floating wires and vias.
+Commiting wires and vias.
+Committed 8 wires.
+Committing wires takes 0.00 seconds.
+Committed 8 vias.
+Committed 0 wires for via creation.
+Committing vias takes 0.00 seconds.
+Overall PG creation runtime: 0 seconds.
+Successfully compiled PG.
+Overall runtime: 0 seconds.
+1
+# -----------------------------------------------------------
+# Mesh (straps) - pitch/offset computed from the CORE size
+# -----------------------------------------------------------
+# Instead of fixed numbers (which break when the utilization
+# changes), split the core into N equal slots per direction.
+# Each slot holds one VDD + one VSS strap (interleaving):
+#   VDD at slot/4, VSS at 3*slot/4  -> symmetric, away from the ring.
+#
+# Why metal8 under metal10 (same pitch/offset, same nets):
+# a metal1 rail that sits next to a horizontal metal9 strap of the
+# OTHER net cannot get a via stack up to metal10 (the metal9 pad of
+# the stack would short / violate spacing) -> rail floating.
+# metal8 is BELOW metal9, so the stack 1->8 never touches metal9
+# and every rail reaches a vertical strap.
+# No metal7 strap on purpose: a horizontal metal7 strap would block
+# the 1->8 stacks exactly like metal9 blocked the 1->10 stacks.
+set target_pitch 10.0     ;# um - roughly one VDD/VSS pair every 10 um
+10.0
+set strap_width  1        ;# um (min width: metal8 0.4, metal9/10 0.8)
+1
+# Core bounding box from the site rows
+set xs {} ; set ys {}
+foreach_in_collection r [get_site_rows] {
+    set b [get_attribute $r bbox]
+    lappend xs [lindex $b 0 0] [lindex $b 1 0]
+    lappend ys [lindex $b 0 1] [lindex $b 1 1]
+}
+set core_w [expr [tcl::mathfunc::max {*}$xs] - [tcl::mathfunc::min {*}$xs]]
+17.29
+set core_h [expr [tcl::mathfunc::max {*}$ys] - [tcl::mathfunc::min {*}$ys]]
+16.8
+# Round to the 0.01 um grid
+proc snap {v} { return [expr round($v * 100.0) / 100.0] }
+set nx [expr max(1, round($core_w / $target_pitch))]
+2
+set ny [expr max(1, round($core_h / $target_pitch))]
+2
+set pitch_v  [snap [expr $core_w / $nx]]
+8.65
+set pitch_h  [snap [expr $core_h / $ny]]
+8.4
+set offset_v [snap [expr $pitch_v / 4.0]]
+2.16
+set offset_h [snap [expr $pitch_h / 4.0]]
+2.1
+puts "Core = $core_w x $core_h um"
+Core = 17.29 x 16.8 um
+puts "Vertical   straps (metal8 + metal10): $nx pairs, pitch $pitch_v, offset $offset_v"
+Vertical   straps (metal8 + metal10): 2 pairs, pitch 8.65, offset 2.16
+puts "Horizontal straps (metal9) : $ny pairs, pitch $pitch_h, offset $offset_h"
+Horizontal straps (metal9) : 2 pairs, pitch 8.4, offset 2.1
+create_pg_mesh_pattern straps_vddvss -layers [list     [list [list horizontal_layer: metal9]  [list width: $strap_width] {spacing: interleaving} [list pitch: $pitch_h] [list offset: $offset_h] {trim: true}]     [list [list vertical_layer:   metal10] [list width: $strap_width] {spacing: interleaving} [list pitch: $pitch_v] [list offset: $offset_v] {trim: true}]     [list [list vertical_layer:   metal8]  [list width: $strap_width] {spacing: interleaving} [list pitch: $pitch_v] [list offset: $offset_v] {trim: true}] ]
+Successfully create mesh pattern straps_vddvss.
+1
+set_pg_strategy mesh_vddvss -core     -pattern {{pattern: straps_vddvss} {nets: VDD VSS}}     -extension {{stop: design_boundary_and_generate_pin}}
+Successfully set PG strategy mesh_vddvss.
+compile_pg -strategies mesh_vddvss
+Sanity check for inputs.
+No strategy-level via rule is specified, the default rule will be applied.
+Automatic PG net connection through connect_pg_net is disabled.
+Loading library and design information.
+Updating PG strategies.
+Updating strategy mesh_vddvss.
+Number of Standard Cells: 0
+Number of Hard Macros: 0
+Number of Pads: 0
+Creating straps and vias in power plan.
+Creating wire shapes for strategies mesh_vddvss .
+Creating wire shapes runtime: 0 seconds
+Blockage cutting and DRC fixing for wire shapes for strategies mesh_vddvss .
+Check and fix DRC for 12 wires for strategy mesh_vddvss.
+Checking DRC for 12 wires:0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Creating 12 wires after DRC fixing.
+Wire DRC checking runtime 0.00 seconds.
+Creating via shapes for strategies mesh_vddvss .
+Working on strategy mesh_vddvss.
+Number of detected intersections: 16
+Total runtime of via shapes creation: 0 seconds
+Check and fix DRC for 16 stacked vias for strategy mesh_vddvss.
+Checking DRC for 16 stacked vias:0% 5% 10% 15% 25% 30% 35% 40% 50% 55% 60% 65% 75% 80% 85% 90% 100%
+Runtime of via DRC checking for strategy mesh_vddvss: 1.00 seconds.
+Creating via connection between strategies and existing shapes.
+Check and fix DRCs for 24 stacked vias.
+Checking DRC for 24 stacked vias:0% 5% 10% 15% 20% 25% 30% 35% 40% 45% 50% 55% 60% 65% 70% 75% 80% 85% 90% 95% 100%
+Via DRC checking runtime 0.00 seconds.
+via connection runtime: 0 seconds.
+Removing dangling/floating wire/vias after DRC check.
+Start iteration 1:
+Checking potential dangling/floating power plan wires.
+Checking dangling/floating vias inside strategy mesh_vddvss.
+Checking 16 stacked vias:0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Checking dangling/floating vias between strategies and existing shapes.
+Checking 24 stacked vias:0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Finish removing all dangling or floating wires and vias.
+Commiting wires and vias.
+Committed 36 wires.
+Created 24 pins at design boundary.
+Committing wires takes 0.00 seconds.
+Committed 40 vias.
+Committed 0 wires for via creation.
+Committing vias takes 0.00 seconds.
+Overall PG creation runtime: 1 seconds.
+Successfully compiled PG.
+Overall runtime: 1 seconds.
+1
+# -----------------------------------------------------------
+# Std-cell rails (Nangate rail width = 0.17um)
+# -----------------------------------------------------------
+create_pg_std_cell_conn_pattern std_cell_rail -layers metal1 -rail_width 0.17
+Successfully create standard cell rail pattern std_cell_rail.
+set_pg_strategy rails_m1 -core -pattern {{pattern: std_cell_rail} {nets: {VDD VSS}}}
+Successfully set PG strategy rails_m1.
+compile_pg -strategies rails_m1
+Sanity check for inputs.
+No strategy-level via rule is specified, the default rule will be applied.
+Automatic PG net connection through connect_pg_net is disabled.
+Loading library and design information.
+Updating PG strategies.
+Updating strategy rails_m1.
+Number of Standard Cells: 0
+Number of Hard Macros: 0
+Number of Pads: 0
+Creating standard cell rails.
+Creating standard cell rails for strategy rails_m1.
+DRC checking and fixing for standard cell rail strategy rails_m1.
+Checking DRC for 13 wires:0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Creating 13 wires after DRC fixing.
+Wire DRC checking runtime 0.00 seconds.
+Creating via connection between strategies and existing shapes.
+Check and fix DRCs for 52 stacked vias.
+Checking DRC for 52 stacked vias:0% 5% 10% 15% 20% 25% 30% 35% 40% 45% 50% 55% 60% 65% 70% 75% 80% 85% 90% 95% 100%
+Via DRC checking runtime 0.00 seconds.
+via connection runtime: 0 seconds.
+Removing dangling/floating wire/vias after DRC check.
+Start iteration 1:
+Checking potential dangling/floating power plan wires.
+Checking dangling/floating vias between strategies and existing shapes.
+Checking 26 stacked vias:0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Finish removing all dangling or floating wires and vias.
+Commiting wires and vias.
+Committed 13 wires.
+Committing wires takes 0.00 seconds.
+Committed 194 vias.
+Committed 58 wires for via creation.
+Committing vias takes 0.00 seconds.
+Overall PG creation runtime: 0 seconds.
+Successfully compiled PG.
+Overall runtime: 0 seconds.
+1
+# -----------------------------------------------------------
+# Checks + reports
+# -----------------------------------------------------------
+sh rm -rf ../results/reports
+sh mkdir -p ../results/reports
+check_pg_drc          > ../results/reports/pg_drc.rpt
+check_pg_connectivity > ../results/reports/pg_connectivity.rpt
+check_pg_missing_vias > ../results/reports/missing_via.rpt
+save_stage powerplan
+Information: Saving block 'Transceiver.dlib:Transceiver_powerplan.design'
+1
+# Batch mode -> close the tool so the next stage can start.
+if {![gui_enabled]} { exit 0 }
+Maximum memory usage for this session: 144.86 MB
+CPU usage for this session:      8 seconds (  0.00 hours)
+Elapsed time for this session:      9 seconds (  0.00 hours)
+Thank you for using IC Compiler II.

@@ -1,0 +1,26 @@
+P&R summary - Fri 25 Dec 00:50:15 CST 2026
+===========================================================
+Floorplan utilization:            Utilization Ratio:			0.7353
+Power plan PG DRC:                No errors found.
+Placement setup slack:            slack (MET)                                                0.03
+CTS setup slack:                  slack (MET)                                                0.01
+CTS hold slack:                   slack (MET)                                                0.00
+Routing DRC:                      @@@@@@@ TOTAL VIOLATIONS =	0
+Routing LVS shorts:               Total number of short violations is 0.
+Routing LVS opens:                Total number of open nets is 0.
+Routing setup slack:              slack (VIOLATED)                                          -0.03
+Routing hold slack:               slack (MET)                                                0.00
+Utilization (logic only):         Utilization Ratio:			0.8352
+Utilization (with fillers):       Utilization Ratio:			1.0000
+Signoff SS setup slack:           slack (MET)                                                        0.01
+Signoff SS hold slack:            slack (MET)                                                        0.28
+Signoff SS total power:           Total Power            = 1.006e-04  (100.00%)
+Signoff TT setup slack:           slack (MET)                                         0.76
+Signoff TT hold slack:            slack (MET)                                                        0.06
+Signoff TT total power:           Total Power            = 1.397e-04  (100.00%)
+Signoff FF setup slack:           slack (MET)                                         0.88
+Signoff FF hold slack:            slack (MET)                                                        0.01
+Signoff FF total power:           Total Power            = 1.969e-04  (100.00%)
+
+Run errors found in logs (PNR_FLOW_ERROR):
+  none

@@ -1,0 +1,200 @@
+Information: The stitching and editing of coupling caps is turned ON for design 'Transceiver.dlib:Transceiver_cts.design'. (TIM-125)
+Information: Crosstalk analysis has been disabled. (TIM-114)
+Information: Update timing completed net estimation for all the timing graph nets (TIM-111)
+Information: Net estimation statistics: timing graph nets = 179, routed nets = 7, across physical hierarchy nets = 0, parasitics cached nets = 179, delay annotated nets = 0, parasitics annotated nets = 0, multi-voltage nets = 0. (TIM-112)
+****************************************
+Report : timing
+        -path_type full
+        -delay_type max
+        -max_paths 5
+        -report_by design
+Design : Transceiver
+Version: O-2018.06-SP1
+Date   : Fri Dec 25 00:47:39 2026
+****************************************
+Information: Timer using 'SI, Timing Window Analysis, CRPR'. (TIM-050)
+
+  Startpoint: TX0/tx_data_reg_reg[7] (rising edge-triggered flip-flop clocked by MASTER_CLK)
+  Endpoint: Tx_link_out[0] (output port clocked by MASTER_CLK)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: MASTER_CLK
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock MASTER_CLK (rise edge)                     0.00      0.00
+  clock network delay (propagated)                 0.23      0.23
+
+  TX0/tx_data_reg_reg[7]/CK (DFFR_X1)              0.00      0.23 r
+  TX0/tx_data_reg_reg[7]/Q (DFFR_X1)               0.37      0.60 r
+  U136/ZN (XNOR2_X2)                               0.13      0.73 r
+  U183/Z (XOR2_X1)                                 0.19      0.92 r
+  U185/ZN (XNOR2_X1)                               0.16      1.08 r
+  U186/ZN (NOR2_X1)                                0.04      1.13 f
+  U187/ZN (AOI211_X1)                              0.22      1.35 r
+  Tx_link_out[0] (out)                             0.00      1.35 r
+  data arrival time                                          1.35
+
+  clock MASTER_CLK (rise edge)                     1.76      1.76
+  clock network delay (ideal)                      0.00      1.76
+  clock reconvergence pessimism                    0.00      1.76
+  clock uncertainty                               -0.05      1.71
+  output external delay                           -0.35      1.36
+  data required time                                         1.36
+  ------------------------------------------------------------------------
+  data required time                                         1.36
+  data arrival time                                         -1.35
+  ------------------------------------------------------------------------
+  slack (MET)                                                0.01
+
+
+
+  Startpoint: TX0/tx_data_reg_reg[1] (rising edge-triggered flip-flop clocked by MASTER_CLK)
+  Endpoint: Tx_link_out[1] (output port clocked by MASTER_CLK)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: MASTER_CLK
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock MASTER_CLK (rise edge)                     0.00      0.00
+  clock network delay (propagated)                 0.24      0.24
+
+  TX0/tx_data_reg_reg[1]/CK (DFFR_X1)              0.00      0.24 r
+  TX0/tx_data_reg_reg[1]/Q (DFFR_X1)               0.38      0.62 r
+  U182/Z (XOR2_X2)                                 0.20      0.82 r
+  U195/ZN (XNOR2_X1)                               0.18      1.00 r
+  U196/ZN (XNOR2_X1)                               0.16      1.16 r
+  U197/ZN (XNOR2_X1)                               0.14      1.30 r
+  U198/ZN (OAI21_X1)                               0.05      1.35 f
+  Tx_link_out[1] (out)                             0.00      1.35 f
+  data arrival time                                          1.35
+
+  clock MASTER_CLK (rise edge)                     1.76      1.76
+  clock network delay (ideal)                      0.00      1.76
+  clock reconvergence pessimism                    0.00      1.76
+  clock uncertainty                               -0.05      1.71
+  output external delay                           -0.35      1.36
+  data required time                                         1.36
+  ------------------------------------------------------------------------
+  data required time                                         1.36
+  data arrival time                                         -1.35
+  ------------------------------------------------------------------------
+  slack (MET)                                                0.01
+
+
+
+  Startpoint: TX0/tx_data_reg_reg[2] (rising edge-triggered flip-flop clocked by MASTER_CLK)
+  Endpoint: Tx_link_out[2] (output port clocked by MASTER_CLK)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: MASTER_CLK
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock MASTER_CLK (rise edge)                     0.00      0.00
+  clock network delay (propagated)                 0.24      0.24
+
+  TX0/tx_data_reg_reg[2]/CK (DFFR_X1)              0.00      0.24 r
+  TX0/tx_data_reg_reg[2]/Q (DFFR_X1)               0.36      0.60 r
+  U200/Z (XOR2_X1)                                 0.18      0.79 r
+  U201/ZN (XNOR2_X1)                               0.16      0.94 r
+  U202/ZN (XNOR2_X1)                               0.15      1.09 r
+  U203/ZN (XNOR2_X1)                               0.14      1.23 r
+  U204/ZN (OAI21_X1)                               0.06      1.29 f
+  Tx_link_out[2] (out)                             0.00      1.29 f
+  data arrival time                                          1.29
+
+  clock MASTER_CLK (rise edge)                     1.76      1.76
+  clock network delay (ideal)                      0.00      1.76
+  clock reconvergence pessimism                    0.00      1.76
+  clock uncertainty                               -0.05      1.71
+  output external delay                           -0.35      1.36
+  data required time                                         1.36
+  ------------------------------------------------------------------------
+  data required time                                         1.36
+  data arrival time                                         -1.29
+  ------------------------------------------------------------------------
+  slack (MET)                                                0.07
+
+
+
+  Startpoint: TX0/tx_data_reg_reg[1] (rising edge-triggered flip-flop clocked by MASTER_CLK)
+  Endpoint: Tx_link_out[3] (output port clocked by MASTER_CLK)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: MASTER_CLK
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock MASTER_CLK (rise edge)                     0.00      0.00
+  clock network delay (propagated)                 0.24      0.24
+
+  TX0/tx_data_reg_reg[1]/CK (DFFR_X1)              0.00      0.24 r
+  TX0/tx_data_reg_reg[1]/Q (DFFR_X1)               0.38      0.62 r
+  U182/Z (XOR2_X2)                                 0.20      0.82 r
+  U195/ZN (XNOR2_X1)                               0.18      1.00 r
+  U206/ZN (XNOR2_X1)                               0.16      1.16 r
+  U207/ZN (OAI21_X1)                               0.05      1.21 f
+  Tx_link_out[3] (out)                             0.00      1.21 f
+  data arrival time                                          1.21
+
+  clock MASTER_CLK (rise edge)                     1.76      1.76
+  clock network delay (ideal)                      0.00      1.76
+  clock reconvergence pessimism                    0.00      1.76
+  clock uncertainty                               -0.05      1.71
+  output external delay                           -0.35      1.36
+  data required time                                         1.36
+  ------------------------------------------------------------------------
+  data required time                                         1.36
+  data arrival time                                         -1.21
+  ------------------------------------------------------------------------
+  slack (MET)                                                0.15
+
+
+
+  Startpoint: Rx_link_in[2] (input port clocked by MASTER_CLK)
+  Endpoint: Rx_data[1] (output port clocked by MASTER_CLK)
+  Mode: default
+  Corner: default
+  Scenario: default
+  Path Group: MASTER_CLK
+  Path Type: max
+
+  Point                                            Incr      Path  
+  ------------------------------------------------------------------------
+  clock MASTER_CLK (rise edge)                     0.00      0.00
+  clock network delay (ideal)                      0.00      0.00
+  input external delay                             0.35      0.35
+
+  Rx_link_in[2] (in)                               0.01      0.36 f
+  U144/ZN (XNOR2_X1)                               0.19      0.55 r
+  U143/ZN (XNOR2_X2)                               0.16      0.71 r
+  U118/ZN (XNOR2_X2)                               0.14      0.85 r
+  U121/ZN (NAND4_X1)                               0.18      1.03 f
+  U173/ZN (NOR2_X1)                                0.12      1.14 r
+  Rx_data[1] (out)                                 0.00      1.14 r
+  data arrival time                                          1.14
+
+  clock MASTER_CLK (rise edge)                     1.76      1.76
+  clock network delay (ideal)                      0.00      1.76
+  clock reconvergence pessimism                    0.00      1.76
+  clock uncertainty                               -0.05      1.71
+  output external delay                           -0.35      1.36
+  data required time                                         1.36
+  ------------------------------------------------------------------------
+  data required time                                         1.36
+  data arrival time                                         -1.14
+  ------------------------------------------------------------------------
+  slack (MET)                                                0.21
+
+
+1

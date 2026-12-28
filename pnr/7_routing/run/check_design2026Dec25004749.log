@@ -1,0 +1,169 @@
+****************************************
+Report : Data Mismatches
+Version: O-2018.06-SP1
+Date   : Fri Dec 25 00:47:49 2026
+****************************************
+No mismatches exist on the design.
+1
+1
+NEX: 183 nets
+NEX: 98.91%(181/183) nets are valid placed
+
+Histogram of "num of nodes per net"
+  value: 	percent%
+     0: 	1.1% 
+     2: 	60.7% (peak)
+     3: 	20.8% 
+     4: 	9.8% (average = 4) 
+     5: 	4.9% 
+    10: 	1.6% 
+    100: 	1.1% 
+
+
+Histogram of "net bbox size(um)"
+  value: 	percent%
+   0.00: 	1.1% 
+   1.00: 	13.1% 
+   2.00: 	15.3% (peak)
+   3.00: 	9.3% 
+   4.00: 	7.1% 
+   5.00: 	37.7% (average = 6.2) 
+   10.00: 	15.3% 
+   20.00: 	1.1% 
+
+
+Histogram of "net bbox aspect()"
+  value: 	percent%
+   0.00: 	1.1% 
+   1.00: 	10.9% 
+   1.10: 	13.1% (peak)
+   1.20: 	6.0% 
+   1.30: 	7.7% 
+   1.40: 	7.7% 
+   1.50: 	2.7% 
+   1.60: 	2.7% 
+   1.70: 	5.5% 
+   1.80: 	4.9% 
+   1.90: 	1.1% 
+   2.00: 	9.3% (average = 2.1) 
+   2.50: 	8.7% 
+   3.00: 	10.9% 
+   4.00: 	3.8% 
+   5.00: 	3.3% 
+   10.00: 	0.5% 
+
+NEX: 169 insts
+
+Histogram of "inst bbox size(um)"
+  value: 	percent%
+   1.00: 	88.8% (average = 1.8) (peak)
+   2.00: 	1.2% 
+   3.00: 	8.3% 
+   4.00: 	1.8% 
+
+NEX: 3 NDR rules: 
+  [0] clk_ndr
+  [1] default_rule_equivalent_ndr_double_spacing
+  [2] clk_ndr_ext_spacing
+************************************************************
+Timer Settings:
+Delay Calculation Style:                   auto
+Signal Integrity Analysis:                 enabled
+Timing Window Analysis:                    enabled
+Advanced Waveform Propagation:             disabled
+Variation Type:                            fixed_derate
+Clock Reconvergence Pessimism Removal:     enabled
+Advanced Receiver Model:                   disabled
+************************************************************
+1
+Warning: Cell contains tie connections which are not connected to real PG. (ZRT-511)
+Turn off antenna since no rule is specified
+Cell Min-Routing-Layer = metal2
+Cell Max-Routing-Layer = metal8
+Warning: Ignore 2 top cell ports with no pins. (ZRT-027)
+Skipping 1 internal pins that are not physical. Set route.common.verbose_level to > 0 and run routing command to get skipped pin names.
+Info: number of net_type_blockage: 0 
+Via on layer (via1) needs more than one tracks
+Warning: Layer metal1 pitch 0.140 may be too small: wire/via-down 0.140, wire/via-up 0.165. (ZRT-026)
+Printing options for 'route.common.*'
+
+Printing options for 'route.detail.*'
+detail.antenna                                          :	 true                
+detail.force_end_on_preferred_grid                      :	 true                
+
+Printing options for 'route.auto_via_ladder.*'
+
+
+============================================
+==  Check for overlap of standard cells   ==
+============================================
+
+>>>>>> No overlap of standard cells found
+
+============================================
+==     Check for min-grid violations      ==
+============================================
+
+>>>>>> No min-grid violations found
+
+
+============================================
+==    Check for out-of-boundary ports     ==
+============================================
+
+>>>>>> No out-of-boundary error found
+
+============================================
+==        Check for blocked ports         ==
+============================================
+
+>>>>>> No blocked ports found
+
+>>>>>> No blocked nets found
+
+============================================
+==     Check for shielding violations     ==
+============================================
+
+>>>>>> The following Non-PG net has a shape with shape_use shield_route
+
+>>> No non-PG net has a shape with shape_use shield_route.
+
+>>>>>> The following PG net has shape with shape_use detail_route and shape length is too long.
+
+>>> No PG net has shape with shape_use detail_route and shape length is too long.
+
+>>>>>> The following nets with shield non-default rule has no internal data representation in Zroute.
+
+>>> No nets with shield non-default rule has no internal data representation in Zroute.
+
+============================================
+==     Check for via cut blockage violation   ==
+============================================
+
+>>>>>> The following via cut blockages are wrongly treated as real vias.
+
+>>> No via cut blockage is wrongly treated as real via.
+
+============================================
+==     Check for custom via definition    ==
+============================================
+
+>>> No custom via definition has too many cuts
+
+============================================
+==          Check for via master          ==
+============================================
+
+>>> The total number of via master definition is 42
+
+===============================================
+==     Check non-default rule setting        ==
+===============================================
+
+>>> No NDR width is larger than signalRouteMaxWidth
+
+>>> No NDR shield width is larger than signalRouteMaxWidth
+
+End of check_routability
+1

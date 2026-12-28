@@ -1,0 +1,17 @@
+Warning: Some timing arcs have been disabled for breaking timing loops
+	or because of constant propagation. Use the 'report_disable_timing'
+	command to get the list of these disabled timing arcs. (PTE-003)
+****************************************
+Report : timing
+	-path_type full
+	-delay_type max
+	-slack_lesser_than 0.00
+	-max_paths 100
+Design : Transceiver
+Version: G-2012.06-SP2
+Date   : Fri Dec 28 08:45:11 2018
+****************************************
+
+No paths with slack less than 0.000000.
+
+1

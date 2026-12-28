@@ -1,0 +1,82 @@
+****************************************
+Report : qor
+Design : Transceiver
+Version: O-2018.06-SP1
+Date   : Fri Dec 25 00:46:20 2026
+****************************************
+************************************************************
+Timer Settings:
+Delay Calculation Style:                   auto
+Signal Integrity Analysis:                 disabled
+Timing Window Analysis:                    disabled
+Advanced Waveform Propagation:             disabled
+Variation Type:                            fixed_derate
+Clock Reconvergence Pessimism Removal:     disabled
+Advanced Receiver Model:                   disabled
+************************************************************
+Information: Corner default: no PVT mismatches. (PVT-032)
+Information: The stitching and editing of coupling caps is turned OFF for design 'Transceiver.dlib:Transceiver_floorplan.design'. (TIM-125)
+Information: Design Average RC for design Transceiver_floorplan  (NEX-011)
+Information: r = 2.214535 ohm/um, via_r = 3.540954 ohm/cut, c = 0.050872 ff/um, cc = 0.000000 ff/um (X dir) (NEX-017)
+Information: r = 2.059731 ohm/um, via_r = 4.031180 ohm/cut, c = 0.051672 ff/um, cc = 0.000000 ff/um (Y dir) (NEX-017)
+Information: The RC mode used is VR for design 'Transceiver'. (NEX-022)
+Information: Update timing completed net estimation for all the timing graph nets (TIM-111)
+Information: Net estimation statistics: timing graph nets = 168, routed nets = 0, across physical hierarchy nets = 0, parasitics cached nets = 0, delay annotated nets = 0, parasitics annotated nets = 0, multi-voltage nets = 0. (TIM-112)
+
+
+Scenario           'default'
+Timing Path Group  'MASTER_CLK'
+----------------------------------------
+Levels of Logic:                      5
+Critical Path Length:              1.21
+Critical Path Slack:               0.00
+Critical Path Clk Period:          1.76
+Total Negative Slack:              0.00
+No. of Violating Paths:               0
+Worst Hold Violation:             -0.15
+Total Hold Violation:             -0.44
+No. of Hold Violations:               6
+----------------------------------------
+
+
+Cell Count
+----------------------------------------
+Hierarchical Cell Count:              0
+Hierarchical Port Count:              0
+Leaf Cell Count:                    134
+Buf/Inv Cell Count:                  33
+Buf Cell Count:                       3
+Inv Cell Count:                      30
+CT Buf/Inv Cell Count:                0
+Combinational Cell Count:           118
+Sequential Cell Count:               16
+Macro Count:                          0
+----------------------------------------
+
+
+Area
+----------------------------------------
+Combinational Area:              128.48
+Noncombinational Area:            85.12
+Buf/Inv Area:                     18.35
+Total Buffer Area:                 2.39
+Total Inverter Area:              15.96
+Macro/Black Box Area:              0.00
+Net Area:                             0
+Net XLength:                       0.00
+Net YLength:                       0.00
+----------------------------------------
+Cell Area (netlist):                            213.60
+Cell Area (netlist and physical only):          213.60
+Net Length:                        0.00
+
+
+Design Rules
+----------------------------------------
+Total Number of Nets:               170
+Nets with Violations:                 0
+Max Trans Violations:                 0
+Max Cap Violations:                   0
+----------------------------------------
+
+1

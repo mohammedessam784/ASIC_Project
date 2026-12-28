@@ -1,0 +1,131 @@
+INFO: Setting bounds and VA...
+INFO: Setting up voltage area DEFAULT_VA
+INFO: Setting up cell instances...
+INFO: All fillers in the reference libraries will be considered during legalization/check legality
+Information: Initializing site map 'unit' at {5 5} {22.29 21.8}.
+INFO: Init siteMap unit with 91 sites x 12 rows
+Adding rule engine Basic Rules version 1.0.0...
+Adding rule engine VT Implant Rules version 1.0.0...
+Adding rule engine OD Rules version 1.0.0...
+Adding rule engine TPO Rules version 1.0.0...
+Adding rule engine Pin Access Rules version 1.0.0...
+Adding rule engine Span Rules version 1.0.0...
+Adding rule engine Index Rules version 1.0.0...
+Adding rule engine Color Rules version 1.0.0...
+Adding rule engine Inbound (PPNN) Rules version 1.0.0...
+Adding rule engine PG DRC/VINS Rules version 1.0.0...
+Adding rule engine Exp Rules version 1.0.0...
+Adding rule engine N5 Soft Rules version 1.0.0...
+2D rule auto detection will enable the following rules:
+spacing_rule
+pg_drc
+INFO: Initializing CTS constraints...
+WARNING: No via0 alignment grid is specified, via0 alignment rule will be ignored
+WARNING: Please check place.legalize.via0_alignment_grid_name
+Constructing pin color alignment legality info...
+Initializing PG drc check engine...
+Expand check halo by 0.1900 x 0.1900
+Scanning PG objects...
+PG hash cached 2 nets; 9 viaBoxes; 0 viaMatrices.
+PG scanned 74 objects; 226 vias; 0 staples.
+PG scan complete.  Hash key = 90d773e7b63bfeea
+Loading layers using 4 cores.
+Loading layer metal1:
+Layer metal1:  0 straps, 0 other, 0 preroute
+Layer metal1:  0 secDefs  0 sectors (0 empty)
+Loading layer metal5:
+Loading layer metal3:
+Loading layer metal4:
+Loading layer metal2:
+Layer metal4:  0 straps, 26 other, 0 preroute
+Layer metal4:  2 secDefs  26 sectors (0 empty)
+Layer metal5:  0 straps, 26 other, 0 preroute
+Layer metal2:  0 straps, 26 other, 0 preroute
+Layer metal2:  2 secDefs  26 sectors (0 empty)
+Layer metal4:    2.000 ave hvObjs/secDef max 2 at {{6.6600 21.7300} {7.6600 21.8700}}
+Loading layer metal6:
+Layer metal3:  0 straps, 26 other, 0 preroute
+Layer metal2:    2.000 ave hvObjs/secDef max 2 at {{6.6725 21.7650} {7.6475 21.8350}}
+Layer metal5:  2 secDefs  26 sectors (0 empty)
+Layer metal3:  2 secDefs  26 sectors (0 empty)
+Loading layer metal7:
+Layer metal5:    2.000 ave hvObjs/secDef max 2 at {{6.7900 21.7300} {7.5300 21.8700}}
+Loading layer metal8:
+Layer metal3:    2.000 ave hvObjs/secDef max 2 at {{6.6600 21.7300} {7.6600 21.8700}}
+Loading layer metal9:
+Layer metal7:  0 straps, 4 other, 0 preroute
+Layer metal7:  2 secDefs  4 sectors (0 empty)
+Layer metal8:  30 straps, 26 other, 0 preroute
+Layer metal8:  6 secDefs  56 sectors (0 empty)
+Layer metal7:   13.000 ave hvObjs/secDef max 14 at {{6.6600 4.8000} {7.6600 22.0000}}
+Loading layer metal10:
+Layer metal9:  7 straps, 6 other, 0 preroute
+Layer metal9:  7 secDefs  13 sectors (0 empty)
+Layer metal9:    7.429 ave hvObjs/secDef max 14 at {{11.0850 4.0000} {11.8850 22.8000}}
+Layer metal8:    1.333 ave hvObjs/secDef max 2 at {{6.6600 21.6000} {7.6600 22.0000}}
+Layer metal10:  12 straps, 11 other, 0 preroute
+Layer metal10:  8 secDefs  23 sectors (0 empty)
+Layer metal6:  0 straps, 26 other, 0 preroute
+Layer metal6:  2 secDefs  26 sectors (0 empty)
+Layer metal10:    6.750 ave hvObjs/secDef max 10 at {{4.0000 21.9000} {23.2900 22.7000}}
+Layer metal6:    2.000 ave hvObjs/secDef max 2 at {{6.7900 21.7300} {7.5300 21.8700}}
+
+Sector Array Stats:
+Num Sectors:   226
+Num SecDefs:    33
+Shared: 31 count; 7.2 ave; 14 max
+SecDef Shapes: 21 Below-aligned, 0 Above-aligned, 4 Horizontal, 8 Vertical
+Referenced Patterns: 2 count; 2.0 ave; 2 max
+
+Connection checks for layer metal2: blocked_pin pin_access_default track_drc pin_extend0
+Connection checks for layer metal3: blocked_pin pin_access_default track_drc pin_extend1
+Connection checks for layer metal4: blocked_pin pin_access_default track_drc pin_extend1
+Connection checks for layer metal5: blocked_pin pin_access_default track_drc pin_extend1
+INFO: Extracting M1 PG straps
+INFO: Constructing BlkInst pin extension data for fast PG check
+INFO: Constructing PG-Via/VIB/VINS layer info (via1/metal2)...
+INFO: PG-Via(pg_via_abut) design rule for layer via1 and via1 not found
+INFO: VIB(vib_abut) design rule for layer metal2 and via1 not found
+INFO: VINS(vins_abut) design rule for layer metal2 and via1 not found
+INFO: Enabling hard placement rule spacing_rule...
+INFO: Enabling hard placement rule pg_drc...
+
+Checking rule Overlap rule...
+
+Checking rule Spacing Rule...
+
+Checking rule Cell On Site Rule...
+
+Checking rule Cell On Legal Orientation Rule...
+
+Checking rule Check PG DRC rules...
+Checking 27 of 276 cells...
+Checking 54 of 276 cells...
+Checking 81 of 276 cells...
+Checking 108 of 276 cells...
+Checking 135 of 276 cells...
+Checking 162 of 276 cells...
+Checking 189 of 276 cells...
+Checking 216 of 276 cells...
+Checking 243 of 276 cells...
+Checking 270 of 276 cells...
+================= 2D Rule Check Legality Report ===================
+                                    Violating  Cells               
+Legality Rules                 Moveable AppFixed UserFixed   Total 
+-------------------------------------------------------------------
+overlap                               0        0        0        0
+spacing_rule                          0        0        0        0
+cell_on_site                          0        0        0        0
+legal_orient                          0        0        0        0
+pg_drc                                0        0        0        0
+-------------------------------------------------------------------
+Total Violations                      0        0        0        0
+===================================================================
+NPLDRC Place Cache: unique cache elements 106
+NPLDRC Place Cache: hit rate  15.2%  (106 / 125)
+NPLDRC Access Cache: unique cache elements 106
+NPLDRC Access Cache: hit rate  15.2%  (106 / 125)
+NPLDRC Pin Status Cache: no calls
+NPLDRC Multi Cell Cache: no calls
+NPLDRC ViaLadder Cache: no calls
+1
